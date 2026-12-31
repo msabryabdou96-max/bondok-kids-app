@@ -60,7 +60,7 @@
       overflow: visible;
       flex-shrink: 0;
       z-index: 20;
-      margin-bottom: 14px;
+      margin-bottom: 6px;
     }
     .awning::after {
       content: '';
@@ -1593,7 +1593,7 @@
 
       return `
         <div class="awning"></div>
-        <header class="px-4 pt-4 pb-2 flex items-center justify-between gap-2 relative z-10">
+        <header class="px-4 pt-7 pb-3 flex items-center justify-between gap-2 relative z-10">
           ${backAction
             ? `<button onclick="${backAction}" aria-label="رجوع" class="btn-3d btn-white w-12 h-12 rounded-full flex items-center justify-center text-2xl font-black text-[#0e5760] shrink-0">›</button>`
             : showProfile
@@ -2680,7 +2680,9 @@
     render();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=3').then((reg) => {
+          reg.update();
+        }).catch(() => {});
       });
     }
   </script>

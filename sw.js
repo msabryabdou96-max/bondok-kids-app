@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bondok-kids-v2';
+const CACHE_NAME = 'bondok-kids-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -23,10 +23,15 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Network-first so updates always appear immediately
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request).catch(() => caches.match('./index.html'));
-    })
+    fetch(event.request)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return res;
+      })
+      .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
   );
 });
