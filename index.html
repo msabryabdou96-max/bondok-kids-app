@@ -1426,6 +1426,178 @@
       }
     };
 
+
+    // =========================================================================
+    // 3B. LANGUAGE SCHOOL (مدارس لغات) TRACK LOCALIZATION & ENRICHMENT
+    // =========================================================================
+    const SUBJ_NAME_EN = {
+      arabic: 'العربي',
+      math: 'Math',
+      english: 'English Plus',
+      health: 'Health & PE',
+      religion: 'Religion'
+    };
+
+    const UNIT_EN_MAP = {
+      'الأرقام الأولى (1 - 5)': 'Numbers 1 to 5',
+      'الأرقام (6 - 10)': 'Numbers 6 to 10',
+      'الأعداد حتى 10': 'Numbers up to 10',
+      'الأعداد حتى 20 والطرح': 'Numbers up to 20 & Subtraction',
+      'الأعداد والجمع حتى 20': 'Adding up to 20',
+      'العشرات والمقارنة': 'Tens & Comparing',
+      'الأعداد والعمليات حتى 100': 'Numbers up to 100',
+      'القيمة المكانية والنقود': 'Place Value & Money',
+      'الجمع والطرح والقياس': 'Addition, Subtraction & Length',
+      'أعداد أكبر من 100': 'Numbers above 100',
+      'النقود والأشكال الهندسية': 'Money & Shapes',
+      'الضرب والقسمة والآلاف': 'Multiply, Divide & Thousands',
+      'المحيط والمساحة والكسور': 'Perimeter, Area & Fractions',
+      'جسمي وصحتي': 'My Body & Health',
+      'الأمان والنشاط': 'Safety & Activity',
+      'اللياقة والسلامة': 'Fitness & Safety',
+      'العادات اليومية': 'Daily Healthy Habits'
+    };
+
+    const PHRASE_EN_MAP = [
+      ['احسب الناتج', 'Solve the problem'],
+      ['كام تفاحة قدامك؟', 'How many apples?'],
+      ['كام نجمة قدامك؟', 'How many stars?'],
+      ['كام كعكة قدامك؟', 'How many cupcakes?'],
+      ['كام بالون قدامك؟', 'How many balloons?'],
+      ['كام قلب قدامك؟', 'How many hearts?'],
+      ['أي شكل هو الدائرة؟', 'Which shape is a Circle?'],
+      ['أي شكل هو المثلث؟', 'Which shape is a Triangle?'],
+      ['أي لون هو الأزرق؟', 'Which color is Blue?'],
+      ['أي لون هو الأصفر؟', 'Which color is Yellow?'],
+      ['إيه الرقم اللي بعد 5؟', 'What comes after 5?'],
+      ['إيه الرقم اللي قبل 10؟', 'What comes before 10?'],
+      ['إيه الرقم الأكبر؟', 'Which number is greater?'],
+      ['اجمع التفاح', 'Add the apples'],
+      ['اجمع النجوم', 'Add the stars'],
+      ['اجمع الكوكيز', 'Add the cookies'],
+      ['اجمع البالونات', 'Add the balloons'],
+      ['أيهما أكبر؟', 'Which is greater?'],
+      ['أيهما أصغر؟', 'Which is smaller?'],
+      ['ضع العلامة الصحيحة', 'Choose the right sign'],
+      ['العقرب القصير على 3 والطويل على 12', 'Short hand on 3, long hand on 12'],
+      ['العقرب القصير على 6 والطويل على 12', 'Short hand on 6, long hand on 12'],
+      ['العقرب القصير على 9 والطويل على 12', 'Short hand on 9, long hand on 12'],
+      ['في العدد 25، ما رقم العشرات؟', 'In 25, what is the tens digit?'],
+      ['في العدد 43، ما رقم الآحاد؟', 'In 43, what is the ones digit?'],
+      ['أي عدد يساوي 3 عشرات و 1 آحاد؟', 'Which equals 3 tens and 1 one?'],
+      ['كم نضيف إلى 6 لنحصل على 10؟', 'What makes 10 with 6?'],
+      ['كم نضيف إلى 3 لنحصل على 10؟', 'What makes 10 with 3?'],
+      ['كم نضيف إلى 8 لنحصل على 10؟', 'What makes 10 with 8?'],
+      ['كم نضيف إلى 5 لنحصل على 10؟', 'What makes 10 with 5?'],
+      ['القيمة المكانية للرقم 7 في 74؟', 'Place value of 7 in 74?'],
+      ['العدد 50 + 8 = ؟', 'Find: 50 + 8 = ?'],
+      ['أي عدد أكبر من 63؟', 'Which number is greater than 63?'],
+      ['ما قيمة الرقم 3 في 342؟', 'Value of 3 in 342?'],
+      ['قارن بين العددين:', 'Compare the numbers:'],
+      ['العدد 600 + 20 + 7 = ؟', 'Standard form of 600 + 20 + 7?'],
+      ['العدد 8 هو عدد؟', 'Is 8 Even or Odd?'],
+      ['العدد 15 هو عدد؟', 'Is 15 Even or Odd?'],
+      ['العدد 24 هو عدد؟', 'Is 24 Even or Odd?'],
+      ['العدد 37 هو عدد؟', 'Is 37 Even or Odd?'],
+      ['أي عدد ضربه في 8 يعطي 0؟', '8 times what equals 0?'],
+      ['قسمة وفيها باقي: 14 ÷ 4 = ؟', 'Divide with remainder: 14 ÷ 4 = ?'],
+      ['ما قيمة الرقم 4 في 4,275؟', 'Value of 4 in 4,275?'],
+      ['أكبر عدد من الأرقام (2, 7, 1, 5) هو:', 'Greatest number using (2, 7, 1, 5):'],
+      ['1 كيلومتر يساوي كم متر؟', '1 kilometer equals how many meters?'],
+      ['1 متر يساوي كم سنتيمتر؟', '1 meter equals how many centimeters?'],
+      ['3 أمتار تساوي كم سم؟', '3 meters equals how many cm?'],
+      ['الساعة فيها كم دقيقة؟', 'How many minutes in 1 hour?'],
+      ['بدأ اللعب 4:00 وانتهى 5:30، المدة؟', 'From 4:00 to 5:30, elapsed time?'],
+      ['نصف ساعة يساوي كم دقيقة؟', 'Half an hour equals how many minutes?'],
+      ['مربع طول ضلعه 5 سم، محيطه؟', 'Perimeter of a 5 cm square?'],
+      ['مستطيل طوله 6 وعرضه 3، مساحته؟', 'Area of a 6 × 3 rectangle?'],
+      ['الكسر الذي يمثل النصف هو؟', 'Which fraction means one half?'],
+      ['عُد الفواكه', 'Count the Fruits'],
+      ['الألوان والأشكال', 'Colors & Shapes'],
+      ['عُد حتى 10', 'Count to 10'],
+      ['الجمع بالصور', 'Visual Addition'],
+      ['أكبر وأصغر', 'Greater & Less'],
+      ['الطرح البسيط', 'Simple Subtraction'],
+      ['الجمع حتى 20', 'Add up to 20'],
+      ['الساعة بالتمام', "O'Clock Time"],
+      ['الآحاد والعشرات', 'Ones & Tens'],
+      ['مكونات العدد 10', 'Make 10'],
+      ['الجمع والطرح', 'Add & Subtract'],
+      ['الآلاف (3 و4 أرقام)', 'Thousands'],
+      ['المتر والكيلومتر', 'Meter & km'],
+      ['المدة الزمنية', 'Time Duration'],
+      ['المحيط والمساحة والكسور', 'Perimeter & Area'],
+      ['سباق الدقيقة — احسب بسرعة!', 'Speed Race — Solve fast!'],
+      ['يساوي', 'Equal'],
+      ['زوجي', 'Even'],
+      ['فردي', 'Odd'],
+      ['والباقي', 'R'],
+      ['ساعة ونصف', '1 hr 30 min'],
+      ['ساعتان', '2 hours'],
+      ['نصف ساعة', '30 min'],
+      ['دقيقة', 'min'],
+      ['سم', 'cm'],
+      ['كم', 'km'],
+      ['؟', '?']
+    ];
+
+    function locText(str) {
+      if (!str || state.profile.track !== 'en') return str;
+      let out = String(str);
+      for (const [ar, en] of PHRASE_EN_MAP) {
+        if (out.includes(ar)) out = out.split(ar).join(en);
+      }
+      return out;
+    }
+
+    function getSubjDisplayName(subj) {
+      if (!subj) return '';
+      if (state.profile.track === 'en' && SUBJ_NAME_EN[subj.id]) return SUBJ_NAME_EN[subj.id];
+      return subj.name;
+    }
+
+    function getUnitDisplayName(unitName) {
+      if (state.profile.track === 'en' && UNIT_EN_MAP[unitName]) return UNIT_EN_MAP[unitName];
+      return unitName;
+    }
+
+    function getLessonDisplayTitle(lesson) {
+      if (!lesson) return '';
+      if (state.profile.track === 'en') {
+        if (lesson.titleEn) return lesson.titleEn;
+        return locText(lesson.title);
+      }
+      return lesson.title;
+    }
+
+    // Extra challenging English Plus questions for Language School track
+    const ENGLISH_PLUS_BONUS = {
+      prekg: [
+        q('Which word starts with "B"?', 'B', ['🍌 Banana', '🍎 Apple', '🐱 Cat', '☀️ Sun'], 0, 'Banana', 'en-US'),
+        q('What comes after C?', 'A  B  C  ?', ['D', 'E', 'F', 'G'], 0, 'D', 'en-US')
+      ],
+      kg1: [
+        q('Complete: I ___ a student.', 'I ___', ['am', 'is', 'are'], 0, 'I am a student', 'en-US'),
+        q('Choose the vowel letter:', 'Vowel?', ['E', 'B', 'T', 'M'], 0, 'E', 'en-US')
+      ],
+      kg2: [
+        q('Choose the plural of "cat":', 'cat → ?', ['cats', 'cates', 'catss'], 0, 'cats', 'en-US'),
+        q('Which word rhymes with "SUN"?', 'Sun ~ ?', ['Run', 'Hat', 'Bed'], 0, 'Run', 'en-US')
+      ],
+      g1: [
+        q('Complete: They ___ playing.', 'They ___', ['are', 'is', 'am'], 0, 'They are playing', 'en-US'),
+        q('Past tense of "PLAY":', 'Today: play → Yesterday:', ['played', 'plays', 'playing'], 0, 'played', 'en-US')
+      ],
+      g2: [
+        q('Past tense of "GO":', 'go → ?', ['went', 'goed', 'going'], 0, 'went', 'en-US'),
+        q('Choose the correct article:', '___ elephant', ['An', 'A', 'Are'], 0, 'An elephant', 'en-US')
+      ],
+      g3: [
+        q('Choose the comparative form:', 'A cheetah is ___ than a cat.', ['faster', 'fast', 'fastest'], 0, 'faster', 'en-US'),
+        q('Past tense of "WRITE":', 'write → ?', ['wrote', 'writed', 'writing'], 0, 'wrote', 'en-US')
+      ]
+    };
+
     // =========================================================================
     // 4. APPLICATION STATE & STORAGE
     // =========================================================================
@@ -1599,7 +1771,7 @@
             : showProfile
               ? `<button onclick="goScreen('onboarding')" class="btn-3d btn-white rounded-full pl-3.5 pr-1.5 py-1 flex items-center gap-2 shrink-0">
                    <img src="${avatar}" alt="avatar" class="w-9 h-9 rounded-full object-cover border-2 border-[#f7b731]" />
-                   <span class="font-extrabold text-sm text-[#0e5760]">${gradeObj.label}</span>
+                   <span class="font-extrabold text-sm text-[#0e5760]">${gradeObj.label}</span><span class="text-[10px] font-black px-1.5 py-0.5 rounded-full ${state.profile.track==='en' ? 'bg-[#7c3aed] text-white' : 'bg-[#0e5760]/10 text-[#0e5760]'}">${state.profile.track==='en' ? 'لغات' : 'عربي'}</span>
                  </button>`
               : `<div class="w-12"></div>`
           }
@@ -1728,10 +1900,8 @@
     function renderHome() {
       const cur = CURRICULUM[state.profile.grade];
       const suggested = findNextSuggestedLesson();
-      const subjLabel = suggested.subj ? suggested.subj.name : '';
-      const lessTitle = suggested.lesson
-        ? (state.profile.track === 'en' && suggested.lesson.titleEn ? suggested.lesson.titleEn : suggested.lesson.title)
-        : '';
+      const subjLabel = suggested.subj ? getSubjDisplayName(suggested.subj) : '';
+      const lessTitle = suggested.lesson ? getLessonDisplayTitle(suggested.lesson) : '';
 
       return `
         ${renderTopBar({ showProfile: true })}
@@ -1781,10 +1951,10 @@
                 const termCount = (subj.terms[state.term] || []).reduce((acc, u) => acc + u.lessons.length, 0);
                 return `
                   <button onclick="openSubject('${subj.id}')" class="subject-card flex flex-col items-center text-center">
-                    <div class="inner-tile w-full mb-2.5 text-xl sm:text-2xl tracking-wide" style="color:${subj.color};">
-                      ${subj.badge}
+                    <div class="inner-tile w-full mb-2.5 text-xl sm:text-2xl tracking-wide" style="color:${subj.color};" dir="auto">
+                      ${state.profile.track==='en' && subj.id==='english' ? 'ABC+' : subj.badge}
                     </div>
-                    <div class="font-black text-white text-base sm:text-lg leading-tight">${subj.name}</div>
+                    <div class="font-black text-white text-base sm:text-lg leading-tight">${getSubjDisplayName(subj)}</div>
                     <div class="text-[11px] font-bold text-[#9de6e0] mt-0.5">${termCount} ألعاب في الترم ${state.term === 1 ? 'الأول' : 'الثاني'}</div>
                     <div class="mt-1.5 flex items-center gap-1 text-xs font-black text-[#ffd059]">
                       <span>★</span><span>${stats.earnedStars}/${stats.maxStars}</span>
@@ -1799,9 +1969,9 @@
                   <div class="inner-tile w-full mb-2.5 text-2xl">
                     🥯 🍪 🧁
                   </div>
-                  <div class="font-black text-white text-base sm:text-lg leading-tight">جدول الضرب</div>
-                  <div class="text-[11px] font-bold text-[#ffd059] mt-0.5">10 صواني حلويات</div>
-                  <div class="mt-1.5 text-[11px] font-bold text-white/90">سباق الدقيقة ⏱️</div>
+                  <div class="font-black text-white text-base sm:text-lg leading-tight">${state.profile.track==='en' ? 'Times Tables' : 'جدول الضرب'}</div>
+                  <div class="text-[11px] font-bold text-[#ffd059] mt-0.5">${state.profile.track==='en' ? '10 Sweet Trays' : '10 صواني حلويات'}</div>
+                  <div class="mt-1.5 text-[11px] font-bold text-white/90">${state.profile.track==='en' ? 'Speed Race ⏱️' : 'سباق الدقيقة ⏱️'}</div>
                 </button>
               ` : ''}
             </div>
@@ -1843,7 +2013,7 @@
 
       return `
         ${renderTopBar({
-          title: subj.name,
+          title: getSubjDisplayName(subj),
           subtitle: `${gradeObj.label}، الترم ${state.term === 1 ? 'الأول' : 'الثاني'}`,
           backAction: "goScreen('home')"
         })}
@@ -1859,11 +2029,11 @@
             <div class="text-center text-white/80 py-12 font-bold">مفيش دروس في الترم ده حالياً.</div>
           ` : units.map(u => `
             <section class="max-w-2xl mx-auto w-full">
-              <h2 class="text-xl font-black text-[#ffd059] mb-3 px-1">${u.unit}</h2>
+              <h2 class="text-xl font-black text-[#ffd059] mb-3 px-1" dir="auto">${getUnitDisplayName(u.unit)}</h2>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 ${u.lessons.map(lesson => {
                   const st = state.stars[lesson.id] || 0;
-                  const title = (state.profile.track === 'en' && lesson.titleEn) ? lesson.titleEn : lesson.title;
+                  const title = getLessonDisplayTitle(lesson);
                   return `
                     <button onclick="openLesson('${subj.id}','${lesson.id}')" class="subject-card flex flex-col items-center text-center">
                       <div class="inner-tile w-full mb-2 text-lg sm:text-xl leading-tight" dir="auto">${lesson.badge}</div>
@@ -1894,17 +2064,23 @@
       }
 
       if (lesson.type === 'quiz' || lesson.type === 'listen') {
+        let itemsToPlay = [...lesson.items];
+        if (state.profile.track === 'en' && subjId === 'english') {
+          const bonus = ENGLISH_PLUS_BONUS[state.profile.grade] || [];
+          itemsToPlay = itemsToPlay.concat(bonus);
+        }
+        const activeLesson = { ...lesson, items: itemsToPlay };
         state.game = {
           type: lesson.type,
-          lesson,
+          lesson: activeLesson,
           index: 0,
           correct: 0,
           locked: false,
           selected: null,
           finished: false
         };
-        if (lesson.type === 'listen' && lesson.items[0]?.speech) {
-          setTimeout(() => speakText(lesson.items[0].speech, lesson.items[0].lang), 300);
+        if (lesson.type === 'listen' && itemsToPlay[0]?.speech) {
+          setTimeout(() => speakText(itemsToPlay[0].speech, itemsToPlay[0].lang), 300);
         }
       } else if (lesson.type === 'build') {
         const first = lesson.items[0];
@@ -1958,7 +2134,7 @@
       const g = state.game;
       if (!g) return renderSubject();
       const subj = getSubjectObj(state.activeSubjectId);
-      const title = (state.profile.track === 'en' && g.lesson.titleEn) ? g.lesson.titleEn : g.lesson.title;
+      const title = getLessonDisplayTitle(g.lesson);
 
       if (g.finished) {
         return renderLessonFinish(subj, title);
@@ -1992,7 +2168,7 @@
       return `
         ${renderTopBar({
           title,
-          subtitle: subj ? subj.name : '',
+          subtitle: subj ? getSubjDisplayName(subj) : '',
           backAction: `openSubject('${state.activeSubjectId}')`
         })}
         <main class="flex-1 px-4 pb-8 pt-2 flex flex-col max-w-xl mx-auto w-full gap-4">
@@ -2000,11 +2176,11 @@
 
           <div class="bg-white rounded-3xl p-5 shadow-xl border-b-4 border-[#0e5760]/20 text-center pop-in">
             <div class="flex items-center justify-center gap-2 mb-2">
-              <p class="font-extrabold text-[#0e5760] text-base sm:text-lg" dir="auto">${item.prompt}</p>
+              <p class="font-extrabold text-[#0e5760] text-base sm:text-lg" dir="auto">${state.activeSubjectId==='math' ? locText(item.prompt) : item.prompt}</p>
               ${item.speech ? `<button onclick="speakText('${item.speech.replace(/'/g,"\\'")}','${item.lang}')" class="btn-3d bg-[#ffd059] w-10 h-10 rounded-full flex items-center justify-center text-lg shadow pulse-ring" aria-label="استمع">🔊</button>` : ''}
             </div>
             <div class="bg-[#e8f9f8] rounded-2xl py-5 px-4 my-2 border-2 border-[#4ac4bc]/40 text-3xl sm:text-4xl font-black text-[#0b3e45]" dir="auto">
-              ${item.display}
+              ${state.activeSubjectId==='math' ? locText(item.display) : item.display}
             </div>
           </div>
 
@@ -2018,7 +2194,7 @@
               }
               return `
                 <button ${g.locked ? 'disabled' : ''} onclick="answerQuiz(${idx})" class="btn-3d rounded-2xl py-4 px-3 font-black text-base sm:text-lg border-2 ${cls}" dir="auto">
-                  ${opt}
+                  ${state.activeSubjectId==='math' ? locText(opt) : opt}
                 </button>
               `;
             }).join('')}
@@ -2069,7 +2245,7 @@
       return `
         ${renderTopBar({
           title,
-          subtitle: subj ? subj.name : '',
+          subtitle: subj ? getSubjDisplayName(subj) : '',
           backAction: `openSubject('${state.activeSubjectId}')`
         })}
         <main class="flex-1 px-4 pb-8 pt-2 flex flex-col max-w-xl mx-auto w-full gap-4">
@@ -2369,7 +2545,7 @@
     function renderLessonFinish(subj, title) {
       const g = state.game;
       return `
-        ${renderTopBar({ title, subtitle: subj ? subj.name : '', backAction: `openSubject('${state.activeSubjectId}')` })}
+        ${renderTopBar({ title, subtitle: subj ? getSubjDisplayName(subj) : '', backAction: `openSubject('${state.activeSubjectId}')` })}
         <main class="flex-1 px-5 pb-8 flex flex-col items-center justify-center max-w-md mx-auto w-full text-center gap-4">
           <img src="${ASSETS.mascot}" alt="بندق" class="w-36 h-36 rounded-full border-4 border-[#ffd059] shadow-xl object-cover mascot-float" />
           <div class="bg-white rounded-3xl p-6 shadow-2xl w-full border-b-4 border-[#0e5760]/20 pop-in">
@@ -2416,7 +2592,7 @@
         }
         const optArr = [...opts].sort(() => Math.random() - 0.5);
         items.push(q(
-          isSpeed ? 'سباق الدقيقة — احسب بسرعة!' : `صينية جدول ${n}`,
+          isSpeed ? (state.profile.track==='en' ? 'Speed Race — Solve fast!' : 'سباق الدقيقة — احسب بسرعة!') : (state.profile.track==='en' ? `Table ${n} Tray` : `صينية جدول ${n}`),
           `${a} × ${b} = ؟`,
           optArr.map(String),
           optArr.indexOf(ans),
@@ -2426,7 +2602,7 @@
       state.activeSubjectId = 'math';
       state.game = {
         type: 'quiz',
-        lesson: { id: isSpeed ? 'table_speed' : `table_${n}`, title: isSpeed ? 'سباق الدقيقة' : `جدول ${n}`, items },
+        lesson: { id: isSpeed ? 'table_speed' : `table_${n}`, title: isSpeed ? (state.profile.track==='en' ? 'Speed Race' : 'سباق الدقيقة') : (state.profile.track==='en' ? `Table ${n}` : `جدول ${n}`), items },
         index: 0,
         correct: 0,
         locked: false,
@@ -2463,8 +2639,8 @@
     function renderTables() {
       return `
         ${renderTopBar({
-          title: 'جدول الضرب',
-          subtitle: gText('اختار الصينية', 'اختاري الصينية'),
+          title: state.profile.track==='en' ? 'Times Tables' : 'جدول الضرب',
+          subtitle: state.profile.track==='en' ? 'Pick a Tray' : gText('اختار الصينية', 'اختاري الصينية'),
           backAction: "goScreen('home')"
         })}
 
@@ -2599,7 +2775,7 @@
               return `
                 <div>
                   <div class="flex justify-between text-sm font-bold text-[#0b3e45] mb-1">
-                    <span>${subj.name}</span>
+                    <span>${getSubjDisplayName(subj)}</span>
                     <span>${st.earnedStars} / ${st.maxStars} نجوم (${pct}%)</span>
                   </div>
                   <div class="w-full h-3 bg-[#e5f5f4] rounded-full overflow-hidden">
@@ -2680,7 +2856,7 @@
     render();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=3').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=4').then((reg) => {
           reg.update();
         }).catch(() => {});
       });
