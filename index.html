@@ -292,8 +292,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مخبز بندق" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
 </head>
 <body>
   <div id="app" class="app-shell grid-bg"></div>
@@ -424,23 +424,35 @@
       prekg: {
         subjects: [
           {
-            id: 'arabic', name: 'العربي', badge: 'أ ب ت', color: '#e11d48',
+            id: 'arabic', name: 'العربي', badge: 'أ - ي', color: '#e11d48',
             terms: {
               1: [
                 {
-                  unit: 'حروفي الأولى',
+                  unit: 'الحروف الهجائية (أ ← ض)',
                   lessons: [
-                    { id: 'pk_ar_1', title: 'ألف وباء وتاء', badge: 'أ ب ت', type: 'listen', items: [
-                      q('اسمع واختار الحرف الصح', 'أ', ['أ — أسد 🦁', 'ب — بطة 🦆', 'ت — تفاحة 🍎', 'ج — جمل 🐪'], 0, 'حرف الألف، أسد'),
+                    { id: 'pk_ar_1', title: 'ألف وباء وتاء وثاء', badge: 'أ ب ت ث', type: 'listen', items: [
+                      q('اسمع واختار الحرف الصح', 'أ', ['أ — أسد 🦁', 'ب — بطة 🦆', 'ت — تفاحة 🍎', 'ث — ثعلب 🦊'], 0, 'حرف الألف، أسد'),
                       q('اسمع واختار الحرف الصح', 'ب', ['أ — أسد 🦁', 'ب — بطة 🦆', 'ث — ثعلب 🦊', 'د — ديك 🐓'], 1, 'حرف الباء، بطة'),
                       q('اسمع واختار الحرف الصح', 'ت', ['س — سمكة 🐟', 'م — موزة 🍌', 'ت — تفاحة 🍎', 'ق — قطة 🐱'], 2, 'حرف التاء، تفاحة'),
                       q('اسمع واختار الحرف الصح', 'ث', ['ث — ثعلب 🦊', 'ب — باب 🚪', 'ن — نحلة 🐝', 'و — وردة 🌹'], 0, 'حرف الثاء، ثعلب')
                     ]},
-                    { id: 'pk_ar_2', title: 'جيم وحاء وخاء', badge: 'ج ح خ', type: 'quiz', items: [
-                      q('أي كلمة تبدأ بحرف ج؟', 'ج', ['جمل 🐪', 'أسد 🦁', 'فيل 🐘', 'قرد 🐵'], 0, 'جمل'),
-                      q('أي كلمة تبدأ بحرف ح؟', 'ح', ['بطة 🦆', 'حصان 🐴', 'كلب 🐶', 'سمكة 🐟'], 1, 'حصان'),
-                      q('أي كلمة تبدأ بحرف خ؟', 'خ', ['تفاحة 🍎', 'موزة 🍌', 'خروف 🐑', 'وردة 🌹'], 2, 'خروف'),
-                      q('أين حرف الحاء؟', '؟', ['ج', 'ح', 'خ', 'د'], 1, 'أين حرف الحاء')
+                    { id: 'pk_ar_2', title: 'جيم وحاء وخاء ودال', badge: 'ج ح خ د', type: 'listen', items: [
+                      q('أي كلمة تبدأ بحرف الجيم؟', 'ج', ['جمل 🐪', 'أسد 🦁', 'فيل 🐘', 'قرد 🐵'], 0, 'حرف الجيم، جمل'),
+                      q('أي كلمة تبدأ بحرف الحاء؟', 'ح', ['بطة 🦆', 'حصان 🐴', 'كلب 🐶', 'سمكة 🐟'], 1, 'حرف الحاء، حصان'),
+                      q('أي كلمة تبدأ بحرف الخاء؟', 'خ', ['تفاحة 🍎', 'موزة 🍌', 'خروف 🐑', 'وردة 🌹'], 2, 'حرف الخاء، خروف'),
+                      q('أي كلمة تبدأ بحرف الدال؟', 'د', ['ديك 🐓', 'جمل 🐪', 'أرنب 🐰', 'نحلة 🐝'], 0, 'حرف الدال، ديك')
+                    ]},
+                    { id: 'pk_ar_dz', title: 'ذال وراء وزاي وسين', badge: 'ذ ر ز س', type: 'listen', items: [
+                      q('أي كلمة تبدأ بحرف الذال؟', 'ذ', ['ذرة 🌽', 'سمكة 🐟', 'تفاحة 🍎', 'بطة 🦆'], 0, 'حرف الذال، ذرة'),
+                      q('أي كلمة تبدأ بحرف الراء؟', 'ر', ['رمان 🍎', 'ديك 🐓', 'خروف 🐑', 'أسد 🦁'], 0, 'حرف الراء، رمان'),
+                      q('أي كلمة تبدأ بحرف الزاي؟', 'ز', ['قمر 🌙', 'زرافة 🦒', 'شمس ☀️', 'جمل 🐪'], 1, 'حرف الزاي، زرافة'),
+                      q('أي كلمة تبدأ بحرف السين؟', 'س', ['موزة 🍌', 'كلب 🐶', 'سمكة 🐟', 'بطة 🦆'], 2, 'حرف السين، سمكة')
+                    ]},
+                    { id: 'pk_ar_sh', title: 'شين وصاد وضاد', badge: 'ش ص ض', type: 'listen', items: [
+                      q('أي كلمة تبدأ بحرف الشين؟', 'ش', ['شمس ☀️', 'قمر 🌙', 'فيل 🐘', 'بطة 🦆'], 0, 'حرف الشين، شمس'),
+                      q('أي كلمة تبدأ بحرف الصاد؟', 'ص', ['كلب 🐶', 'صقر 🦅', 'أرنب 🐰', 'خروف 🐑'], 1, 'حرف الصاد، صقر'),
+                      q('أي كلمة تبدأ بحرف الضاد؟', 'ض', ['سمكة 🐟', 'ديك 🐓', 'ضفدع 🐸', 'وردة 🌹'], 2, 'حرف الضاد، ضفدع'),
+                      q('أين حرف الضاد؟', '؟', ['ش', 'ص', 'ض', 'س'], 2, 'أين حرف الضاد؟')
                     ]}
                   ]
                 },
@@ -464,15 +476,32 @@
               ],
               2: [
                 {
-                  unit: 'نكمل الحروف',
+                  unit: 'الحروف الهجائية (ط ← ي)',
                   lessons: [
-                    { id: 'pk_ar_5', title: 'دال لحد سين', badge: 'د ر س', type: 'quiz', items: [
-                      q('كلمة تبدأ بحرف الدال؟', 'د', ['ديك 🐓', 'أسد 🦁', 'فيل 🐘', 'قمر 🌙'], 0, 'ديك'),
-                      q('كلمة تبدأ بحرف الراء؟', 'ر', ['سمكة 🐟', 'رمان', 'جمل 🐪', 'تفاحة 🍎'], 1, 'رمان'),
-                      q('كلمة تبدأ بحرف الزاي؟', 'ز', ['بطة 🦆', 'كلب 🐶', 'زرافة 🦒', 'دب 🐻'], 2, 'زرافة'),
-                      q('كلمة تبدأ بحرف السين؟', 'س', ['سمكة 🐟', 'وردة 🌹', 'نحلة 🐝', 'خروف 🐑'], 0, 'سمكة')
+                    { id: 'pk_ar_ta', title: 'طاء وظاء وعين وغين', badge: 'ط ظ ع غ', type: 'listen', items: [
+                      q('أي كلمة تبدأ بحرف الطاء؟', 'ط', ['طائرة ✈️', 'سمكة 🐟', 'موزة 🍌', 'أرنب 🐰'], 0, 'حرف الطاء، طائرة'),
+                      q('أي كلمة تبدأ بحرف الظاء؟', 'ظ', ['ديك 🐓', 'ظرف ✉️', 'شمس ☀️', 'بطة 🦆'], 1, 'حرف الظاء، ظرف'),
+                      q('أي كلمة تبدأ بحرف العين؟', 'ع', ['كلب 🐶', 'قمر 🌙', 'عصفور 🐦', 'خروف 🐑'], 2, 'حرف العين، عصفور'),
+                      q('أي كلمة تبدأ بحرف الغين؟', 'غ', ['غزال 🦌', 'جمل 🐪', 'أسد 🦁', 'تفاحة 🍎'], 0, 'حرف الغين، غزال')
                     ]},
-                    { id: 'pk_ar_6', title: 'الذاكرة: حرف وصورة', badge: '🎴', type: 'memory', pairs: [
+                    { id: 'pk_ar_fa', title: 'فاء وقاف وكاف ولام', badge: 'ف ق ك ل', type: 'listen', items: [
+                      q('أي كلمة تبدأ بحرف الفاء؟', 'ف', ['فيل 🐘', 'جمل 🐪', 'وردة 🌹', 'سمكة 🐟'], 0, 'حرف الفاء، فيل'),
+                      q('أي كلمة تبدأ بحرف القاف؟', 'ق', ['بطة 🦆', 'قطة 🐱', 'ديك 🐓', 'نحلة 🐝'], 1, 'حرف القاف، قطة'),
+                      q('أي كلمة تبدأ بحرف الكاف؟', 'ك', ['تفاحة 🍎', 'موزة 🍌', 'كلب 🐶', 'ضفدع 🐸'], 2, 'حرف الكاف، كلب'),
+                      q('أي كلمة تبدأ بحرف اللام؟', 'ل', ['ليمون 🍋', 'خروف 🐑', 'شمس ☀️', 'أرنب 🐰'], 0, 'حرف اللام، ليمون')
+                    ]},
+                    { id: 'pk_ar_ma', title: 'ميم ونون وهاء', badge: 'م ن هـ', type: 'listen', items: [
+                      q('أي كلمة تبدأ بحرف الميم؟', 'م', ['موزة 🍌', 'بطة 🦆', 'تفاحة 🍎', 'سمكة 🐟'], 0, 'حرف الميم، موزة'),
+                      q('أي كلمة تبدأ بحرف النون؟', 'ن', ['ديك 🐓', 'نحلة 🐝', 'جمل 🐪', 'كلب 🐶'], 1, 'حرف النون، نحلة'),
+                      q('أي كلمة تبدأ بحرف الهاء؟', 'هـ', ['وردة 🌹', 'قمر 🌙', 'هلال 🌙', 'أسد 🦁'], 2, 'حرف الهاء، هلال'),
+                      q('أين حرف الهاء؟', '؟', ['م', 'ن', 'هـ', 'و'], 2, 'أين حرف الهاء؟')
+                    ]},
+                    { id: 'pk_ar_wa', title: 'واو وياء', badge: 'و ي', type: 'listen', items: [
+                      q('أي كلمة تبدأ بحرف الواو؟', 'و', ['وردة 🌹', 'يد ✋', 'أسد 🦁', 'بطة 🦆'], 0, 'حرف الواو، وردة'),
+                      q('أي كلمة تبدأ بحرف الياء؟', 'ي', ['وردة 🌹', 'يد ✋', 'سمكة 🐟', 'نحلة 🐝'], 1, 'حرف الياء، يد'),
+                      q('أين حرف الياء؟', '؟', ['و', 'ي', 'م', 'ن'], 1, 'أين حرف الياء؟')
+                    ]},
+                    { id: 'pk_ar_6', title: 'ذاكرة الحروف والصور', badge: '🎴', type: 'memory', pairs: [
                       ['أ', '🦁'], ['ب', '🦆'], ['ت', '🍎'], ['ج', '🐪'], ['س', '🐟'], ['ف', '🐘']
                     ]}
                   ]
@@ -494,7 +523,7 @@
                       q('كام بالون قدامك؟', '🎈 🎈 🎈 🎈', ['2', '3', '4', '5'], 2, 'كام بالون؟')
                     ]},
                     { id: 'pk_m_2', title: 'الألوان والأشكال', badge: '🔴 🔺', type: 'quiz', items: [
-                      q('أي شكل هو الدائرة؟', 'دائرة', ['⭕', '🔺', 'Square ⬛', '⭐'], 0, 'دائرة'),
+                      q('أي شكل هو الدائرة؟', 'دائرة', ['⭕', '🔺', '⬛', '⭐'], 0, 'دائرة'),
                       q('أي شكل هو المثلث؟', 'مثلث', ['⭕', '🔺', '⬛', '❤️'], 1, 'مثلث'),
                       q('أي لون هو الأزرق؟', 'أزرق', ['🔴', '🟡', '🔵', '🟢'], 2, 'أزرق'),
                       q('أي لون هو الأصفر؟', 'أصفر', ['🟡', '🔵', '🟣', '🟤'], 0, 'أصفر')
@@ -518,17 +547,33 @@
             }
           },
           {
-            id: 'english', name: 'الإنجليزي', badge: 'ABC', color: '#7c3aed',
+            id: 'english', name: 'الإنجليزي', badge: 'A - Z', color: '#7c3aed',
             terms: {
               1: [
                 {
-                  unit: 'First Letters',
+                  unit: 'Letters A to N',
                   lessons: [
                     { id: 'pk_en_1', title: 'A B C D', badge: 'A–D', type: 'listen', items: [
-                      q('Listen & choose the letter', 'A', ['A — Apple 🍎', 'B — Ball ⚽', 'C — Cat 🐱', 'D — Dog 🐶'], 0, 'A, Apple', 'en-US'),
-                      q('Listen & choose the letter', 'B', ['A — Apple 🍎', 'B — Ball ⚽', 'C — Car 🚗', 'D — Duck 🦆'], 1, 'B, Ball', 'en-US'),
-                      q('Listen & choose the letter', 'C', ['A — Ant 🐜', 'B — Bee 🐝', 'C — Cat 🐱', 'D — Door 🚪'], 2, 'C, Cat', 'en-US'),
-                      q('Listen & choose the letter', 'D', ['D — Dog 🐶', 'C — Cat 🐱', 'B — Bear 🐻', 'A — Apple 🍎'], 0, 'D, Dog', 'en-US')
+                      q('Listen & choose', 'A', ['A — Apple 🍎', 'B — Ball ⚽', 'C — Cat 🐱', 'D — Dog 🐶'], 0, 'A, Apple', 'en-US'),
+                      q('Listen & choose', 'B', ['A — Apple 🍎', 'B — Ball ⚽', 'C — Car 🚗', 'D — Duck 🦆'], 1, 'B, Ball', 'en-US'),
+                      q('Listen & choose', 'C', ['A — Ant 🐜', 'B — Bee 🐝', 'C — Cat 🐱', 'D — Door 🚪'], 2, 'C, Cat', 'en-US'),
+                      q('Listen & choose', 'D', ['D — Dog 🐶', 'C — Cat 🐱', 'B — Bear 🐻', 'A — Apple 🍎'], 0, 'D, Dog', 'en-US')
+                    ]},
+                    { id: 'pk_en_eh', title: 'E F G H', badge: 'E–H', type: 'listen', items: [
+                      q('Listen & choose', 'E', ['E — Elephant 🐘', 'F — Fish 🐟', 'G — Giraffe 🦒', 'H — Horse 🐴'], 0, 'E, Elephant', 'en-US'),
+                      q('Listen & choose', 'F', ['E — Egg 🥚', 'F — Fish 🐟', 'G — Goat 🐐', 'H — Hat 🎩'], 1, 'F, Fish', 'en-US'),
+                      q('Listen & choose', 'G', ['E — Egg 🥚', 'F — Frog 🐸', 'G — Giraffe 🦒', 'H — House 🏠'], 2, 'G, Giraffe', 'en-US'),
+                      q('Listen & choose', 'H', ['H — Horse 🐴', 'G — Grapes 🍇', 'F — Fish 🐟', 'E — Egg 🥚'], 0, 'H, Horse', 'en-US')
+                    ]},
+                    { id: 'pk_en_il', title: 'I J K L', badge: 'I–L', type: 'listen', items: [
+                      q('Listen & choose', 'I', ['I — Ice cream 🍦', 'J — Juice 🧃', 'K — Kite 🪁', 'L — Lion 🦁'], 0, 'I, Ice cream', 'en-US'),
+                      q('Listen & choose', 'J', ['I — Ice 🧊', 'J — Juice 🧃', 'K — Key 🔑', 'L — Lemon 🍋'], 1, 'J, Juice', 'en-US'),
+                      q('Listen & choose', 'K', ['I — Ice cream 🍦', 'J — Juice 🧃', 'K — Kite 🪁', 'L — Lion 🦁'], 2, 'K, Kite', 'en-US'),
+                      q('Listen & choose', 'L', ['L — Lion 🦁', 'K — Key 🔑', 'J — Juice 🧃', 'I — Ice cream 🍦'], 0, 'L, Lion', 'en-US')
+                    ]},
+                    { id: 'pk_en_mn', title: 'M N', badge: 'M–N', type: 'listen', items: [
+                      q('Listen & choose', 'M', ['M — Moon 🌙', 'N — Nose 👃', 'L — Lion 🦁', 'K — Kite 🪁'], 0, 'M, Moon', 'en-US'),
+                      q('Listen & choose', 'N', ['M — Monkey 🐵', 'N — Nose 👃', 'A — Apple 🍎', 'B — Ball ⚽'], 1, 'N, Nose', 'en-US')
                     ]},
                     { id: 'pk_en_2', title: 'Colors & Smile', badge: '🌈', type: 'quiz', items: [
                       q('Which one is RED?', 'Red', ['🔴 Red', '🔵 Blue', '🟢 Green', '🟡 Yellow'], 0, 'Red', 'en-US'),
@@ -541,8 +586,26 @@
               ],
               2: [
                 {
-                  unit: 'Animals Fun',
+                  unit: 'Letters O to Z',
                   lessons: [
+                    { id: 'pk_en_or', title: 'O P Q R', badge: 'O–R', type: 'listen', items: [
+                      q('Listen & choose', 'O', ['O — Orange 🍊', 'P — Pizza 🍕', 'Q — Queen 👑', 'R — Rabbit 🐰'], 0, 'O, Orange', 'en-US'),
+                      q('Listen & choose', 'P', ['O — Owl 🦉', 'P — Pizza 🍕', 'Q — Queen 👑', 'R — Rainbow 🌈'], 1, 'P, Pizza', 'en-US'),
+                      q('Listen & choose', 'Q', ['O — Orange 🍊', 'P — Pen 🖊️', 'Q — Queen 👑', 'R — Rabbit 🐰'], 2, 'Q, Queen', 'en-US'),
+                      q('Listen & choose', 'R', ['R — Rabbit 🐰', 'Q — Queen 👑', 'P — Pizza 🍕', 'O — Orange 🍊'], 0, 'R, Rabbit', 'en-US')
+                    ]},
+                    { id: 'pk_en_sv', title: 'S T U V', badge: 'S–V', type: 'listen', items: [
+                      q('Listen & choose', 'S', ['S — Sun ☀️', 'T — Tiger 🐯', 'U — Umbrella ☂️', 'V — Van 🚐'], 0, 'S, Sun', 'en-US'),
+                      q('Listen & choose', 'T', ['S — Star ⭐', 'T — Tiger 🐯', 'U — Umbrella ☂️', 'V — Violin 🎻'], 1, 'T, Tiger', 'en-US'),
+                      q('Listen & choose', 'U', ['S — Sun ☀️', 'T — Tree 🌳', 'U — Umbrella ☂️', 'V — Van 🚐'], 2, 'U, Umbrella', 'en-US'),
+                      q('Listen & choose', 'V', ['V — Van 🚐', 'U — Umbrella ☂️', 'T — Tiger 🐯', 'S — Sun ☀️'], 0, 'V, Van', 'en-US')
+                    ]},
+                    { id: 'pk_en_wz', title: 'W X Y Z', badge: 'W–Z', type: 'listen', items: [
+                      q('Listen & choose', 'W', ['W — Watermelon 🍉', 'X — Xylophone 🎵', 'Y — Yellow 🟡', 'Z — Zebra 🦓'], 0, 'W, Watermelon', 'en-US'),
+                      q('Listen & choose', 'X', ['W — Whale 🐋', 'X — Xylophone 🎵', 'Y — Yo-yo 🪀', 'Z — Zebra 🦓'], 1, 'X, Xylophone', 'en-US'),
+                      q('Listen & choose', 'Y', ['W — Watermelon 🍉', 'X — Xylophone 🎵', 'Y — Yellow 🟡', 'Z — Zebra 🦓'], 2, 'Y, Yellow', 'en-US'),
+                      q('Listen & choose', 'Z', ['Z — Zebra 🦓', 'Y — Yellow 🟡', 'X — Xylophone 🎵', 'W — Watermelon 🍉'], 0, 'Z, Zebra', 'en-US')
+                    ]},
                     { id: 'pk_en_3', title: 'Pets & Zoo', badge: '🦁 🐶', type: 'listen', items: [
                       q('Tap the LION', 'Lion', ['🦁 Lion', '🐱 Cat', '🐰 Rabbit', '🦆 Duck'], 0, 'Lion', 'en-US'),
                       q('Tap the FISH', 'Fish', ['🐘 Elephant', '🐟 Fish', '🐵 Monkey', '🐻 Bear'], 1, 'Fish', 'en-US'),
