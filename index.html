@@ -412,6 +412,50 @@
       } catch (e) {}
     }
 
+
+    // Bilingual Encouraging Voice Feedback (Boy/Girl & AR/EN)
+    const PRAISE_AR_BOY = ['أحسنت يا بطل!', 'ممتاز!', 'برافو عليك!', 'شاطر جداً!', 'رائع يا بطل!'];
+    const PRAISE_AR_GIRL = ['أحسنتِ يا بطلة!', 'ممتازة!', 'برافو عليكِ!', 'شاطرة جداً!', 'رائعة يا بطلة!'];
+    const PRAISE_EN = ['Excellent!', 'Good job!', 'Awesome!', 'Great work!', 'Well done!'];
+
+    const RETRY_AR_BOY = ['حاول مرة أخرى، لا تيأس!', 'قريبة جداً، ستجيبها في المرة القادمة!', 'لا بأس، واصل المحاولة يا بطل!'];
+    const RETRY_AR_GIRL = ['حاولي مرة أخرى، لا تيأسي!', 'قريبة جداً، ستجيبينها في المرة القادمة!', 'لا بأس، واصلي المحاولة يا بطلة!'];
+    const RETRY_EN = ["Try again, don't give up!", 'Almost there! Keep going!', 'Nice try, you can do it!'];
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function useEnglishFeedback() {
+      return state.activeSubjectId === 'english' || (state.profile.track === 'en' && state.activeSubjectId === 'math');
+    }
+
+    function speakFeedback(kind) {
+      const isEn = useEnglishFeedback();
+      let phrase = '';
+      if (kind === 'correct') {
+        phrase = isEn
+          ? pickRandom(PRAISE_EN)
+          : pickRandom(state.profile.gender === 'boy' ? PRAISE_AR_BOY : PRAISE_AR_GIRL);
+      } else if (kind === 'wrong') {
+        phrase = isEn
+          ? pickRandom(RETRY_EN)
+          : pickRandom(state.profile.gender === 'boy' ? RETRY_AR_BOY : RETRY_AR_GIRL);
+      } else if (kind === 'win3') {
+        phrase = isEn
+          ? 'Amazing! Three stars! You are a superstar!'
+          : (state.profile.gender === 'boy' ? 'مذهل يا بطل! حصلت على ثلاث نجوم!' : 'مذهلة يا بطلة! حصلتِ على ثلاث نجوم!');
+      } else if (kind === 'win') {
+        phrase = isEn
+          ? 'Well done! Keep practicing!'
+          : (state.profile.gender === 'boy' ? 'أحسنت! استمر في اللعب والتعلم!' : 'أحسنتِ! استمري في اللعب والتعلم!');
+      }
+      if (phrase) {
+        showToast(phrase);
+        setTimeout(() => speakText(phrase, isEn ? 'en-US' : 'ar-EG'), 120);
+      }
+    }
+
     // =========================================================================
     // 3. CURRICULUM DATA (Egyptian MOE 2026-2027 Updated Structure)
     // =========================================================================
@@ -2212,10 +2256,10 @@
       if (idx === item.answer) {
         g.correct++;
         playTone('correct');
-        showToast(gText('برافو يا بطل! ⭐', 'برافو يا بطلة! ⭐'));
+        speakFeedback('correct');
       } else {
         playTone('wrong');
-        showToast('قريبة! الإجابة الصح باللون الأخضر');
+        speakFeedback('wrong');
       }
       render();
 
@@ -2300,10 +2344,10 @@
         if (attempt === item.target) {
           g.correct++;
           playTone('correct');
-          showToast(gText('ممتاز! الكلمة صح 🎉', 'ممتازة! الكلمة صح 🎉'));
+          speakFeedback('correct');
         } else {
           playTone('wrong');
-          showToast(`الإجابة الصحيحة: ${item.target}`);
+          speakFeedback('wrong');
         }
         setTimeout(() => {
           if (state.screen !== 'lesson' || state.game !== g) return;
@@ -2445,10 +2489,10 @@
       if (diff <= 1) {
         g.correct++;
         playTone('correct');
-        showToast(gText('قياس مضبوط جداً! 📏⭐', 'قياس مضبوط جداً! 📏⭐'));
+        speakFeedback('correct');
       } else {
         playTone('wrong');
-        showToast(`المطلوب ${item.targetCm} سم و ${item.targetMm} مم`);
+        speakFeedback('wrong');
       }
       render();
       setTimeout(() => {
@@ -2508,6 +2552,7 @@
           g.openIndices = [];
           g.locked = false;
           playTone('correct');
+          speakFeedback('correct');
           if (g.matchedPairs === g.lesson.pairs.length) {
             const stars = g.moves <= g.lesson.pairs.length + 3 ? 3 : g.moves <= g.lesson.pairs.length + 6 ? 2 : 1;
             setTimeout(() => finishGame(stars), 450);
@@ -2538,7 +2583,7 @@
       }
       saveState();
       playTone('win');
-      if (stars === 3) fireConfetti();
+      if (stars === 3) { fireConfetti(); speakFeedback('win3'); } else { speakFeedback('win'); }
       render();
     }
 
@@ -2856,7 +2901,7 @@
     render();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=4').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=5').then((reg) => {
           reg.update();
         }).catch(() => {});
       });
