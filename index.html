@@ -1797,31 +1797,109 @@
     }
 
     // Extra challenging English Plus questions for Language School track
-    const ENGLISH_PLUS_BONUS = {
+    // Advanced Language School Curriculum (Top Goal / Connect Plus Level)
+    const TOP_GOAL_EN_UNITS = {
       prekg: [
-        q('Which word starts with "B"?', 'B', ['🍌 Banana', '🍎 Apple', '🐱 Cat', '☀️ Sun'], 0, 'Banana', 'en-US'),
-        q('What comes after C?', 'A  B  C  ?', ['D', 'E', 'F', 'G'], 0, 'D', 'en-US')
+        { unit: 'Top Goal Starter • Phonics & Sight Words', lessons: [
+          { id: 'tg_pk_1', title: 'Beginning Sounds (Phonics)', badge: 'a / b / c', type: 'listen', items: [
+            q('Which starts with /s/ sound?', '/s/', ['☀️ Sun', '🍎 Apple', '🐶 Dog'], 0, 'Sun', 'en-US'),
+            q('Which starts with /m/ sound?', '/m/', ['🌙 Moon', '🐟 Fish', '🐱 Cat'], 0, 'Moon', 'en-US'),
+            q('Which starts with /t/ sound?', '/t/', ['🐯 Tiger', '🦁 Lion', '🐻 Bear'], 0, 'Tiger', 'en-US'),
+            q('Which word rhymes with CAT?', 'cat ~ ?', ['🎩 hat', '☀️ sun', '🐟 fish'], 0, 'hat', 'en-US')
+          ]},
+          { id: 'tg_pk_2', title: 'Sight Words & Short Sentences', badge: 'I see a', type: 'quiz', items: [
+            q('Complete: I see a red ____.', '🍎', ['apple', 'blue', 'jump'], 0),
+            q('Complete: It is ____ big dog.', '🐶', ['a', 'an', 'are'], 0),
+            q('What is this?', '🍌', ['It is a banana.', 'I am happy.', 'Good night.'], 0)
+          ]}
+        ]}
       ],
       kg1: [
-        q('Complete: I ___ a student.', 'I ___', ['am', 'is', 'are'], 0, 'I am a student', 'en-US'),
-        q('Choose the vowel letter:', 'Vowel?', ['E', 'B', 'T', 'M'], 0, 'E', 'en-US')
+        { unit: 'Top Goal KG1 • Phonics Blends & Reading', lessons: [
+          { id: 'tg_kg1_1', title: 'Short Vowels (a, e, i, o, u)', badge: 'CVC', type: 'quiz', items: [
+            q('Choose the short /i/ word:', 'i', ['p_g (pig)', 'c_t (cat)', 'd_g (dog)'], 0),
+            q('Choose the short /e/ word:', 'e', ['b_d (bed)', 'b_g (bag)', 's_n (sun)'], 0),
+            q('Choose the short /o/ word:', 'o', ['h_t (hot)', 'h_t (hat)', 'h_t (hit)'], 0),
+            q('Which letter is a VOWEL?', 'A E I O U', ['U', 'B', 'K', 'T'], 0)
+          ]},
+          { id: 'tg_kg1_2', title: 'Grammar: a / an & am/is/are', badge: 'a / an', type: 'quiz', items: [
+            q('Choose: ____ elephant', '🐘', ['an', 'a'], 0),
+            q('Choose: ____ orange', '🍊', ['an', 'a'], 0),
+            q('Complete: They ____ my friends.', 'They ___', ['are', 'is', 'am'], 0),
+            q('Complete: He ____ a doctor.', 'He ___', ['is', 'are', 'am'], 0)
+          ]}
+        ]}
       ],
       kg2: [
-        q('Choose the plural of "cat":', 'cat → ?', ['cats', 'cates', 'catss'], 0, 'cats', 'en-US'),
-        q('Which word rhymes with "SUN"?', 'Sun ~ ?', ['Run', 'Hat', 'Bed'], 0, 'Run', 'en-US')
+        { unit: 'Top Goal KG2 • Advanced Reading & Grammar', lessons: [
+          { id: 'tg_kg2_1', title: 'Digraphs (sh, ch, th, ph)', badge: 'sh ch th', type: 'quiz', items: [
+            q('Complete: ___ip (boat)', '🚢', ['sh', 'ch', 'th'], 0),
+            q('Complete: ___air (seat)', '🪑', ['ch', 'sh', 'ph'], 0),
+            q('Complete: ___ree (number 3)', '3️⃣', ['th', 'sh', 'ch'], 0),
+            q('Complete: ___one (call)', '📱', ['ph', 'th', 'ch'], 0)
+          ]},
+          { id: 'tg_kg2_2', title: 'Plurals & Verbs Challenge', badge: 'Plural', type: 'quiz', items: [
+            q('Plural of "child":', '1 child → 2 ?', ['children', 'childs', 'childes'], 0),
+            q('Plural of "tooth":', '1 tooth → 2 ?', ['teeth', 'tooths', 'toothes'], 0),
+            q('She ____ to school every day.', 'every day', ['goes', 'go', 'going'], 0),
+            q('Yesterday we ____ pizza.', 'yesterday', ['ate', 'eat', 'eating'], 0)
+          ]}
+        ]}
       ],
       g1: [
-        q('Complete: They ___ playing.', 'They ___', ['are', 'is', 'am'], 0, 'They are playing', 'en-US'),
-        q('Past tense of "PLAY":', 'Today: play → Yesterday:', ['played', 'plays', 'playing'], 0, 'played', 'en-US')
+        { unit: 'Top Goal 1 • Reading & Grammar Mastery', lessons: [
+          { id: 'tg_g1_1', title: 'Reading Comprehension', badge: '📖 Q&A', type: 'quiz', items: [
+            q('Read: "Sara wakes up at 7:00. She eats eggs and drinks milk." — What does Sara drink?', 'Story', ['milk', 'juice', 'tea'], 0),
+            q('Read: "Omar has two blue cats and one red ball." — How many cats?', 'Story', ['two', 'one', 'three'], 0),
+            q('Which sentence is CORRECT?', 'Grammar', ['She likes apples.', 'She like apples.', 'She liking apples.'], 0)
+          ]},
+          { id: 'tg_g1_2', title: 'Present Simple vs Continuous', badge: 'Tense', type: 'quiz', items: [
+            q('Right now, he ____ sleeping.', 'now', ['is', 'does', 'are'], 0),
+            q('Every Friday, we ____ grandma.', 'every Friday', ['visit', 'visiting', 'visited'], 0),
+            q('____ you like ice cream?', 'Question', ['Do', 'Does', 'Is'], 0)
+          ]}
+        ]}
       ],
       g2: [
-        q('Past tense of "GO":', 'go → ?', ['went', 'goed', 'going'], 0, 'went', 'en-US'),
-        q('Choose the correct article:', '___ elephant', ['An', 'A', 'Are'], 0, 'An elephant', 'en-US')
+        { unit: 'Top Goal 2 • Connect Plus Pro', lessons: [
+          { id: 'tg_g2_1', title: 'Irregular Past Tense', badge: 'V1 → V2', type: 'quiz', items: [
+            q('Past tense of BUY:', 'buy → ?', ['bought', 'buyed', 'buys'], 0),
+            q('Past tense of CATCH:', 'catch → ?', ['caught', 'catched', 'catching'], 0),
+            q('Past tense of SEE:', 'see → ?', ['saw', 'seed', 'seen'], 0),
+            q('Past tense of SWIM:', 'swim → ?', ['swam', 'swimmed', 'swims'], 0)
+          ]},
+          { id: 'tg_g2_2', title: 'Prepositions of Time (in/on/at)', badge: 'in on at', type: 'quiz', items: [
+            q('My birthday is ____ May.', 'month', ['in', 'on', 'at'], 0),
+            q('We play soccer ____ Friday.', 'day', ['on', 'in', 'at'], 0),
+            q('School starts ____ 8:00 AM.', 'exact time', ['at', 'on', 'in'], 0)
+          ]}
+        ]}
       ],
       g3: [
-        q('Choose the comparative form:', 'A cheetah is ___ than a cat.', ['faster', 'fast', 'fastest'], 0, 'faster', 'en-US'),
-        q('Past tense of "WRITE":', 'write → ?', ['wrote', 'writed', 'writing'], 0, 'wrote', 'en-US')
+        { unit: 'Top Goal 3 • Honors English', lessons: [
+          { id: 'tg_g3_1', title: 'Comparatives & Superlatives', badge: '-er / -est', type: 'quiz', items: [
+            q('The Nile is the ____ river in Africa.', 'long', ['longest', 'longer', 'long'], 0),
+            q('Gold is ____ expensive than silver.', 'expensive', ['more', 'most', 'er'], 0),
+            q('Mount Everest is ____ than other peaks.', 'high', ['higher', 'highest', 'high'], 0),
+            q('He is the ____ runner in class.', 'good', ['best', 'goodest', 'better'], 0)
+          ]},
+          { id: 'tg_g3_2', title: 'Reading & Synonyms', badge: '📘 Pro', type: 'quiz', items: [
+            q('Synonym (same meaning) of "ENORMOUS":', 'enormous =', ['huge', 'tiny', 'weak'], 0),
+            q('Synonym of "BRAVE":', 'brave =', ['courageous', 'scared', 'lazy'], 0),
+            q('Antonym of "ANCIENT":', 'ancient ↔', ['modern', 'old', 'historic'], 0),
+            q('Read: "Whales are mammals, not fish. They breathe air." — Whales breathe:', 'Fact', ['air', 'sand', 'rocks'], 0)
+          ]}
+        ]}
       ]
+    };
+
+    const ENGLISH_PLUS_BONUS = {
+      prekg: [q('Which word starts with "B"?', 'B', ['🍌 Banana', '🍎 Apple', '🐱 Cat'], 0, 'Banana', 'en-US')],
+      kg1: [q('Complete: I ___ happy today.', 'I ___', ['am', 'is', 'are'], 0, 'I am happy today', 'en-US')],
+      kg2: [q('Plural of "mouse":', 'mouse → ?', ['mice', 'mouses', 'mices'], 0, 'mice', 'en-US')],
+      g1: [q('Past tense of "PLAY":', 'play → ?', ['played', 'plays', 'playing'], 0, 'played', 'en-US')],
+      g2: [q('Past tense of "GO":', 'go → ?', ['went', 'goed', 'going'], 0, 'went', 'en-US')],
+      g3: [q('A cheetah is ___ than a lion.', 'fast', ['faster', 'fastest', 'fast'], 0, 'faster', 'en-US')]
     };
 
     // =========================================================================
@@ -1908,6 +1986,11 @@
           if (found) return found;
         }
       }
+      const tg = TOP_GOAL_EN_UNITS[state.profile.grade] || [];
+      for (const u of tg) {
+        const found = u.lessons.find(l => l.id === lessonId);
+        if (found) return found;
+      }
       return null;
     }
 
@@ -1932,7 +2015,11 @@
     function findNextSuggestedLesson() {
       const cur = CURRICULUM[state.profile.grade];
       for (const subj of cur.subjects) {
-        const units = subj.terms[state.term] || [];
+        let units = [...(subj.terms[state.term] || [])];
+      if (state.profile.track === 'en' && subj.id === 'english') {
+        const tg = TOP_GOAL_EN_UNITS[state.profile.grade] || [];
+        units = [...tg, ...units];
+      }
         for (const u of units) {
           for (const l of u.lessons) {
             if ((state.stars[l.id] || 0) < 3) {
@@ -2007,9 +2094,14 @@
                  <h1 class="text-2xl sm:text-3xl font-black text-[#0b3e45] leading-tight truncate">${title}</h1>
                  ${subtitle ? `<p class="text-xs sm:text-sm font-bold text-[#0e5760]/90 truncate">${subtitle}</p>` : ''}
                </div>`
-            : `<div class="flex items-center gap-1.5 bg-white/90 px-3 py-1.5 rounded-full shadow-sm border border-[#0e5760]/10">
-                 <span class="text-[#f7b731] text-lg">★</span>
-                 <span class="font-black text-sm text-[#0e5760]">${totalStars}</span>
+            : `<div class="flex items-center gap-1.5 shrink-0">
+                 <button onclick="handleInstallClick()" class="btn-3d bg-[#15803d] hover:bg-[#166534] text-white px-3 py-1.5 rounded-full text-xs font-black shadow border border-white/40 flex items-center gap-1">
+                   <span>⬇️</span><span>${state.profile.track==='en' ? 'Install' : 'تثبيت'}</span>
+                 </button>
+                 <div class="flex items-center gap-1 bg-white/95 px-2.5 py-1.5 rounded-full shadow-sm border border-[#0e5760]/10">
+                   <span class="text-[#f7b731] text-base">★</span>
+                   <span class="font-black text-xs text-[#0e5760]">${totalStars}</span>
+                 </div>
                </div>`
           }
 
@@ -2032,6 +2124,41 @@
       root.classList.add('hidden');
       root.classList.remove('flex');
       root.innerHTML = '';
+    }
+
+
+    // Real PWA Install Prompt Support
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      render();
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('تم تثبيت تطبيق مخبز بندق على جهازك! 🎉');
+      render();
+    });
+
+    function handleInstallClick() {
+      playTone('tap');
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => {
+          deferredInstallPrompt = null;
+          render();
+        }).catch(() => {});
+      } else {
+        openModal(`
+          <h3 class="text-xl font-black text-[#0b3e45] text-center mb-2">📲 تثبيت التطبيق على شاشتك</h3>
+          <p class="text-sm font-bold text-[#0e5760] mb-3 text-center">ثبّت <b>مخبز بندق التعليمي</b> ليفتح بملء الشاشة بدون شريط المتصفح:</p>
+          <div class="space-y-2.5 text-sm font-bold text-[#0b3e45] bg-[#e8f9f8] p-3.5 rounded-2xl mb-4">
+            <div>🤖 <b>أندرويد (Chrome):</b> اضغط قائمة <b>⋮</b> أعلى المتصفح ← <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</div>
+            <div>🍎 <b>آيفون (Safari):</b> اضغط زر <b>المشاركة</b> بالأسفل ← <b>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</b>.</div>
+          </div>
+          <button onclick="closeModal()" class="btn-3d btn-berry w-full py-2.5 rounded-2xl font-black">فهمت!</button>
+        `);
+      }
     }
 
     function toggleSound() {
@@ -2167,6 +2294,16 @@
               <button onclick="setTerm(1)" class="flex-1 py-1.5 rounded-full font-black text-sm transition ${state.term===1 ? 'bg-[#0e5760] text-white shadow' : 'text-[#0e5760]'}">الترم الأول</button>
               <button onclick="setTerm(2)" class="flex-1 py-1.5 rounded-full font-black text-sm transition ${state.term===2 ? 'bg-[#0e5760] text-white shadow' : 'text-[#0e5760]'}">الترم الثاني</button>
             </div>
+            <!-- Daily Star Goal Bar -->
+            <div class="w-full max-w-md bg-white/90 rounded-2xl px-4 py-2.5 shadow-sm border border-[#0e5760]/10">
+              <div class="flex items-center justify-between text-xs font-black text-[#0b3e45] mb-1">
+                <span>🎯 ${state.profile.track==='en' ? 'Daily Star Goal' : 'هدف اليوم'}</span>
+                <span>${Math.min(countTotalStars(), 15)} / 15 ★</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#d9f3f1] rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-l from-[#f7b731] to-[#ff9f43] rounded-full transition-all duration-500" style="width:${Math.min(100, Math.round((countTotalStars()/15)*100))}%"></div>
+              </div>
+            </div>
           </section>
 
           <!-- Subjects Dark Teal Tray -->
@@ -2200,6 +2337,11 @@
                   <div class="mt-1.5 text-[11px] font-bold text-white/90">${state.profile.track==='en' ? 'Speed Race ⏱️' : 'سباق الدقيقة ⏱️'}</div>
                 </button>
               ` : ''}
+              <button onclick="openMentalMath()" class="subject-card flex flex-col items-center text-center">
+                <div class="inner-tile w-full mb-2.5 text-2xl">🧠 ⚡</div>
+                <div class="font-black text-white text-base sm:text-lg leading-tight">${state.profile.track==='en' ? 'Mental Arithmetic' : 'الحساب الذهني'}</div>
+                <div class="text-[11px] font-bold text-[#ffd059] mt-0.5">${state.profile.track==='en' ? 'Blitz & Flash Math' : 'تدريب سريع وفلاش'}</div>
+              </button>
               <button onclick="openTracer()" class="subject-card flex flex-col items-center text-center">
                 <div class="inner-tile w-full mb-2.5 text-2xl">✍️ 🎨</div>
                 <div class="font-black text-white text-base sm:text-lg leading-tight">${state.profile.track==='en' ? 'Trace & Draw' : 'اكتب وارسم'}</div>
@@ -3179,6 +3321,249 @@
       speakFeedback('correct');
     }
 
+
+    // --- 6.9 MENTAL ARITHMETIC (الحساب الذهني) — ALL 6 STAGES ---
+    let mmState = null;
+
+    function genMentalProblem(grade) {
+      let a, b, op, expr, ans;
+      const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      if (grade === 'prekg') {
+        a = r(1, 4); b = r(1, 3); expr = `${a} + ${b}`; ans = a + b;
+      } else if (grade === 'kg1') {
+        if (Math.random() < 0.7) { a = r(1, 7); b = r(1, 5); expr = `${a} + ${b}`; ans = a + b; }
+        else { a = r(4, 9); b = r(1, 3); expr = `${a} − ${b}`; ans = a - b; }
+      } else if (grade === 'kg2') {
+        if (Math.random() < 0.6) { a = r(3, 12); b = r(2, 9); expr = `${a} + ${b}`; ans = a + b; }
+        else { a = r(8, 18); b = r(2, 7); expr = `${a} − ${b}`; ans = a - b; }
+      } else if (grade === 'g1') {
+        const pick = r(1, 3);
+        if (pick === 1) { a = r(10, 35); b = r(2, 9); expr = `${a} + ${b}`; ans = a + b; }
+        else if (pick === 2) { a = r(15, 45); b = r(3, 9); expr = `${a} − ${b}`; ans = a - b; }
+        else { a = r(1, 8) * 10; b = r(1, 9); expr = `${a} + ${b}`; ans = a + b; }
+      } else if (grade === 'g2') {
+        const pick = r(1, 3);
+        if (pick === 1) { a = r(20, 65); b = r(11, 29); expr = `${a} + ${b}`; ans = a + b; }
+        else if (pick === 2) { a = r(45, 95); b = r(12, 34); expr = `${a} − ${b}`; ans = a - b; }
+        else { a = [2, 3, 4, 5, 10][r(0, 4)]; b = r(2, 9); expr = `${a} × ${b}`; ans = a * b; }
+      } else {
+        const pick = r(1, 4);
+        if (pick === 1) { a = r(40, 140); b = r(15, 55); expr = `${a} + ${b}`; ans = a + b; }
+        else if (pick === 2) { a = r(70, 160); b = r(15, 49); expr = `${a} − ${b}`; ans = a - b; }
+        else if (pick === 3) { a = r(3, 12); b = r(3, 9); expr = `${a} × ${b}`; ans = a * b; }
+        else { b = r(2, 9); ans = r(2, 10); a = b * ans; expr = `${a} ÷ ${b}`; }
+      }
+      const opts = new Set([ans]);
+      while (opts.size < 4) {
+        const delta = [-4, -3, -2, -1, 1, 2, 3, 4, 10][r(0, 8)];
+        opts.add(Math.max(0, ans + delta));
+      }
+      return { expr, ans, options: [...opts].sort(() => Math.random() - 0.5) };
+    }
+
+    function openMentalMath() {
+      clearTimer();
+      playTone('tap');
+      mmState = { mode: 'menu', score: 0, total: 0, timeLeft: 60, cur: null, streak: 0, flashSeq: [], flashStep: -1, flashTotal: 0 };
+      state.screen = 'mental';
+      render();
+    }
+
+    function startMentalMode(mode) {
+      clearTimer();
+      playTone('tap');
+      if (mode === 'drill') {
+        mmState = { mode: 'drill', score: 0, total: 0, maxQ: 8, cur: genMentalProblem(state.profile.grade), streak: 0, locked: false };
+      } else if (mode === 'blitz') {
+        mmState = { mode: 'blitz', score: 0, total: 0, timeLeft: 60, cur: genMentalProblem(state.profile.grade), streak: 0, locked: false };
+        state.timerId = setInterval(() => {
+          if (state.screen !== 'mental' || !mmState || mmState.mode !== 'blitz') { clearTimer(); return; }
+          mmState.timeLeft--;
+          if (mmState.timeLeft <= 0) {
+            clearTimer();
+            mmState.mode = 'done';
+            playTone('win');
+            fireConfetti();
+            speakFeedback(mmState.score >= 6 ? 'win3' : 'win');
+          }
+          render();
+        }, 1000);
+      } else if (mode === 'flash') {
+        const len = state.profile.grade === 'prekg' ? 2 : (state.profile.grade === 'kg1' ? 3 : 4);
+        const maxNum = state.profile.grade === 'prekg' ? 4 : (state.profile.grade === 'g3' ? 12 : 9);
+        const seq = [];
+        let sum = 0;
+        for (let i = 0; i < len; i++) {
+          const n = Math.floor(Math.random() * maxNum) + 1;
+          const sign = (i === 0 || sum <= 3 || Math.random() < 0.7) ? 1 : -1;
+          seq.push({ text: sign === 1 ? (i === 0 ? `${n}` : `+${n}`) : `−${n}`, val: sign * n });
+          sum += sign * n;
+        }
+        const opts = new Set([sum]);
+        while (opts.size < 4) opts.add(Math.max(0, sum + (Math.floor(Math.random() * 5) - 2 || 3)));
+        mmState = {
+          mode: 'flash', score: 0, total: 0, flashSeq: seq, flashStep: 0,
+          flashAns: sum, flashOpts: [...opts].sort(() => Math.random() - 0.5), locked: false
+        };
+        render();
+        runFlashSequence();
+        return;
+      }
+      render();
+    }
+
+    function runFlashSequence() {
+      if (!mmState || mmState.mode !== 'flash' || state.screen !== 'mental') return;
+      if (mmState.flashStep < mmState.flashSeq.length) {
+        playTone('tap');
+        render();
+        setTimeout(() => {
+          if (!mmState || mmState.mode !== 'flash' || state.screen !== 'mental') return;
+          mmState.flashStep++;
+          runFlashSequence();
+        }, 1150);
+      } else {
+        render();
+      }
+    }
+
+    function answerMental(val) {
+      if (!mmState || mmState.locked) return;
+      const isEn = state.profile.track === 'en';
+      if (mmState.mode === 'flash') {
+        mmState.locked = true;
+        if (val === mmState.flashAns) {
+          playTone('correct'); fireConfetti();
+          showToast(isEn ? 'Amazing Mental Focus! 🧠⭐' : 'تركيز ذهني ممتاز! 🧠⭐');
+          speakFeedback('win3');
+          mmState.score = 1;
+        } else {
+          playTone('wrong');
+          showToast(isEn ? `Answer was ${mmState.flashAns}` : `الناتج الصحيح: ${mmState.flashAns}`);
+          speakFeedback('wrong');
+        }
+        mmState.mode = 'flash_done';
+        render();
+        return;
+      }
+      mmState.total++;
+      if (val === mmState.cur.ans) {
+        mmState.score++;
+        mmState.streak++;
+        playTone('correct');
+        if (mmState.streak % 3 === 0) showToast(isEn ? `Streak x${mmState.streak}! 🔥` : `سلسلة رائعة x${mmState.streak}! 🔥`);
+      } else {
+        mmState.streak = 0;
+        playTone('wrong');
+        showToast(`${mmState.cur.expr} = ${mmState.cur.ans}`);
+      }
+      if (mmState.mode === 'drill' && mmState.total >= mmState.maxQ) {
+        mmState.mode = 'done';
+        playTone('win');
+        if (mmState.score >= 6) { fireConfetti(); speakFeedback('win3'); } else speakFeedback('win');
+      } else {
+        mmState.cur = genMentalProblem(state.profile.grade);
+      }
+      render();
+    }
+
+    function renderMentalMath() {
+      const isEn = state.profile.track === 'en';
+      const title = isEn ? 'Mental Arithmetic' : 'الحساب الذهني';
+      const gradeObj = getGradeObj();
+
+      if (!mmState || mmState.mode === 'menu') {
+        return `
+          ${renderTopBar({ title, subtitle: `${gradeObj.label}`, backAction: "goScreen('home')" })}
+          <main class="flex-1 px-4 pb-8 pt-2 max-w-lg mx-auto w-full flex flex-col gap-3">
+            <div class="bg-white rounded-3xl p-5 shadow-xl text-center">
+              <div class="text-5xl mb-2">🧠⚡</div>
+              <h2 class="text-xl font-black text-[#0b3e45]">${isEn ? 'Train Your Brain!' : 'درّب عقلك بسرعة!'}</h2>
+              <p class="text-sm font-bold text-[#0e5760]/80 mt-1">${isEn ? 'Questions adapt automatically to your grade level.' : 'الأسئلة تتكيّف تلقائياً مع مستواك الدراسي.'}</p>
+            </div>
+            <button onclick="startMentalMode('drill')" class="subject-card w-full flex items-center justify-between px-5 py-4">
+              <div class="text-right">
+                <div class="font-black text-white text-lg">${isEn ? 'Quick Drill (8 Questions)' : 'تدريب سريع (8 مسائل)'}</div>
+                <div class="text-xs font-bold text-[#9de6e0]">${isEn ? 'Build speed & accuracy' : 'لبناء السرعة والدقة'}</div>
+              </div>
+              <span class="text-3xl">🎯</span>
+            </button>
+            <button onclick="startMentalMode('blitz')" class="subject-card w-full flex items-center justify-between px-5 py-4">
+              <div class="text-right">
+                <div class="font-black text-white text-lg">${isEn ? '60-Second Blitz' : 'سباق الـ 60 ثانية'}</div>
+                <div class="text-xs font-bold text-[#ffd059]">${isEn ? 'How many can you solve?' : 'كم مسألة ستحل في دقيقة؟'}</div>
+              </div>
+              <span class="text-3xl">⏱️</span>
+            </button>
+            <button onclick="startMentalMode('flash')" class="subject-card w-full flex items-center justify-between px-5 py-4">
+              <div class="text-right">
+                <div class="font-black text-white text-lg">${isEn ? 'Flash Mental Cards' : 'الفلاش الخاطف (أباكس)'}</div>
+                <div class="text-xs font-bold text-[#9de6e0]">${isEn ? 'Numbers flash fast, add them mentally!' : 'أرقام تظهر وتختفي بسرعة، اجمعها في ذهنك!'}</div>
+              </div>
+              <span class="text-3xl">✨</span>
+            </button>
+          </main>
+        `;
+      }
+
+      if (mmState.mode === 'done' || mmState.mode === 'flash_done') {
+        return `
+          ${renderTopBar({ title, subtitle: isEn ? 'Result' : 'النتيجة', backAction: 'openMentalMath()' })}
+          <main class="flex-1 px-5 flex flex-col items-center justify-center max-w-md mx-auto w-full text-center gap-4">
+            <img src="${ASSETS.mascot}" alt="بندق" class="w-32 h-32 rounded-full border-4 border-[#ffd059] shadow-xl object-cover mascot-float" />
+            <div class="bg-white rounded-3xl p-6 shadow-2xl w-full">
+              <h2 class="text-2xl font-black text-[#0b3e45]">${mmState.mode==='flash_done' ? (mmState.score ? (isEn ? 'Genius! 🧠' : 'عبقري! 🧠') : (isEn ? 'Good Try!' : 'محاولة طيبة!')) : `${mmState.score} / ${mmState.total}`}</h2>
+              <p class="font-bold text-[#0e5760]/80 text-sm my-3">${isEn ? 'Keep training daily to become a math champion!' : 'تدرّب يومياً لتصبح بطلاً في الحساب الذهني!'}</p>
+              <button onclick="openMentalMath()" class="btn-3d btn-berry w-full py-3 rounded-2xl font-black text-lg">${isEn ? 'Play Again 🔄' : 'العب تاني 🔄'}</button>
+            </div>
+          </main>
+        `;
+      }
+
+      if (mmState.mode === 'flash') {
+        const showing = mmState.flashStep < mmState.flashSeq.length;
+        return `
+          ${renderTopBar({ title: isEn ? 'Flash Mental' : 'الفلاش الخاطف', subtitle: isEn ? 'Watch carefully!' : 'ركّز جيداً!', backAction: 'openMentalMath()' })}
+          <main class="flex-1 px-4 pb-8 pt-6 max-w-md mx-auto w-full flex flex-col items-center gap-5">
+            ${showing ? `
+              <div class="w-full h-56 bg-[#0e5760] border-4 border-[#ffd059] rounded-3xl shadow-2xl flex items-center justify-center pop-in">
+                <span class="text-7xl font-black text-white" dir="ltr">${mmState.flashSeq[mmState.flashStep].text}</span>
+              </div>
+              <p class="font-extrabold text-[#0b3e45]">${mmState.flashStep + 1} / ${mmState.flashSeq.length}</p>
+            ` : `
+              <div class="bg-white rounded-3xl p-5 shadow-xl w-full text-center">
+                <p class="font-black text-xl text-[#0b3e45] mb-3">${isEn ? 'What is the final result?' : 'ما الناتج النهائي؟'}</p>
+                <div class="grid grid-cols-2 gap-3">
+                  ${mmState.flashOpts.map(o => `
+                    <button onclick="answerMental(${o})" class="btn-3d btn-gold py-4 rounded-2xl font-black text-2xl">${o}</button>
+                  `).join('')}
+                </div>
+              </div>
+            `}
+          </main>
+        `;
+      }
+
+      // Drill & Blitz UI
+      return `
+        ${renderTopBar({
+          title,
+          subtitle: mmState.mode === 'blitz' ? `⏱️ ${mmState.timeLeft}s • ★ ${mmState.score}` : `${mmState.total + 1}/${mmState.maxQ} • ★ ${mmState.score}`,
+          backAction: 'openMentalMath()'
+        })}
+        <main class="flex-1 px-4 pb-8 pt-3 max-w-md mx-auto w-full flex flex-col gap-4">
+          <div class="bg-white rounded-3xl py-8 px-4 shadow-xl text-center border-b-4 border-[#0e5760]/20">
+            <div class="text-5xl sm:text-6xl font-black text-[#0b3e45]" dir="ltr">${mmState.cur.expr} = ?</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            ${mmState.cur.options.map(o => `
+              <button onclick="answerMental(${o})" class="btn-3d btn-white py-5 rounded-2xl font-black text-2xl text-[#0b3e45]">${o}</button>
+            `).join('')}
+          </div>
+        </main>
+      `;
+    }
+
     // =========================================================================
     // 7. MAIN RENDER LOOP
     // =========================================================================
@@ -3192,6 +3577,7 @@
       else if (state.screen === 'tables') app.innerHTML = renderTables();
       else if (state.screen === 'parent') app.innerHTML = renderParentCorner();
       else if (state.screen === 'tracer') app.innerHTML = renderTracer();
+      else if (state.screen === 'mental') app.innerHTML = renderMentalMath();
     }
 
     // Expose globals for inline handlers
@@ -3201,14 +3587,14 @@
       pickBuildLetter, resetBuildWord, slideRuler, stepRuler, checkRuler,
       flipMemoryCard, openTables, selectBakeryTray, startTableQuiz,
       openTableMemory, showTableCheatSheet, openParentGate, verifyParentGate,
-      confirmResetProgress, doResetProgress, openGithubModal, closeModal, speakText, openTracer, setTracerChar, setTracerColor, clearTracerCanvas, celebrateTrace
+      confirmResetProgress, doResetProgress, openGithubModal, closeModal, speakText, openTracer, setTracerChar, setTracerColor, clearTracerCanvas, celebrateTrace, handleInstallClick, openMentalMath, startMentalMode, answerMental
     });
 
     loadState();
     render();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=6').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=7').then((reg) => {
           reg.update();
         }).catch(() => {});
       });
