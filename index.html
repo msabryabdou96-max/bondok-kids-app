@@ -6355,6 +6355,53 @@
     })();
 
 
+    
+    // =========================================================================
+    // 3E. V13 LONG DIVISION (القسمة المطولة) FOR GRADE 3 MATH (AR & EN)
+    // =========================================================================
+    (function addLongDivisionG3() {
+      const g3 = CURRICULUM['g3'];
+      if (!g3) return;
+      const mathSubj = g3.subjects.find(s => s.id === 'math');
+      if (!mathSubj) return;
+      if (!mathSubj.terms[2]) mathSubj.terms[2] = [];
+      mathSubj.terms[2].unshift({
+        unit: 'القسمة المطولة (Long Division)',
+        lessons: [
+          { id: 'g3_m_longdiv_exact', title: 'القسمة المطولة بدون باقٍ', badge: '84 ÷ 4 ➗', type: 'quiz', items: [
+            q('أوجد ناتج القسمة المطولة: 84 ÷ 4', '4 ) 84', ['21', '22', '12', '24'], 0, '84 تقسيم 4 يساوي 21'),
+            q('أوجد ناتج: 96 ÷ 3', '3 ) 96', ['32', '31', '33', '23'], 0, '96 تقسيم 3 يساوي 32'),
+            q('أوجد ناتج: 125 ÷ 5', '5 ) 125', ['25', '20', '35', '15'], 0, '125 تقسيم 5 يساوي 25'),
+            q('أوجد ناتج: 144 ÷ 6', '6 ) 144', ['24', '22', '26', '14'], 0, '144 تقسيم 6 يساوي 24'),
+            q('أوجد ناتج: 248 ÷ 4', '4 ) 248', ['62', '64', '42', '52'], 0, '248 تقسيم 4 يساوي 62'),
+            q('أوجد ناتج: 315 ÷ 5', '5 ) 315', ['63', '61', '53', '73'], 0, '315 تقسيم 5 يساوي 63')
+          ]},
+          { id: 'g3_m_longdiv_rem', title: 'القسمة المطولة مع الباقي', badge: '47 ÷ 5 (R)', type: 'quiz', items: [
+            q('47 ÷ 5 = ؟ (مع الباقي)', '5 ) 47', ['9 والباقي 2', '8 والباقي 7', '9 والباقي 1'], 0, 'تسعة والباقي اثنان'),
+            q('53 ÷ 4 = ؟ (مع الباقي)', '4 ) 53', ['13 والباقي 1', '12 والباقي 5', '13 والباقي 2'], 0, 'ثلاثة عشر والباقي واحد'),
+            q('65 ÷ 6 = ؟ (مع الباقي)', '6 ) 65', ['10 والباقي 5', '11 والباقي 1', '10 والباقي 4'], 0, 'عشرة والباقي خمسة'),
+            q('74 ÷ 3 = ؟ (مع الباقي)', '3 ) 74', ['24 والباقي 2', '23 والباقي 5', '24 والباقي 1'], 0, 'أربعة وعشرون والباقي اثنان'),
+            q('أول خطوة في القسمة المطولة هي:', 'ترتيب الخطوات', ['اقسم (Divide)', 'اطرح (Subtract)', 'نزّل الرقم (Bring down)'], 0, 'اقسم')
+          ]},
+          { id: 'g3_m_longdiv_word', title: 'مسائل كلامية على القسمة', badge: '➗ 📖', type: 'quiz', items: [
+            q('خبز بندق 96 قطعة كوكيز ووزعها بالتساوي على 4 صوانٍ. كم قطعة في كل صينية؟', '96 ÷ 4', ['24 قطعة', '22 قطعة', '26 قطعة'], 0, 'أربعة وعشرون قطعة'),
+            q('مع المعلم 135 قلماً يريد توزيعها بالتساوي على 5 فصول. كم قلماً لكل فصل؟', '135 ÷ 5', ['27 قلماً', '25 قلماً', '29 قلماً'], 0, 'سبعة وعشرون قلماً'),
+            q('لإيجاد ناتج 85 ÷ 5 نتحقق بالضرب: 17 × 5 = ؟', 'التحقق بالضرب', ['85', '75', '95'], 0, 'خمسة وثمانون')
+          ]}
+        ]
+      });
+      // Add interactive Long Division visual guide inside g3 math English labels too
+      if (typeof UNIT_EN_MAP !== 'undefined') {
+        UNIT_EN_MAP['القسمة المطولة (Long Division)'] = 'Long Division (Exact & Remainder)';
+      }
+      if (typeof PHRASE_EN_MAP !== 'undefined') {
+        PHRASE_EN_MAP['القسمة المطولة بدون باقٍ'] = 'Long Division (No Remainder)';
+        PHRASE_EN_MAP['القسمة المطولة مع الباقي'] = 'Long Division (With Remainder)';
+        PHRASE_EN_MAP['مسائل كلامية على القسمة'] = 'Long Division Word Problems';
+      }
+    })();
+
+
     const ENGLISH_PLUS_BONUS = {
       prekg: [q('Which word starts with "B"?', 'B', ['🍌 Banana', '🍎 Apple', '🐱 Cat'], 0, 'Banana', 'en-US')],
       kg1: [q('Complete: I ___ happy today.', 'I ___', ['am', 'is', 'are'], 0, 'I am happy today', 'en-US')],
@@ -7711,6 +7758,124 @@
     }
 
 
+    function openParentGate() {
+      playTone('tap');
+      const a = Math.floor(Math.random() * 6) + 5;
+      const b = Math.floor(Math.random() * 5) + 3;
+      const ans = a + b;
+      openModal(`
+        <h3 class="text-xl font-black text-[#0b3e45] text-center mb-2">ركن الأهل 👨‍👩‍👧</h3>
+        <p class="text-sm font-bold text-[#0e5760]/80 text-center mb-4">للتحقق أنك ولي الأمر، ما ناتج:</p>
+        <div class="text-3xl font-black text-center text-[#d81b4c] mb-4" dir="ltr">${a} + ${b} = ?</div>
+        <input id="parent-gate-input" type="number" placeholder="اكتب الناتج" class="w-full text-center text-xl font-black py-2.5 rounded-2xl border-2 border-[#4ac4bc] outline-none mb-3" />
+        <div class="flex gap-2">
+          <button onclick="verifyParentGate(${ans})" class="btn-3d btn-berry flex-1 py-2.5 rounded-2xl font-black">دخول</button>
+          <button onclick="closeModal()" class="btn-3d btn-white px-5 py-2.5 rounded-2xl font-black">إلغاء</button>
+        </div>
+      `);
+    }
+
+    function verifyParentGate(expected) {
+      const inp = document.getElementById('parent-gate-input');
+      if (inp && Number(inp.value) === expected) {
+        closeModal();
+        goScreen('parent');
+      } else {
+        playTone('wrong');
+        showToast('الإجابة غير صحيحة، حاول مرة أخرى');
+      }
+    }
+
+    function renderParentCorner() {
+      const cur = CURRICULUM[state.profile.grade];
+      const gradeObj = getGradeObj();
+      const totalStars = countTotalStars();
+      const completedLessons = Object.keys(state.stars).length;
+
+      return `
+        ${renderTopBar({
+          title: 'ركن الأهل',
+          subtitle: `تقرير التقدم • ${gradeObj.label}`,
+          backAction: "goScreen('home')"
+        })}
+        <main class="flex-1 px-4 pb-8 pt-2 max-w-xl mx-auto w-full flex flex-col gap-4">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white rounded-2xl p-3 text-center shadow">
+              <div class="text-2xl font-black text-[#f7b731]">★ ${totalStars}</div>
+              <div class="text-xs font-bold text-[#0e5760]">مجموع النجوم</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3 text-center shadow">
+              <div class="text-2xl font-black text-[#0e5760]">${completedLessons}</div>
+              <div class="text-xs font-bold text-[#0e5760]">دروس مكتملة</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3 text-center shadow">
+              <div class="text-2xl font-black text-[#d81b4c]">${state.streak} 🔥</div>
+              <div class="text-xs font-bold text-[#0e5760]">أيام متتالية</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 shadow-xl flex flex-col gap-3">
+            <h3 class="font-black text-lg text-[#0b3e45]">التقدم حسب المادة (${gradeObj.label})</h3>
+            ${cur.subjects.map(subj => {
+              const st = countSubjectStats(subj);
+              const pct = st.maxStars > 0 ? Math.round((st.earnedStars / st.maxStars) * 100) : 0;
+              return `
+                <div>
+                  <div class="flex justify-between text-sm font-bold text-[#0b3e45] mb-1">
+                    <span>${getSubjDisplayName(subj)}</span>
+                    <span>${st.earnedStars} / ${st.maxStars} نجوم (${pct}%)</span>
+                  </div>
+                  <div class="w-full h-3 bg-[#e5f5f4] rounded-full overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${subj.color};"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="goScreen('onboarding')" class="btn-3d btn-gold py-3 rounded-2xl font-black text-sm">تغيير المرحلة / الطالب</button>
+            <button onclick="confirmResetProgress()" class="btn-3d bg-[#fee2e2] text-[#991b1b] border-2 border-[#fca5a5] py-3 rounded-2xl font-black text-sm">إعادة ضبط النجوم</button>
+          </div>
+        </main>
+      `;
+    }
+
+    function confirmResetProgress() {
+      openModal(`
+        <h3 class="text-xl font-black text-[#0b3e45] text-center mb-2">تأكيد إعادة الضبط</h3>
+        <p class="text-sm font-bold text-[#0e5760]/80 text-center mb-4">هل تريد مسح جميع النجوم المحفوظة والبدء من جديد؟</p>
+        <div class="flex gap-2">
+          <button onclick="doResetProgress()" class="btn-3d btn-berry flex-1 py-2.5 rounded-2xl font-black">نعم، امسح</button>
+          <button onclick="closeModal()" class="btn-3d btn-white flex-1 py-2.5 rounded-2xl font-black">إلغاء</button>
+        </div>
+      `);
+    }
+
+    function doResetProgress() {
+      state.stars = {};
+      saveState();
+      closeModal();
+      showToast('تمت إعادة ضبط النجوم بنجاح');
+      render();
+    }
+
+    function openGithubModal() {
+      playTone('tap');
+      openModal(`
+        <h3 class="text-xl font-black text-[#0b3e45] text-center mb-2">🐙 نشر التطبيق على GitHub Pages</h3>
+        <p class="text-sm font-bold text-[#0e5760] mb-3 leading-relaxed">هذا التطبيق مبني كملف HTML واحد متكامل بدون حاجة لأي سيرفر أو أدوات بناء، يمكنك رفعه مباشرة:</p>
+        <ol class="text-sm font-bold text-[#0b3e45] space-y-2 list-decimal list-inside bg-[#e8f9f8] p-3.5 rounded-2xl mb-4">
+          <li>أنشئ مستودعاً جديداً (Repository) على GitHub باسم مثل <code class="bg-white px-1.5 rounded">bondok-kids-app</code>.</li>
+          <li>ارفع الملف باسم <code class="bg-white px-1.5 rounded">index.html</code> داخل المستودع.</li>
+          <li>من الإعدادات <b>Settings → Pages</b> اختر فرع <b>main</b> ثم اضغط <b>Save</b>.</li>
+          <li>خلال ثوانٍ سيعمل التطبيق برابط مباشر على الموبايل والتابلت والكمبيوتر!</li>
+        </ol>
+        <button onclick="closeModal()" class="btn-3d btn-berry w-full py-2.5 rounded-2xl font-black">تمام!</button>
+      `);
+    }
+
+
     // --- 6.8 TRACE & DRAW CANVAS (مستوحى من هيا نتعلم) ---
     let tracerItems = ['أ','ب','ت','ث','ج','ح','خ','د','ر','س','ش','ص','ع','ف','ق','ك','ل','م','ن','هـ','و','ي','A','B','C','D','1','2','3','4','5'];
     let tracerIdx = 0;
@@ -8183,7 +8348,7 @@
     render();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=12').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=13').then((reg) => {
           reg.update();
         }).catch(() => {});
       });
