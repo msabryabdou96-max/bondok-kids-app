@@ -8187,7 +8187,7 @@
 
     function drawGuideToCanvas(ctx, pack, item, w, h, color, isTol) {
       if (pack.mode === 'shape') {
-        drawTracerGuideShape(ctx, item.id, w, h, color, isTol ? 34 : 10);
+        drawTracerGuideShape(ctx, item.id, w, h, color, isTol ? 22 : 10);
       } else {
         const fs = getTracerFontSize(item, w);
         ctx.save();
@@ -8196,7 +8196,7 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         if (isTol) {
-          const offs = [-16, -8, 0, 8, 16];
+          const offs = [-8, -4, 0, 4, 8];
           for (const ox of offs) {
             for (const oy of offs) ctx.fillText(item, w / 2 + ox, h / 2 + oy);
           }
@@ -8278,7 +8278,7 @@
       const ctx = canvas.getContext('2d');
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.lineWidth = pack.mode === 'shape' ? 14 : (String(item).length > 3 ? 11 : 18);
+      ctx.lineWidth = pack.mode === 'shape' ? 12 : (String(item).length > 3 ? 10 : 15);
       let drawing = false;
 
       const getPos = (e) => {
@@ -8343,11 +8343,11 @@
       const tctx = tol.getContext('2d');
       drawGuideToCanvas(tctx, pack, item, w, h, '#000', true);
 
-      // 3. Dilated user ink canvas (so a clean centered finger line covers fat Arabic glyphs like ث / ب / ج!)
+      // 3. Gently dilated user ink canvas (fair for centered lines on bold Arabic letters, NOT scribbles!)
       const uTol = document.createElement('canvas');
       uTol.width = w; uTol.height = h;
       const utCtx = uTol.getContext('2d');
-      const offs = [-14, -7, 0, 7, 14];
+      const offs = [-7, 0, 7];
       for (const ox of offs) {
         for (const oy of offs) utCtx.drawImage(canvas, ox, oy);
       }
@@ -8379,10 +8379,15 @@
 
       const coverage = guidePixels > 0 ? coveredPixels / guidePixels : 0;
       const precision = inkPixels > 0 ? insideTolPixels / inkPixels : 0;
-      const scorePct = Math.round(((coverage * 0.5) + (precision * 0.5)) * 100);
+      const inkRatio = guidePixels > 0 ? inkPixels / guidePixels : 99;
+      const isScribble = inkRatio > 1.35;
+      const scorePct = Math.round(((coverage * 0.45) + (precision * 0.55)) * 100);
 
-      // Fair, accurate pass rules: must trace most of the shape/letter AND stay on the guide!
-      if (coverage >= 0.58 && precision >= 0.56) {
+      // Strict anti-scribble validator:
+      // 1) Must cover >= 65% of the actual letter/shape (including dots)
+      // 2) Must keep >= 74% of drawn ink tightly inside the ±8px guide corridor
+      // 3) Must NOT flood the canvas with excessive scribble ink (inkRatio <= 1.35)
+      if (!isScribble && coverage >= 0.65 && precision >= 0.74) {
         playTone('correct');
         if (window.confetti) confetti({ particleCount: 70, spread: 70, origin: { y: 0.65 } });
         const bonusKey = `trace_${state.profile.grade}_${pack.id}_${tracerIdx}`;
@@ -8394,9 +8399,14 @@
         }, 1200);
       } else {
         playTone('wrong');
-        const msg = coverage < 0.58
-          ? (isEn ? `Trace all parts (${scorePct}%)` : `كمّل رسم كل أجزاء الشكل أو الحرف (${scorePct}%)`)
-          : (isEn ? `Stay on the lines (${scorePct}%)` : `حاول أن تبقى فوق الخط (${scorePct}%)`);
+        let msg;
+        if (isScribble) {
+          msg = isEn ? `Too many extra lines! Clear and trace neatly (${scorePct}%)` : `خطوط كثيرة خارج الحرف! امسح وأعد التتبع بدقة (${scorePct}%)`;
+        } else if (precision < 0.74) {
+          msg = isEn ? `Stay inside the lines! Try again (${scorePct}%)` : `خارج الخط! حاول مرة أخرى بدقة (${scorePct}%)`;
+        } else {
+          msg = isEn ? `Trace all parts including dots (${scorePct}%)` : `كمّل كل أجزاء الحرف والنقاط (${scorePct}%)`;
+        }
         showToast(msg);
         speakFeedback(false, isEn ? 'en-US' : 'ar-EG');
       }
@@ -8674,7 +8684,7 @@
     render();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=14').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=15').then((reg) => {
           reg.update();
         }).catch(() => {});
       });
