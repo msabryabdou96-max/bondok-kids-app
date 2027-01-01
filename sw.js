@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bondok-kids-v11';
+const CACHE_NAME = 'bondok-kids-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
