@@ -1797,101 +1797,4384 @@
     }
 
     // Extra challenging English Plus questions for Language School track
-    // Advanced Language School Curriculum (Top Goal / Connect Plus Level)
-    const TOP_GOAL_EN_UNITS = {
-      prekg: [
-        { unit: 'Top Goal Starter • Phonics & Sight Words', lessons: [
-          { id: 'tg_pk_1', title: 'Beginning Sounds (Phonics)', badge: 'a / b / c', type: 'listen', items: [
-            q('Which starts with /s/ sound?', '/s/', ['☀️ Sun', '🍎 Apple', '🐶 Dog'], 0, 'Sun', 'en-US'),
-            q('Which starts with /m/ sound?', '/m/', ['🌙 Moon', '🐟 Fish', '🐱 Cat'], 0, 'Moon', 'en-US'),
-            q('Which starts with /t/ sound?', '/t/', ['🐯 Tiger', '🦁 Lion', '🐻 Bear'], 0, 'Tiger', 'en-US'),
-            q('Which word rhymes with CAT?', 'cat ~ ?', ['🎩 hat', '☀️ sun', '🐟 fish'], 0, 'hat', 'en-US')
+    // TRUE, DEDICATED Connect Plus Curriculum for Language Schools (Term 1 & Term 2)
+    const CONNECT_PLUS_SKILLS = {
+  "kg1": {
+    "title": "Connect Plus • Kindergarten 1 (4-5 years)",
+    "phonics": [
+      "Letter sounds A-Z",
+      "Initial letter recognition",
+      "Simple rhyming words"
+    ],
+    "grammar": [
+      "Oral singular vs plural",
+      "Implicit articles (a/an)",
+      "Basic greetings and self-introduction"
+    ],
+    "writing": [
+      "Pre-writing tracing lines",
+      "Letter formation (uppercase & lowercase)"
+    ]
+  },
+  "kg2": {
+    "title": "Connect Plus • Kindergarten 2 (5-6 years)",
+    "phonics": [
+      "CVC words blending (cat, pen, sit, hot, sun)",
+      "Basic digraphs (sh, ch, th)"
+    ],
+    "grammar": [
+      "Subject pronouns (I, He, She, It)",
+      "Verb to be (am, is, are)",
+      "Demonstratives (This is)",
+      "Possessive adjectives (my, your)",
+      "Modal verb (can)"
+    ],
+    "writing": [
+      "Copying 3-letter words",
+      "Writing simple 3-word sentences"
+    ]
+  },
+  "g1": {
+    "title": "Connect Plus • Primary 1 (6-7 years)",
+    "phonics": [
+      "Long vowels (a_e, ee, i_e, o_e, u_e)",
+      "Consonant blends (bl, cl, fl, st, sp)"
+    ],
+    "grammar": [
+      "Articles (a/an)",
+      "Verb to be (affirmative, negative, question)",
+      "Demonstratives (This/These, That/Those)",
+      "Verb to have (have/has)",
+      "Prepositions of place (in, on, under, next to)",
+      "Present Continuous",
+      "Simple Comparatives (-er than)",
+      "Question words (What, Who, Where, How many, How old)"
+    ],
+    "writing": [
+      "Subject + Verb + Object sentence structure",
+      "Capitalization and basic punctuation (period, question mark)"
+    ]
+  },
+  "g2": {
+    "title": "Connect Plus • Primary 2 (7-8 years)",
+    "phonics": [
+      "Vowel teams (ea, oa, ai, ay, ow, ou)",
+      "R-controlled vowels (ar, er, ir, or, ur)"
+    ],
+    "grammar": [
+      "Present Simple (habits & facts)",
+      "Adverbs of frequency (always, usually, sometimes, never)",
+      "Possessive pronouns (mine, yours, his, hers)",
+      "Past Simple (regular verbs & common irregulars: was/were, went, saw, ate)",
+      "There was / There were",
+      "Superlatives (the tallest, the biggest)"
+    ],
+    "writing": [
+      "Writing a 3-4 sentence descriptive paragraph",
+      "Using connectors (and, but)"
+    ]
+  },
+  "g3": {
+    "title": "Connect Plus • Primary 3 (8-9 years)",
+    "phonics": [
+      "Prefixes and suffixes (un-, re-, -ful, -less, -ly)",
+      "Silent letters (kn, wr, mb)",
+      "Multi-syllable word decoding"
+    ],
+    "grammar": [
+      "Past Simple (expanded irregulars)",
+      "Future Simple (will & going to)",
+      "Reflexive pronouns (myself, yourself, himself, herself, ourselves, themselves)",
+      "Conjunctions (and, but, so, because)",
+      "Past Continuous (was/were + V-ing)",
+      "Zero and First Conditionals (If...)",
+      "Basic Passive Voice (Present & Past)"
+    ],
+    "writing": [
+      "Writing a structured 5-7 sentence paragraph (topic sentence, supporting details, conclusion)",
+      "Writing simple emails and stories"
+    ]
+  }
+};
+
+    const CONNECT_PLUS_BY_TERM = {
+  "prekg": {
+    "1": [
+      {
+        "unit": "Pre-KG Plus • Phonics A–M",
+        "grammar_focus": "Letter recognition & first sounds",
+        "vocab": [
+          "apple",
+          "ball",
+          "cat",
+          "dog",
+          "egg",
+          "fish"
+        ],
+        "lessons": [
+          {
+            "id": "cp_pre_t1",
+            "title": "A–M Sound Adventure",
+            "badge": "A–M",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Which word starts with 'A'?",
+                "display": "A",
+                "options": [
+                  "Apple",
+                  "Ball",
+                  "Cat"
+                ],
+                "answer": 0,
+                "speech": "Apple",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which word starts with 'B'?",
+                "display": "B",
+                "options": [
+                  "Banana",
+                  "Dog",
+                  "Fish"
+                ],
+                "answer": 0,
+                "speech": "Banana",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which word starts with 'C'?",
+                "display": "C",
+                "options": [
+                  "Cat",
+                  "Egg",
+                  "Sun"
+                ],
+                "answer": 0,
+                "speech": "Cat",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "unit": "Pre-KG Plus • Phonics N–Z",
+        "grammar_focus": "Tracing & everyday words",
+        "vocab": [
+          "nose",
+          "orange",
+          "pen",
+          "sun",
+          "tree",
+          "zebra"
+        ],
+        "lessons": [
+          {
+            "id": "cp_pre_t2",
+            "title": "N–Z Sound Adventure",
+            "badge": "N–Z",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Which word starts with 'S'?",
+                "display": "S",
+                "options": [
+                  "Sun",
+                  "Pen",
+                  "Nose"
+                ],
+                "answer": 0,
+                "speech": "Sun",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which word starts with 'T'?",
+                "display": "T",
+                "options": [
+                  "Tree",
+                  "Orange",
+                  "Zebra"
+                ],
+                "answer": 0,
+                "speech": "Tree",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which word starts with 'Z'?",
+                "display": "Z",
+                "options": [
+                  "Zebra",
+                  "Apple",
+                  "Ball"
+                ],
+                "answer": 0,
+                "speech": "Zebra",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "kg1": {
+    "1": [
+      {
+        "unit": "Unit 1: Hello! (Me and My Family)",
+        "grammar_focus": "I am [Name]. This is my [family member].",
+        "vocab": [
+          "mother",
+          "father",
+          "sister",
+          "brother",
+          "baby",
+          "hello",
+          "goodbye"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg1_u1_vocab",
+            "title": "Family & Greetings",
+            "badge": "👋 👨‍👩‍👧",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "What do we say when we meet someone?",
+                "display": "Hello!",
+                "options": [
+                  "Hello",
+                  "Goodbye",
+                  "Night"
+                ],
+                "answer": 0,
+                "speech": "Hello",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: This is my ____. (mom)",
+                "display": "👩",
+                "options": [
+                  "mother",
+                  "father",
+                  "brother"
+                ],
+                "answer": 0,
+                "speech": "This is my mother",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: This is my ____. (dad)",
+                "display": "👨",
+                "options": [
+                  "father",
+                  "sister",
+                  "baby"
+                ],
+                "answer": 0,
+                "speech": "This is my father",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: ____ am Omar.",
+                "display": "I / He",
+                "options": [
+                  "I",
+                  "She",
+                  "They"
+                ],
+                "answer": 0,
+                "speech": "I am Omar",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "What do we say when leaving?",
+                "display": "👋",
+                "options": [
+                  "Goodbye",
+                  "Hello",
+                  "Apple"
+                ],
+                "answer": 0,
+                "speech": "Goodbye",
+                "lang": "en-US"
+              }
+            ]
+          },
+          {
+            "id": "cp_kg1_u1_mem",
+            "title": "Family Match Game",
+            "badge": "🎴",
+            "type": "memory",
+            "pairs": [
+              [
+                "Mother",
+                "👩"
+              ],
+              [
+                "Father",
+                "👨"
+              ],
+              [
+                "Sister",
+                "👧"
+              ],
+              [
+                "Brother",
+                "👦"
+              ],
+              [
+                "Baby",
+                "👶"
+              ],
+              [
+                "Hello",
+                "👋"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 2: My Body and Senses",
+        "grammar_focus": "I have two eyes. I can see.",
+        "vocab": [
+          "eyes",
+          "ears",
+          "nose",
+          "mouth",
+          "hands",
+          "see",
+          "hear",
+          "smell",
+          "taste",
+          "touch"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg1_u2_vocab",
+            "title": "My Body & Senses",
+            "badge": "👀 👂",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "I have two ____. I can see.",
+                "display": "👀",
+                "options": [
+                  "eyes",
+                  "ears",
+                  "nose"
+                ],
+                "answer": 0,
+                "speech": "I have two eyes. I can see.",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "I can ____ with my ears.",
+                "display": "👂",
+                "options": [
+                  "hear",
+                  "taste",
+                  "smell"
+                ],
+                "answer": 0,
+                "speech": "I can hear with my ears.",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "I can ____ with my nose.",
+                "display": "👃",
+                "options": [
+                  "smell",
+                  "see",
+                  "touch"
+                ],
+                "answer": 0,
+                "speech": "I can smell with my nose.",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "I can ____ with my hands.",
+                "display": "✋",
+                "options": [
+                  "touch",
+                  "hear",
+                  "see"
+                ],
+                "answer": 0,
+                "speech": "I can touch with my hands.",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 3: Colors and Shapes",
+        "grammar_focus": "It is a red circle.",
+        "vocab": [
+          "red",
+          "blue",
+          "yellow",
+          "green",
+          "circle",
+          "square",
+          "triangle",
+          "star"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg1_u3_vocab",
+            "title": "Colors & Shapes",
+            "badge": "🔴 🔺",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "What shape is a ball?",
+                "display": "⚽",
+                "options": [
+                  "circle",
+                  "square",
+                  "triangle"
+                ],
+                "answer": 0,
+                "speech": "It is a circle",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: It is a ____ circle.",
+                "display": "🔴",
+                "options": [
+                  "red",
+                  "blue",
+                  "green"
+                ],
+                "answer": 0,
+                "speech": "It is a red circle",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A shape with 3 sides is a:",
+                "display": "🔺",
+                "options": [
+                  "triangle",
+                  "square",
+                  "circle"
+                ],
+                "answer": 0,
+                "speech": "triangle",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A shape with 4 equal sides is a:",
+                "display": "🟦",
+                "options": [
+                  "square",
+                  "star",
+                  "circle"
+                ],
+                "answer": 0,
+                "speech": "square",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 4: My Classroom",
+        "grammar_focus": "What is this? It is a book.",
+        "vocab": [
+          "book",
+          "bag",
+          "pen",
+          "pencil",
+          "chair",
+          "table"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg1_u4_vocab",
+            "title": "What Is This? (Classroom)",
+            "badge": "📚 ✏️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "What is this?",
+                "display": "📚",
+                "options": [
+                  "It is a book.",
+                  "It is a cat.",
+                  "It is a car."
+                ],
+                "answer": 0,
+                "speech": "It is a book",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "What is this?",
+                "display": "✏️",
+                "options": [
+                  "It is a pencil.",
+                  "It is a bag.",
+                  "It is a chair."
+                ],
+                "answer": 0,
+                "speech": "It is a pencil",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "What is this?",
+                "display": "🎒",
+                "options": [
+                  "It is a bag.",
+                  "It is a pen.",
+                  "It is a table."
+                ],
+                "answer": 0,
+                "speech": "It is a bag",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We sit on a ____.",
+                "display": "🪑",
+                "options": [
+                  "chair",
+                  "book",
+                  "pencil"
+                ],
+                "answer": 0,
+                "speech": "chair",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "unit": "Unit 5: Animals Around Us",
+        "grammar_focus": "It is a cat. Cats say meow.",
+        "vocab": [
+          "cat",
+          "dog",
+          "bird",
+          "fish",
+          "cow",
+          "sheep",
+          "duck",
+          "horse"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg1_u5_vocab",
+            "title": "Animals Around Us",
+            "badge": "🐱 🐄",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Cats say ____.",
+                "display": "🐱",
+                "options": [
+                  "meow",
+                  "moo",
+                  "quack"
+                ],
+                "answer": 0,
+                "speech": "Cats say meow",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which animal swims in water?",
+                "display": "🐟",
+                "options": [
+                  "fish",
+                  "horse",
+                  "bird"
+                ],
+                "answer": 0,
+                "speech": "fish",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which animal says 'moo'?",
+                "display": "🐄",
+                "options": [
+                  "cow",
+                  "dog",
+                  "duck"
+                ],
+                "answer": 0,
+                "speech": "cow",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "It is a ____.",
+                "display": "🦆",
+                "options": [
+                  "duck",
+                  "sheep",
+                  "cat"
+                ],
+                "answer": 0,
+                "speech": "It is a duck",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 6: Healthy Food",
+        "grammar_focus": "I like apples. I don't like milk.",
+        "vocab": [
+          "apple",
+          "banana",
+          "orange",
+          "milk",
+          "water",
+          "bread",
+          "egg"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg1_u6_vocab",
+            "title": "I Like / I Don't Like",
+            "badge": "🍎 🥛",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Complete: I ____ apples.",
+                "display": "👍 🍎",
+                "options": [
+                  "like",
+                  "don't",
+                  "am"
+                ],
+                "answer": 0,
+                "speech": "I like apples",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: I ____ like milk.",
+                "display": "👎 🥛",
+                "options": [
+                  "don't",
+                  "am",
+                  "is"
+                ],
+                "answer": 0,
+                "speech": "I don't like milk",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which fruit is yellow?",
+                "display": "🍌",
+                "options": [
+                  "banana",
+                  "apple",
+                  "egg"
+                ],
+                "answer": 0,
+                "speech": "banana",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We drink ____ to stay healthy.",
+                "display": "💧",
+                "options": [
+                  "water",
+                  "bread",
+                  "pencil"
+                ],
+                "answer": 0,
+                "speech": "water",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 7: Transportation",
+        "grammar_focus": "I go by car.",
+        "vocab": [
+          "car",
+          "bus",
+          "train",
+          "plane",
+          "boat",
+          "bike"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg1_u7_vocab",
+            "title": "Transportation (I go by...)",
+            "badge": "🚗 🚆",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Complete: I go by ____.",
+                "display": "🚗",
+                "options": [
+                  "car",
+                  "apple",
+                  "ball"
+                ],
+                "answer": 0,
+                "speech": "I go by car",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "It flies in the sky:",
+                "display": "✈️",
+                "options": [
+                  "plane",
+                  "boat",
+                  "bus"
+                ],
+                "answer": 0,
+                "speech": "plane",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "It moves on water:",
+                "display": "🚤",
+                "options": [
+                  "boat",
+                  "train",
+                  "bike"
+                ],
+                "answer": 0,
+                "speech": "boat",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "It runs on tracks:",
+                "display": "🚆",
+                "options": [
+                  "train",
+                  "car",
+                  "plane"
+                ],
+                "answer": 0,
+                "speech": "train",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 8: Toys and Play",
+        "grammar_focus": "Count 1 to 10. How many balls?",
+        "vocab": [
+          "ball",
+          "doll",
+          "kite",
+          "robot",
+          "teddy bear"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg1_u8_vocab",
+            "title": "Toys & Counting (1–10)",
+            "badge": "⚽ 🤖",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "How many balls?",
+                "display": "⚽ ⚽ ⚽",
+                "options": [
+                  "3 balls",
+                  "1 ball",
+                  "5 balls"
+                ],
+                "answer": 0,
+                "speech": "Three balls",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "It flies with a string:",
+                "display": "🪁",
+                "options": [
+                  "kite",
+                  "robot",
+                  "doll"
+                ],
+                "answer": 0,
+                "speech": "kite",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Count: 1, 2, 3, 4, ____",
+                "display": "🔢",
+                "options": [
+                  "5",
+                  "8",
+                  "2"
+                ],
+                "answer": 0,
+                "speech": "five",
+                "lang": "en-US"
+              }
+            ]
+          },
+          {
+            "id": "cp_kg1_u8_build",
+            "title": "Spell Toy & Animal Words",
+            "badge": "C A T",
+            "type": "build",
+            "items": [
+              {
+                "prompt": "Spell: CAT",
+                "target": "CAT",
+                "pool": [
+                  "T",
+                  "C",
+                  "A",
+                  "B"
+                ],
+                "hint": "🐱"
+              },
+              {
+                "prompt": "Spell: BUS",
+                "target": "BUS",
+                "pool": [
+                  "S",
+                  "B",
+                  "U",
+                  "T"
+                ],
+                "hint": "🚌"
+              },
+              {
+                "prompt": "Spell: EGG",
+                "target": "EGG",
+                "pool": [
+                  "G",
+                  "E",
+                  "G",
+                  "A"
+                ],
+                "hint": "🥚"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "kg2": {
+    "1": [
+      {
+        "unit": "Unit 1: All About Me",
+        "grammar_focus": "I am six years old. He is happy.",
+        "vocab": [
+          "tall",
+          "short",
+          "happy",
+          "sad",
+          "hungry",
+          "thirsty",
+          "age numbers 1-20"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg2_u1_vocab",
+            "title": "All About Me (am / is / are)",
+            "badge": "😊 📏",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Complete: I ____ six years old.",
+                "display": "I ___",
+                "options": [
+                  "am",
+                  "is",
+                  "are"
+                ],
+                "answer": 0,
+                "speech": "I am six years old",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: He ____ happy.",
+                "display": "😊",
+                "options": [
+                  "is",
+                  "am",
+                  "are"
+                ],
+                "answer": 0,
+                "speech": "He is happy",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Opposite of 'tall':",
+                "display": "📏",
+                "options": [
+                  "short",
+                  "hungry",
+                  "thirsty"
+                ],
+                "answer": 0,
+                "speech": "short",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "I want water. I am ____.",
+                "display": "💧",
+                "options": [
+                  "thirsty",
+                  "tall",
+                  "sad"
+                ],
+                "answer": 0,
+                "speech": "I am thirsty",
+                "lang": "en-US"
+              }
+            ]
+          },
+          {
+            "id": "tg_kg2_plural",
+            "title": "Top Grammar: Change into Plural",
+            "badge": "dogs / trees",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Change into plural: \"one dog\"",
+                "display": "one dog → ?",
+                "options": [
+                  "dogs",
+                  "doges",
+                  "a dogs"
+                ],
+                "answer": 0,
+                "speech": "dogs",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"a tree\"",
+                "display": "a tree → ?",
+                "options": [
+                  "trees",
+                  "tree",
+                  "a trees"
+                ],
+                "answer": 0,
+                "speech": "trees",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"an apple\"",
+                "display": "an apple → ?",
+                "options": [
+                  "apples",
+                  "apple",
+                  "an apples"
+                ],
+                "answer": 0,
+                "speech": "apples",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"one book\"",
+                "display": "one book → ?",
+                "options": [
+                  "books",
+                  "bookes",
+                  "book"
+                ],
+                "answer": 0,
+                "speech": "books",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"one table\"",
+                "display": "one table → ?",
+                "options": [
+                  "tables",
+                  "tabls",
+                  "table"
+                ],
+                "answer": 0,
+                "speech": "tables",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"one rat\"",
+                "display": "one rat → ?",
+                "options": [
+                  "rats",
+                  "rates",
+                  "rat"
+                ],
+                "answer": 0,
+                "speech": "rats",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"a cup\"",
+                "display": "a cup → ?",
+                "options": [
+                  "cups",
+                  "cupes",
+                  "cup"
+                ],
+                "answer": 0,
+                "speech": "cups",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"one bird\"",
+                "display": "one bird → ?",
+                "options": [
+                  "birds",
+                  "birdes",
+                  "bird"
+                ],
+                "answer": 0,
+                "speech": "birds",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"one pencil\"",
+                "display": "one pencil → ?",
+                "options": [
+                  "pencils",
+                  "pencil",
+                  "penciles"
+                ],
+                "answer": 0,
+                "speech": "pencils",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"a hand\"",
+                "display": "a hand → ?",
+                "options": [
+                  "hands",
+                  "handes",
+                  "hand"
+                ],
+                "answer": 0,
+                "speech": "hands",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"a boat\"",
+                "display": "a boat → ?",
+                "options": [
+                  "boats",
+                  "boates",
+                  "boat"
+                ],
+                "answer": 0,
+                "speech": "boats",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"one boy\"",
+                "display": "one boy → ?",
+                "options": [
+                  "boys",
+                  "boies",
+                  "boy"
+                ],
+                "answer": 0,
+                "speech": "boys",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"one girl\"",
+                "display": "one girl → ?",
+                "options": [
+                  "girls",
+                  "girles",
+                  "girl"
+                ],
+                "answer": 0,
+                "speech": "girls",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"a door\"",
+                "display": "a door → ?",
+                "options": [
+                  "doors",
+                  "doores",
+                  "door"
+                ],
+                "answer": 0,
+                "speech": "doors",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Change into plural: \"a chair\"",
+                "display": "a chair → ?",
+                "options": [
+                  "chairs",
+                  "chaires",
+                  "chair"
+                ],
+                "answer": 0,
+                "speech": "chairs",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 2: My Home",
+        "grammar_focus": "Where is Mom? She is in the kitchen.",
+        "vocab": [
+          "bedroom",
+          "kitchen",
+          "bathroom",
+          "living room",
+          "garden",
+          "bed",
+          "sofa"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg2_u2_vocab",
+            "title": "My Home (Where is Mom?)",
+            "badge": "🏠 🛋️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Where is Mom? She is in the ____.",
+                "display": "🍳",
+                "options": [
+                  "kitchen",
+                  "garden",
+                  "bedroom"
+                ],
+                "answer": 0,
+                "speech": "She is in the kitchen",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We sleep in the ____.",
+                "display": "🛏️",
+                "options": [
+                  "bedroom",
+                  "kitchen",
+                  "bathroom"
+                ],
+                "answer": 0,
+                "speech": "bedroom",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We sit on the ____ in the living room.",
+                "display": "🛋️",
+                "options": [
+                  "sofa",
+                  "bed",
+                  "tree"
+                ],
+                "answer": 0,
+                "speech": "sofa",
+                "lang": "en-US"
+              }
+            ]
+          },
+          {
+            "id": "tg_kg2_this_that",
+            "title": "Top Grammar: This/That/These/Those",
+            "badge": "This / These",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Choose: (This – That) is my nose.",
+                "display": "near singular",
+                "options": [
+                  "This",
+                  "That"
+                ],
+                "answer": 0,
+                "speech": "This is my nose",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (These – Those) are my eyes.",
+                "display": "near plural",
+                "options": [
+                  "These",
+                  "Those"
+                ],
+                "answer": 0,
+                "speech": "These are my eyes",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (These – Those) are my ears.",
+                "display": "near plural",
+                "options": [
+                  "These",
+                  "Those"
+                ],
+                "answer": 0,
+                "speech": "These are my ears",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (That – Those) is the sun.",
+                "display": "far singular ☀️",
+                "options": [
+                  "That",
+                  "Those"
+                ],
+                "answer": 0,
+                "speech": "That is the sun",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (These – Those) are the stars.",
+                "display": "far plural ✨",
+                "options": [
+                  "Those",
+                  "These"
+                ],
+                "answer": 0,
+                "speech": "Those are the stars",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (That – Those) is the sky.",
+                "display": "far singular",
+                "options": [
+                  "That",
+                  "Those"
+                ],
+                "answer": 0,
+                "speech": "That is the sky",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (This – That) is the moon.",
+                "display": "far singular 🌙",
+                "options": [
+                  "That",
+                  "This"
+                ],
+                "answer": 0,
+                "speech": "That is the moon",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (This – These) are my shoes.",
+                "display": "near plural 👟",
+                "options": [
+                  "These",
+                  "This"
+                ],
+                "answer": 0,
+                "speech": "These are my shoes",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (Those – That) is the lion in a cage.",
+                "display": "far singular 🦁",
+                "options": [
+                  "That",
+                  "Those"
+                ],
+                "answer": 0,
+                "speech": "That is the lion in a cage",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (These – Those) are my legs.",
+                "display": "near plural",
+                "options": [
+                  "These",
+                  "Those"
+                ],
+                "answer": 0,
+                "speech": "These are my legs",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (This is – These are) green cars.",
+                "display": "plural 🚗🚗",
+                "options": [
+                  "These are",
+                  "This is"
+                ],
+                "answer": 0,
+                "speech": "These are green cars",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (Those – That) is a plane.",
+                "display": "far singular ✈️",
+                "options": [
+                  "That",
+                  "Those"
+                ],
+                "answer": 0,
+                "speech": "That is a plane",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (These – This) is a turtle.",
+                "display": "near singular 🐢",
+                "options": [
+                  "This",
+                  "These"
+                ],
+                "answer": 0,
+                "speech": "This is a turtle",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose: (That – These) are flowers.",
+                "display": "near plural 🌸",
+                "options": [
+                  "These",
+                  "That"
+                ],
+                "answer": 0,
+                "speech": "These are flowers",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 3: Weather and Seasons",
+        "grammar_focus": "It is sunny today.",
+        "vocab": [
+          "sunny",
+          "rainy",
+          "windy",
+          "cloudy",
+          "hot",
+          "cold",
+          "summer",
+          "winter",
+          "spring",
+          "fall"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg2_u3_vocab",
+            "title": "Weather & Seasons",
+            "badge": "☀️ 🌧️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "It is ____ today.",
+                "display": "☀️",
+                "options": [
+                  "sunny",
+                  "rainy",
+                  "windy"
+                ],
+                "answer": 0,
+                "speech": "It is sunny today",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which season is very cold?",
+                "display": "❄️",
+                "options": [
+                  "winter",
+                  "summer",
+                  "spring"
+                ],
+                "answer": 0,
+                "speech": "winter",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which season is very hot?",
+                "display": "🏖️",
+                "options": [
+                  "summer",
+                  "winter",
+                  "fall"
+                ],
+                "answer": 0,
+                "speech": "summer",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Take an umbrella when it is ____.",
+                "display": "🌧️",
+                "options": [
+                  "rainy",
+                  "sunny",
+                  "hot"
+                ],
+                "answer": 0,
+                "speech": "rainy",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 4: Plants and Nature",
+        "grammar_focus": "Plants need water and sun.",
+        "vocab": [
+          "tree",
+          "flower",
+          "grass",
+          "leaf",
+          "sun",
+          "water",
+          "soil"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg2_u4_vocab",
+            "title": "Plants & Digraphs (sh, ch, th)",
+            "badge": "🌳 🌱",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Plants need water and ____.",
+                "display": "☀️",
+                "options": [
+                  "sun",
+                  "sofa",
+                  "hat"
+                ],
+                "answer": 0,
+                "speech": "Plants need water and sun",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Plants grow in ____.",
+                "display": "🪴",
+                "options": [
+                  "soil",
+                  "milk",
+                  "shoes"
+                ],
+                "answer": 0,
+                "speech": "soil",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Digraph: ___ip (boat)",
+                "display": "🚢",
+                "options": [
+                  "sh",
+                  "ch",
+                  "th"
+                ],
+                "answer": 0,
+                "speech": "ship",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Digraph: ___air (seat)",
+                "display": "🪑",
+                "options": [
+                  "ch",
+                  "sh",
+                  "ph"
+                ],
+                "answer": 0,
+                "speech": "chair",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "unit": "Unit 5: Community Helpers (Jobs)",
+        "grammar_focus": "He is a doctor. She helps sick people.",
+        "vocab": [
+          "doctor",
+          "teacher",
+          "firefighter",
+          "police officer",
+          "engineer",
+          "vet"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg2_u5_vocab",
+            "title": "Community Helpers (Jobs)",
+            "badge": "👨‍⚕️ 👩‍🏫",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "He is a ____. He helps sick people.",
+                "display": "👨‍⚕️",
+                "options": [
+                  "doctor",
+                  "teacher",
+                  "chef"
+                ],
+                "answer": 0,
+                "speech": "He is a doctor",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Who helps animals?",
+                "display": "🐾",
+                "options": [
+                  "vet",
+                  "firefighter",
+                  "engineer"
+                ],
+                "answer": 0,
+                "speech": "vet",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Who puts out fires?",
+                "display": "🚒",
+                "options": [
+                  "firefighter",
+                  "police officer",
+                  "doctor"
+                ],
+                "answer": 0,
+                "speech": "firefighter",
+                "lang": "en-US"
+              }
+            ]
+          },
+          {
+            "id": "tg_kg2_family",
+            "title": "Top Grammar: Write About Your Family",
+            "badge": "👨‍👩‍👧‍👦 ✍️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Complete: This is my ____.",
+                "display": "Family",
+                "options": [
+                  "family",
+                  "plane",
+                  "chair"
+                ],
+                "answer": 0,
+                "speech": "This is my family",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: He is my ____. He is a doctor.",
+                "display": "👨",
+                "options": [
+                  "father",
+                  "mother",
+                  "sister"
+                ],
+                "answer": 0,
+                "speech": "He is my father",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: She is my mother. She is a ____.",
+                "display": "👩‍🏫",
+                "options": [
+                  "teacher",
+                  "brother",
+                  "baby"
+                ],
+                "answer": 0,
+                "speech": "She is a teacher",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: I have one sister. ____ name is Sara.",
+                "display": "her / his",
+                "options": [
+                  "Her",
+                  "His",
+                  "My"
+                ],
+                "answer": 0,
+                "speech": "Her name is Sara",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: I have one brother. ____ name is Ali.",
+                "display": "his / her",
+                "options": [
+                  "His",
+                  "Her",
+                  "It"
+                ],
+                "answer": 0,
+                "speech": "His name is Ali",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: My grandparents are old. ____ have white hair.",
+                "display": "plural",
+                "options": [
+                  "They",
+                  "He",
+                  "She"
+                ],
+                "answer": 0,
+                "speech": "They have white hair",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 6: Clothes",
+        "grammar_focus": "This is my jacket. These are my shoes.",
+        "vocab": [
+          "shirt",
+          "pants",
+          "dress",
+          "shoes",
+          "hat",
+          "jacket",
+          "socks"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg2_u6_vocab",
+            "title": "Clothes (This is / These are)",
+            "badge": "👕 👟",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "____ is my jacket.",
+                "display": "🧥",
+                "options": [
+                  "This",
+                  "These",
+                  "Those"
+                ],
+                "answer": 0,
+                "speech": "This is my jacket",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "____ are my shoes.",
+                "display": "👟",
+                "options": [
+                  "These",
+                  "This",
+                  "That"
+                ],
+                "answer": 0,
+                "speech": "These are my shoes",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "You wear a ____ on your head.",
+                "display": "👒",
+                "options": [
+                  "hat",
+                  "sock",
+                  "pants"
+                ],
+                "answer": 0,
+                "speech": "hat",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 7: Wild Animals",
+        "grammar_focus": "A lion can run. A bird can fly.",
+        "vocab": [
+          "lion",
+          "elephant",
+          "giraffe",
+          "monkey",
+          "zebra",
+          "crocodile"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg2_u7_vocab",
+            "title": "Wild Animals (can / can't)",
+            "badge": "🦁 🦒",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "A lion can ____.",
+                "display": "🦁",
+                "options": [
+                  "run",
+                  "fly",
+                  "read"
+                ],
+                "answer": 0,
+                "speech": "A lion can run",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A bird can ____.",
+                "display": "🐦",
+                "options": [
+                  "fly",
+                  "swim",
+                  "drive"
+                ],
+                "answer": 0,
+                "speech": "A bird can fly",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which animal has a very long neck?",
+                "display": "🦒",
+                "options": [
+                  "giraffe",
+                  "zebra",
+                  "lion"
+                ],
+                "answer": 0,
+                "speech": "giraffe",
+                "lang": "en-US"
+              }
+            ]
+          },
+          {
+            "id": "tg_kg2_animal",
+            "title": "Top Grammar: My Favourite Animal",
+            "badge": "🐱 ✍️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Complete: My favourite animal is a ____.",
+                "display": "🐱",
+                "options": [
+                  "cat",
+                  "car",
+                  "cup"
+                ],
+                "answer": 0,
+                "speech": "My favourite animal is a cat",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: It is white and ____.",
+                "display": "size",
+                "options": [
+                  "small",
+                  "police",
+                  "teacher"
+                ],
+                "answer": 0,
+                "speech": "It is white and small",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: It has got four ____.",
+                "display": "🐾",
+                "options": [
+                  "legs",
+                  "eyes",
+                  "tails"
+                ],
+                "answer": 0,
+                "speech": "It has got four legs",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: It has got two small eyes and a long ____.",
+                "display": "tail",
+                "options": [
+                  "tail",
+                  "leg",
+                  "nose"
+                ],
+                "answer": 0,
+                "speech": "a long tail",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: It can ____. It can't swim.",
+                "display": "action",
+                "options": [
+                  "jump",
+                  "drive",
+                  "read"
+                ],
+                "answer": 0,
+                "speech": "It can jump",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Complete: It likes ____.",
+                "display": "🥛",
+                "options": [
+                  "milk",
+                  "books",
+                  "cars"
+                ],
+                "answer": 0,
+                "speech": "It likes milk",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 8: Days of the Week & Routine",
+        "grammar_focus": "On Monday, I go to school.",
+        "vocab": [
+          "Sunday to Saturday",
+          "wake up",
+          "eat",
+          "play",
+          "sleep"
+        ],
+        "lessons": [
+          {
+            "id": "cp_kg2_u8_vocab",
+            "title": "Days of the Week & Routine",
+            "badge": "📅 ⏰",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "On Monday, I go to ____.",
+                "display": "🏫",
+                "options": [
+                  "school",
+                  "sleep",
+                  "lion"
+                ],
+                "answer": 0,
+                "speech": "On Monday I go to school",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which day comes after Sunday?",
+                "display": "📅",
+                "options": [
+                  "Monday",
+                  "Friday",
+                  "Wednesday"
+                ],
+                "answer": 0,
+                "speech": "Monday",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "At night, I ____.",
+                "display": "🌙",
+                "options": [
+                  "sleep",
+                  "wake up",
+                  "play"
+                ],
+                "answer": 0,
+                "speech": "sleep",
+                "lang": "en-US"
+              }
+            ]
+          },
+          {
+            "id": "cp_kg2_u8_build",
+            "title": "Spell CVC & Digraph Words",
+            "badge": "S H I P",
+            "type": "build",
+            "items": [
+              {
+                "prompt": "Spell: SHIP",
+                "target": "SHIP",
+                "pool": [
+                  "P",
+                  "S",
+                  "H",
+                  "I",
+                  "T"
+                ],
+                "hint": "🚢"
+              },
+              {
+                "prompt": "Spell: SUN",
+                "target": "SUN",
+                "pool": [
+                  "N",
+                  "S",
+                  "U",
+                  "A"
+                ],
+                "hint": "☀️"
+              },
+              {
+                "prompt": "Spell: PEN",
+                "target": "PEN",
+                "pool": [
+                  "N",
+                  "P",
+                  "E",
+                  "O"
+                ],
+                "hint": "🖊️"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "g1": {
+    "1": [
+      {
+        "unit": "Unit 1: Ready, Get Set, Go! (Greetings & Friends)",
+        "grammar_focus": "Verb to be (am/is/are), Subject pronouns, Greetings.",
+        "vocab": [
+          "friend",
+          "cousin",
+          "grandparents",
+          "wave",
+          "shake hands",
+          "morning",
+          "afternoon"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u1",
+            "title": "Verb to Be & Friends",
+            "badge": "am / is / are",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "My cousin and I ____ good friends.",
+                "display": "plural",
+                "options": [
+                  "are",
+                  "is",
+                  "am"
+                ],
+                "answer": 0,
+                "speech": "My cousin and I are good friends",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We ____ hands when we meet.",
+                "display": "🤝",
+                "options": [
+                  "shake",
+                  "wave",
+                  "sleep"
+                ],
+                "answer": 0,
+                "speech": "shake hands",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Grandparents are my mom's ____.",
+                "display": "👴👵",
+                "options": [
+                  "parents",
+                  "cousins",
+                  "sisters"
+                ],
+                "answer": 0,
+                "speech": "parents",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 2: Let's Go Shopping (Family & Community)",
+        "grammar_focus": "This is / These are, Singular and Plural (-s).",
+        "vocab": [
+          "supermarket",
+          "bakery",
+          "toy store",
+          "money",
+          "buy",
+          "sell"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u2",
+            "title": "Shopping & Plurals (-s)",
+            "badge": "🛒 -s",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "We buy bread at the ____.",
+                "display": "🥐",
+                "options": [
+                  "bakery",
+                  "toy store",
+                  "park"
+                ],
+                "answer": 0,
+                "speech": "bakery",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "____ are my new toys.",
+                "display": "plural",
+                "options": [
+                  "These",
+                  "This",
+                  "That"
+                ],
+                "answer": 0,
+                "speech": "These are my new toys",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We use ____ to buy food.",
+                "display": "💵",
+                "options": [
+                  "money",
+                  "water",
+                  "books"
+                ],
+                "answer": 0,
+                "speech": "money",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 3: At School",
+        "grammar_focus": "What's this? It's an eraser. Prepositions (in, on, under).",
+        "vocab": [
+          "pencil case",
+          "ruler",
+          "eraser",
+          "sharpener",
+          "board",
+          "desk",
+          "library",
+          "playground"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u3",
+            "title": "Articles (a/an) & Prepositions",
+            "badge": "in / on / under",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "What's this? It's ____ eraser.",
+                "display": "vowel sound",
+                "options": [
+                  "an",
+                  "a",
+                  "two"
+                ],
+                "answer": 0,
+                "speech": "It is an eraser",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "The book is ____ the desk.",
+                "display": "above surface",
+                "options": [
+                  "on",
+                  "in",
+                  "between"
+                ],
+                "answer": 0,
+                "speech": "on the desk",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We read books quietly in the ____.",
+                "display": "📚",
+                "options": [
+                  "library",
+                  "playground",
+                  "kitchen"
+                ],
+                "answer": 0,
+                "speech": "library",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 4: City and Country",
+        "grammar_focus": "There is / There are.",
+        "vocab": [
+          "city",
+          "village",
+          "farm",
+          "tractor",
+          "building",
+          "street",
+          "quiet",
+          "noisy"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u4",
+            "title": "There is / There are",
+            "badge": "🏙️ 🚜",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "____ a tractor on the farm.",
+                "display": "singular",
+                "options": [
+                  "There is",
+                  "There are",
+                  "Are there"
+                ],
+                "answer": 0,
+                "speech": "There is a tractor on the farm",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "____ many tall buildings in the city.",
+                "display": "plural",
+                "options": [
+                  "There are",
+                  "There is",
+                  "Is there"
+                ],
+                "answer": 0,
+                "speech": "There are many tall buildings",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Opposite of 'noisy':",
+                "display": "🤫",
+                "options": [
+                  "quiet",
+                  "big",
+                  "fast"
+                ],
+                "answer": 0,
+                "speech": "quiet",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 5: Transportation & Travel",
+        "grammar_focus": "How do you go to school? I go by bus.",
+        "vocab": [
+          "bus",
+          "train",
+          "ferry",
+          "bicycle",
+          "taxi",
+          "station",
+          "airport",
+          "ticket"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u5",
+            "title": "How Do You Go to School?",
+            "badge": "🚌 ⛴️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "How do you go to school? I go ____ bus.",
+                "display": "preposition",
+                "options": [
+                  "by",
+                  "on",
+                  "in"
+                ],
+                "answer": 0,
+                "speech": "I go by bus",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Planes take off from an ____.",
+                "display": "✈️",
+                "options": [
+                  "airport",
+                  "station",
+                  "farm"
+                ],
+                "answer": 0,
+                "speech": "airport",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "You need a ____ to ride the train.",
+                "display": "🎫",
+                "options": [
+                  "ticket",
+                  "pencil",
+                  "shoe"
+                ],
+                "answer": 0,
+                "speech": "ticket",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 6: Daily Activities",
+        "grammar_focus": "I have / He has.",
+        "vocab": [
+          "brush teeth",
+          "wash face",
+          "have breakfast",
+          "do homework",
+          "watch TV"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u6",
+            "title": "Daily Activities (have / has)",
+            "badge": "have / has",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "He ____ breakfast at 7:00 AM.",
+                "display": "He ___",
+                "options": [
+                  "has",
+                  "have",
+                  "having"
+                ],
+                "answer": 0,
+                "speech": "He has breakfast at seven o'clock",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "I ____ my teeth every morning.",
+                "display": "🪥",
+                "options": [
+                  "brush",
+                  "wash",
+                  "watch"
+                ],
+                "answer": 0,
+                "speech": "brush my teeth",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "She ____ her homework after school.",
+                "display": "📝",
+                "options": [
+                  "does",
+                  "do",
+                  "has"
+                ],
+                "answer": 0,
+                "speech": "does her homework",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "unit": "Unit 7: Let's Go Clothes Shopping",
+        "grammar_focus": "Present Continuous (I am wearing / He is wearing).",
+        "vocab": [
+          "T-shirt",
+          "skirt",
+          "sweater",
+          "boots",
+          "glasses",
+          "cheap",
+          "expensive"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u7",
+            "title": "Clothes (Present Continuous)",
+            "badge": "wearing",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Look! She is ____ a blue sweater.",
+                "display": "now",
+                "options": [
+                  "wearing",
+                  "wear",
+                  "wore"
+                ],
+                "answer": 0,
+                "speech": "She is wearing a blue sweater",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Opposite of 'cheap':",
+                "display": "💰",
+                "options": [
+                  "expensive",
+                  "small",
+                  "old"
+                ],
+                "answer": 0,
+                "speech": "expensive",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "I ____ wearing boots today.",
+                "display": "I ___",
+                "options": [
+                  "am",
+                  "is",
+                  "are"
+                ],
+                "answer": 0,
+                "speech": "I am wearing boots today",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 8: Work and Technology",
+        "grammar_focus": "Can / Can't for ability.",
+        "vocab": [
+          "computer",
+          "tablet",
+          "keyboard",
+          "mouse",
+          "screen",
+          "robot",
+          "internet"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u8",
+            "title": "Technology (can / can't)",
+            "badge": "💻 🤖",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "We type words using a ____.",
+                "display": "⌨️",
+                "options": [
+                  "keyboard",
+                  "mouse",
+                  "screen"
+                ],
+                "answer": 0,
+                "speech": "keyboard",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A robot ____ walk and help us.",
+                "display": "ability",
+                "options": [
+                  "can",
+                  "am",
+                  "is"
+                ],
+                "answer": 0,
+                "speech": "A robot can walk",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We look at pictures on the ____.",
+                "display": "🖥️",
+                "options": [
+                  "screen",
+                  "shoe",
+                  "desk"
+                ],
+                "answer": 0,
+                "speech": "screen",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 9: At the Park (Nature)",
+        "grammar_focus": "Present Continuous questions (What are you doing?).",
+        "vocab": [
+          "bench",
+          "fountain",
+          "swing",
+          "slide",
+          "butterfly",
+          "bee",
+          "ant"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u9",
+            "title": "At the Park (What are you doing?)",
+            "badge": "🦋 🛝",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "What are you doing? I am ____.",
+                "display": "now",
+                "options": [
+                  "playing",
+                  "play",
+                  "played"
+                ],
+                "answer": 0,
+                "speech": "I am playing",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A colorful insect with wings:",
+                "display": "🦋",
+                "options": [
+                  "butterfly",
+                  "ant",
+                  "bench"
+                ],
+                "answer": 0,
+                "speech": "butterfly",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We sit on a ____ in the park.",
+                "display": "🪑",
+                "options": [
+                  "bench",
+                  "slide",
+                  "swing"
+                ],
+                "answer": 0,
+                "speech": "bench",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 10: Let's Visit a Museum",
+        "grammar_focus": "Imperatives (Don't touch, Look at...).",
+        "vocab": [
+          "statue",
+          "painting",
+          "ancient",
+          "pottery",
+          "coin",
+          "history",
+          "guide"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u10",
+            "title": "Museum Rules (Imperatives)",
+            "badge": "🏛️ 🏺",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "____ touch the ancient statues!",
+                "display": "rule",
+                "options": [
+                  "Don't",
+                  "Do",
+                  "Can"
+                ],
+                "answer": 0,
+                "speech": "Don't touch the ancient statues",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Something very old from history:",
+                "display": "🏺",
+                "options": [
+                  "ancient",
+                  "new",
+                  "cheap"
+                ],
+                "answer": 0,
+                "speech": "ancient",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A ____ tells us stories in the museum.",
+                "display": "🗣️",
+                "options": [
+                  "guide",
+                  "coin",
+                  "swing"
+                ],
+                "answer": 0,
+                "speech": "guide",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 11: Sports and Games",
+        "grammar_focus": "Comparatives (faster than, taller than).",
+        "vocab": [
+          "football",
+          "basketball",
+          "tennis",
+          "swimming",
+          "running",
+          "team",
+          "win"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u11",
+            "title": "Sports (Comparatives -er)",
+            "badge": "⚽ 🏀",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Ali is ____ than Omar.",
+                "display": "tall",
+                "options": [
+                  "taller",
+                  "tallest",
+                  "tall"
+                ],
+                "answer": 0,
+                "speech": "Ali is taller than Omar",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A car is ____ than a bicycle.",
+                "display": "fast",
+                "options": [
+                  "faster",
+                  "fastest",
+                  "fast"
+                ],
+                "answer": 0,
+                "speech": "faster than a bicycle",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We play with a ball and a hoop in:",
+                "display": "🏀",
+                "options": [
+                  "basketball",
+                  "swimming",
+                  "tennis"
+                ],
+                "answer": 0,
+                "speech": "basketball",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 12: Storytelling & Review",
+        "grammar_focus": "Comprehensive review of Term 1 & 2 structures.",
+        "vocab": [
+          "character",
+          "setting",
+          "beginning",
+          "middle",
+          "end"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g1_u12",
+            "title": "Storytelling & Review",
+            "badge": "📖 ⭐",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Where a story happens is called the:",
+                "display": "🗺️",
+                "options": [
+                  "setting",
+                  "character",
+                  "end"
+                ],
+                "answer": 0,
+                "speech": "setting",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose the correct sentence:",
+                "display": "Capitalization",
+                "options": [
+                  "She has a cat.",
+                  "she has a cat",
+                  "she has A cat."
+                ],
+                "answer": 0,
+                "speech": "She has a cat",
+                "lang": "en-US"
+              }
+            ]
+          },
+          {
+            "id": "cp_g1_u12_build",
+            "title": "Long-Vowel Word Builder",
+            "badge": "C A K E",
+            "type": "build",
+            "items": [
+              {
+                "prompt": "Spell: CAKE",
+                "target": "CAKE",
+                "pool": [
+                  "E",
+                  "C",
+                  "A",
+                  "K",
+                  "L"
+                ],
+                "hint": "🎂"
+              },
+              {
+                "prompt": "Spell: SWIM",
+                "target": "SWIM",
+                "pool": [
+                  "M",
+                  "S",
+                  "W",
+                  "I",
+                  "O"
+                ],
+                "hint": "🏊"
+              },
+              {
+                "prompt": "Spell: BIKE",
+                "target": "BIKE",
+                "pool": [
+                  "E",
+                  "B",
+                  "I",
+                  "K",
+                  "T"
+                ],
+                "hint": "🚲"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "g2": {
+    "1": [
+      {
+        "unit": "Unit 1: Ready for School",
+        "grammar_focus": "Present Simple (I play, He plays), Telling time (o'clock, half past).",
+        "vocab": [
+          "schedule",
+          "subject",
+          "math",
+          "science",
+          "art",
+          "music",
+          "PE",
+          "uniform"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u1",
+            "title": "Present Simple & Time",
+            "badge": "⏰ 📚",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "He ____ football every Tuesday.",
+                "display": "he / she / it",
+                "options": [
+                  "plays",
+                  "play",
+                  "playing"
+                ],
+                "answer": 0,
+                "speech": "He plays football every Tuesday",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "7:30 is ____ seven.",
+                "display": "time",
+                "options": [
+                  "half past",
+                  "o'clock",
+                  "quarter"
+                ],
+                "answer": 0,
+                "speech": "half past seven",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Students wear a school ____.",
+                "display": "👕",
+                "options": [
+                  "uniform",
+                  "ticket",
+                  "camera"
+                ],
+                "answer": 0,
+                "speech": "uniform",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 2: My Body and Health",
+        "grammar_focus": "Adverbs of frequency (always, sometimes, never).",
+        "vocab": [
+          "heart",
+          "stomach",
+          "lungs",
+          "muscles",
+          "bones",
+          "exercise",
+          "vitamins",
+          "healthy"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u2",
+            "title": "Body & Adverbs of Frequency",
+            "badge": "❤️ 🫁",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "The ____ pumps blood around the body.",
+                "display": "❤️",
+                "options": [
+                  "heart",
+                  "stomach",
+                  "lungs"
+                ],
+                "answer": 0,
+                "speech": "The heart pumps blood",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "I ____ brush my teeth (100% of days).",
+                "display": "frequency",
+                "options": [
+                  "always",
+                  "never",
+                  "sometimes"
+                ],
+                "answer": 0,
+                "speech": "always",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We breathe air with our ____.",
+                "display": "🫁",
+                "options": [
+                  "lungs",
+                  "bones",
+                  "muscles"
+                ],
+                "answer": 0,
+                "speech": "lungs",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 3: Jobs and Workplaces",
+        "grammar_focus": "Possessive pronouns (mine, yours, his, hers) & Whose.",
+        "vocab": [
+          "architect",
+          "mechanic",
+          "chef",
+          "journalist",
+          "hospital",
+          "office",
+          "workshop"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u3",
+            "title": "Jobs & Possessive Pronouns",
+            "badge": "mine / yours",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "This bag belongs to me. It is ____.",
+                "display": "possessive",
+                "options": [
+                  "mine",
+                  "yours",
+                  "hers"
+                ],
+                "answer": 0,
+                "speech": "It is mine",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "____ book is this? It is Ali's.",
+                "display": "question",
+                "options": [
+                  "Whose",
+                  "Who",
+                  "Where"
+                ],
+                "answer": 0,
+                "speech": "Whose book is this",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A ____ fixes cars in a workshop.",
+                "display": "🔧",
+                "options": [
+                  "mechanic",
+                  "chef",
+                  "journalist"
+                ],
+                "answer": 0,
+                "speech": "mechanic",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 4: Wildlife and Habitats",
+        "grammar_focus": "Comparatives and Superlatives.",
+        "vocab": [
+          "desert",
+          "rainforest",
+          "ocean",
+          "arctic",
+          "camel",
+          "whale",
+          "penguin",
+          "monkey"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u4",
+            "title": "Habitats & Superlatives",
+            "badge": "🐪 🐋",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Camels live in the hot, dry ____.",
+                "display": "🏜️",
+                "options": [
+                  "desert",
+                  "ocean",
+                  "arctic"
+                ],
+                "answer": 0,
+                "speech": "desert",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "The blue whale is the ____ animal.",
+                "display": "big",
+                "options": [
+                  "biggest",
+                  "bigger",
+                  "big"
+                ],
+                "answer": 0,
+                "speech": "the biggest animal",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Penguins live in the icy ____.",
+                "display": "🐧",
+                "options": [
+                  "arctic",
+                  "rainforest",
+                  "desert"
+                ],
+                "answer": 0,
+                "speech": "arctic",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 5: Exploring Space",
+        "grammar_focus": "Superlatives (Mercury is the closest planet to the sun).",
+        "vocab": [
+          "planet",
+          "Earth",
+          "Mars",
+          "moon",
+          "stars",
+          "astronaut",
+          "rocket",
+          "telescope"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u5",
+            "title": "Exploring Space",
+            "badge": "🚀 🪐",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Mercury is the ____ planet to the sun.",
+                "display": "close",
+                "options": [
+                  "closest",
+                  "closer",
+                  "close"
+                ],
+                "answer": 0,
+                "speech": "the closest planet to the sun",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We look at stars with a ____.",
+                "display": "🔭",
+                "options": [
+                  "telescope",
+                  "suitcase",
+                  "compass"
+                ],
+                "answer": 0,
+                "speech": "telescope",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "An ____ travels to space in a rocket.",
+                "display": "👩‍🚀",
+                "options": [
+                  "astronaut",
+                  "artisan",
+                  "chef"
+                ],
+                "answer": 0,
+                "speech": "astronaut",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 6: Food and Nutrition",
+        "grammar_focus": "Countable and uncountable nouns (some / any).",
+        "vocab": [
+          "protein",
+          "carbohydrates",
+          "dairy",
+          "fruits",
+          "vegetables",
+          "sugar",
+          "balanced diet"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u6",
+            "title": "Nutrition (some / any)",
+            "badge": "🥗 🥛",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Is there ____ milk in the fridge?",
+                "display": "question",
+                "options": [
+                  "any",
+                  "some",
+                  "a"
+                ],
+                "answer": 0,
+                "speech": "Is there any milk",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We have ____ fresh vegetables.",
+                "display": "affirmative",
+                "options": [
+                  "some",
+                  "any",
+                  "an"
+                ],
+                "answer": 0,
+                "speech": "some fresh vegetables",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Milk, cheese, and yogurt are ____.",
+                "display": "🧀",
+                "options": [
+                  "dairy",
+                  "protein",
+                  "sugar"
+                ],
+                "answer": 0,
+                "speech": "dairy",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "unit": "Unit 7: Tourism and Monuments",
+        "grammar_focus": "Past Simple with Verb to be (was / were), There was / There were.",
+        "vocab": [
+          "pyramids",
+          "temple",
+          "sphinx",
+          "tourist",
+          "souvenir",
+          "map",
+          "camera"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u7",
+            "title": "Tourism (was / were)",
+            "badge": "🏛️ 📸",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "There ____ many tourists at the pyramids.",
+                "display": "plural past",
+                "options": [
+                  "were",
+                  "was",
+                  "is"
+                ],
+                "answer": 0,
+                "speech": "There were many tourists",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "The weather ____ sunny yesterday.",
+                "display": "singular past",
+                "options": [
+                  "was",
+                  "were",
+                  "are"
+                ],
+                "answer": 0,
+                "speech": "The weather was sunny",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A small gift from a trip is a:",
+                "display": "🎁",
+                "options": [
+                  "souvenir",
+                  "temple",
+                  "map"
+                ],
+                "answer": 0,
+                "speech": "souvenir",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 8: Planning a Trip",
+        "grammar_focus": "Past Simple regular verbs (-ed).",
+        "vocab": [
+          "suitcase",
+          "passport",
+          "hotel",
+          "beach",
+          "mountain",
+          "pack",
+          "travel"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u8",
+            "title": "Planning a Trip (Past -ed)",
+            "badge": "🧳 ✈️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Yesterday, I ____ my suitcase.",
+                "display": "pack",
+                "options": [
+                  "packed",
+                  "packs",
+                  "packing"
+                ],
+                "answer": 0,
+                "speech": "I packed my suitcase",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "You need a ____ to travel abroad.",
+                "display": "🛂",
+                "options": [
+                  "passport",
+                  "carpet",
+                  "clay"
+                ],
+                "answer": 0,
+                "speech": "passport",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Last week, we ____ to the beach.",
+                "display": "travel",
+                "options": [
+                  "traveled",
+                  "travel",
+                  "travels"
+                ],
+                "answer": 0,
+                "speech": "we traveled to the beach",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 9: Weather and Climate Change",
+        "grammar_focus": "Past Simple irregular verbs (went, saw, had, made).",
+        "vocab": [
+          "drought",
+          "flood",
+          "pollution",
+          "recycle",
+          "planet",
+          "temperature",
+          "storm"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u9",
+            "title": "Climate & Irregular Past",
+            "badge": "V1 → V2",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Yesterday, we ____ to the recycling center.",
+                "display": "go → past",
+                "options": [
+                  "went",
+                  "goed",
+                  "going"
+                ],
+                "answer": 0,
+                "speech": "we went",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Long dry weather with no rain is a:",
+                "display": "🏜️",
+                "options": [
+                  "drought",
+                  "flood",
+                  "storm"
+                ],
+                "answer": 0,
+                "speech": "drought",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We ____ a rainbow after the storm.",
+                "display": "see → past",
+                "options": [
+                  "saw",
+                  "seed",
+                  "seen"
+                ],
+                "answer": 0,
+                "speech": "we saw a rainbow",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 10: Handicrafts and Traditions",
+        "grammar_focus": "Past Simple negative and questions (didn't, Did you...?).",
+        "vocab": [
+          "weaving",
+          "carpet",
+          "clay",
+          "pottery",
+          "woodwork",
+          "artisan",
+          "traditional"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u10",
+            "title": "Handicrafts (didn't / Did you?)",
+            "badge": "🏺 🧶",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "____ you visit the pottery workshop?",
+                "display": "past question",
+                "options": [
+                  "Did",
+                  "Do",
+                  "Was"
+                ],
+                "answer": 0,
+                "speech": "Did you visit",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "She ____ buy the carpet yesterday.",
+                "display": "past negative",
+                "options": [
+                  "didn't",
+                  "don't",
+                  "isn't"
+                ],
+                "answer": 0,
+                "speech": "She didn't buy",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A person who makes crafts by hand:",
+                "display": "🧶",
+                "options": [
+                  "artisan",
+                  "tourist",
+                  "astronaut"
+                ],
+                "answer": 0,
+                "speech": "artisan",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 11: Media and Communication",
+        "grammar_focus": "Connectors (and, but, or).",
+        "vocab": [
+          "newspaper",
+          "magazine",
+          "radio",
+          "television",
+          "email",
+          "message",
+          "news"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u11",
+            "title": "Media & Connectors (and/but/or)",
+            "badge": "📰 📻",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "I read newspapers, ____ my brother prefers TV.",
+                "display": "contrast",
+                "options": [
+                  "but",
+                  "and",
+                  "or"
+                ],
+                "answer": 0,
+                "speech": "but my brother prefers TV",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Do you want tea ____ juice?",
+                "display": "choice",
+                "options": [
+                  "or",
+                  "but",
+                  "and"
+                ],
+                "answer": 0,
+                "speech": "tea or juice",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We send an ____ on the computer.",
+                "display": "📧",
+                "options": [
+                  "email",
+                  "radio",
+                  "carpet"
+                ],
+                "answer": 0,
+                "speech": "email",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 12: Culture and Celebrations",
+        "grammar_focus": "Comprehensive review of Present and Past tenses.",
+        "vocab": [
+          "festival",
+          "celebrate",
+          "tradition",
+          "costume",
+          "lantern",
+          "feast"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g2_u12",
+            "title": "Culture & Celebrations",
+            "badge": "🎉 🏮",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "People carry a colorful ____ in Ramadan.",
+                "display": "🏮",
+                "options": [
+                  "lantern",
+                  "passport",
+                  "bone"
+                ],
+                "answer": 0,
+                "speech": "lantern",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Review: Last year we ____ the festival together.",
+                "display": "celebrate",
+                "options": [
+                  "celebrated",
+                  "celebrate",
+                  "celebrating"
+                ],
+                "answer": 0,
+                "speech": "we celebrated",
+                "lang": "en-US"
+              }
+            ]
+          },
+          {
+            "id": "cp_g2_u12_mem",
+            "title": "Vowel Teams Memory",
+            "badge": "🎴",
+            "type": "memory",
+            "pairs": [
+              [
+                "Boat (oa)",
+                "⛵"
+              ],
+              [
+                "Rain (ai)",
+                "🌧️"
+              ],
+              [
+                "Read (ea)",
+                "📖"
+              ],
+              [
+                "Play (ay)",
+                "⚽"
+              ],
+              [
+                "Snow (ow)",
+                "❄️"
+              ],
+              [
+                "Star (ar)",
+                "⭐"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "g3": {
+    "1": [
+      {
+        "unit": "Unit 1: At the Track (Sports & Olympics)",
+        "grammar_focus": "Future with 'will' and 'going to'.",
+        "vocab": [
+          "athlete",
+          "compete",
+          "medal",
+          "stadium",
+          "race",
+          "javelin",
+          "long jump",
+          "record"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u1",
+            "title": "Future: will & going to",
+            "badge": "🏅 🏟️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "She trains hard. She is ____ win the race.",
+                "display": "plan",
+                "options": [
+                  "going to",
+                  "will to",
+                  "went to"
+                ],
+                "answer": 0,
+                "speech": "going to win",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "I think our team ____ win tomorrow.",
+                "display": "prediction",
+                "options": [
+                  "will",
+                  "was",
+                  "did"
+                ],
+                "answer": 0,
+                "speech": "will win",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "An athlete competes inside a big ____.",
+                "display": "🏟️",
+                "options": [
+                  "stadium",
+                  "museum",
+                  "kitchen"
+                ],
+                "answer": 0,
+                "speech": "stadium",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 2: Body Systems",
+        "grammar_focus": "Reflexive pronouns (myself, yourself, etc.) & Should/Shouldn't.",
+        "vocab": [
+          "digestive system",
+          "respiratory system",
+          "skeleton",
+          "blood",
+          "oxygen",
+          "nutrients",
+          "energy"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u2",
+            "title": "Body Systems & Reflexives",
+            "badge": "🫁 🦴",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "I hurt ____ while running.",
+                "display": "I → reflexive",
+                "options": [
+                  "myself",
+                  "yourself",
+                  "himself"
+                ],
+                "answer": 0,
+                "speech": "I hurt myself",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "We ____ drink plenty of clean water.",
+                "display": "advice",
+                "options": [
+                  "should",
+                  "shouldn't",
+                  "mustn't"
+                ],
+                "answer": 0,
+                "speech": "We should drink water",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Our lungs take in ____ from the air.",
+                "display": "💨",
+                "options": [
+                  "oxygen",
+                  "blood",
+                  "bones"
+                ],
+                "answer": 0,
+                "speech": "oxygen",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 3: World Cultures and Traditions",
+        "grammar_focus": "Conjunctions (and, but, so, because).",
+        "vocab": [
+          "continent",
+          "country",
+          "language",
+          "cuisine",
+          "folk dance",
+          "heritage",
+          "customs"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u3",
+            "title": "Conjunctions (so / because)",
+            "badge": "🌍 🎭",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "I stayed home ____ it was raining heavily.",
+                "display": "reason",
+                "options": [
+                  "because",
+                  "so",
+                  "but"
+                ],
+                "answer": 0,
+                "speech": "because it was raining",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "It was hot, ____ we drank cold water.",
+                "display": "result",
+                "options": [
+                  "so",
+                  "because",
+                  "although"
+                ],
+                "answer": 0,
+                "speech": "so we drank cold water",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Traditional food of a country is its:",
+                "display": "🍲",
+                "options": [
+                  "cuisine",
+                  "continent",
+                  "language"
+                ],
+                "answer": 0,
+                "speech": "cuisine",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 4: Animal Habitats & Adaptation",
+        "grammar_focus": "Past Simple vs Present Simple.",
+        "vocab": [
+          "camouflage",
+          "hibernation",
+          "migration",
+          "predator",
+          "prey",
+          "ecosystem",
+          "endangered"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u4",
+            "title": "Adaptation & Habitats",
+            "badge": "🦎 🦅",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Blending into surroundings is called:",
+                "display": "🦎",
+                "options": [
+                  "camouflage",
+                  "migration",
+                  "hibernation"
+                ],
+                "answer": 0,
+                "speech": "camouflage",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Animals sleeping all winter is:",
+                "display": "🐻",
+                "options": [
+                  "hibernation",
+                  "camouflage",
+                  "ecosystem"
+                ],
+                "answer": 0,
+                "speech": "hibernation",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "An animal that hunts other animals:",
+                "display": "🦅",
+                "options": [
+                  "predator",
+                  "prey",
+                  "plant"
+                ],
+                "answer": 0,
+                "speech": "predator",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 5: Energy and Resources",
+        "grammar_focus": "Zero Conditional (If you heat ice, it melts).",
+        "vocab": [
+          "solar energy",
+          "wind power",
+          "fossil fuels",
+          "electricity",
+          "renewable",
+          "non-renewable"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u5",
+            "title": "Zero Conditional (If...)",
+            "badge": "☀️ 💨",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "If you heat ice, it ____.",
+                "display": "scientific fact",
+                "options": [
+                  "melts",
+                  "melted",
+                  "melting"
+                ],
+                "answer": 0,
+                "speech": "If you heat ice, it melts",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Solar energy and wind power are:",
+                "display": "♻️",
+                "options": [
+                  "renewable",
+                  "non-renewable",
+                  "waste"
+                ],
+                "answer": 0,
+                "speech": "renewable energy",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Coal and oil are examples of:",
+                "display": "⛽",
+                "options": [
+                  "fossil fuels",
+                  "wind power",
+                  "water"
+                ],
+                "answer": 0,
+                "speech": "fossil fuels",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 6: Conservation and Sustainability",
+        "grammar_focus": "First Conditional (If we recycle, we will help the Earth).",
+        "vocab": [
+          "conserve",
+          "reduce",
+          "reuse",
+          "recycle",
+          "solar panels",
+          "waste",
+          "environment"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u6",
+            "title": "First Conditional (If + will)",
+            "badge": "♻️ 🌍",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "If we recycle plastic, we ____ help the Earth.",
+                "display": "If + present",
+                "options": [
+                  "will",
+                  "would",
+                  "did"
+                ],
+                "answer": 0,
+                "speech": "we will help the Earth",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "To use less water and energy means to:",
+                "display": "💧",
+                "options": [
+                  "conserve",
+                  "waste",
+                  "pollute"
+                ],
+                "answer": 0,
+                "speech": "conserve",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "____ panels turn sunlight into electricity.",
+                "display": "☀️",
+                "options": [
+                  "Solar",
+                  "Wooden",
+                  "Paper"
+                ],
+                "answer": 0,
+                "speech": "Solar panels",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "unit": "Unit 7: World History and Archaeology",
+        "grammar_focus": "Past Continuous (I was reading when...).",
+        "vocab": [
+          "archaeologist",
+          "excavate",
+          "artifact",
+          "civilization",
+          "hieroglyphics",
+          "pharaoh",
+          "tomb"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u7",
+            "title": "Past Continuous (was/were -ing)",
+            "badge": "🏺 📜",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "I ____ reading when the phone rang.",
+                "display": "interrupted",
+                "options": [
+                  "was",
+                  "were",
+                  "am"
+                ],
+                "answer": 0,
+                "speech": "I was reading",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A scientist who digs up ancient ruins:",
+                "display": "🏺",
+                "options": [
+                  "archaeologist",
+                  "astronaut",
+                  "actor"
+                ],
+                "answer": 0,
+                "speech": "archaeologist",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Ancient Egyptian picture writing:",
+                "display": "📜",
+                "options": [
+                  "hieroglyphics",
+                  "artifacts",
+                  "tombs"
+                ],
+                "answer": 0,
+                "speech": "hieroglyphics",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 8: Technology and Inventions",
+        "grammar_focus": "Basic Passive Voice (The telephone was invented by...).",
+        "vocab": [
+          "invention",
+          "inventor",
+          "machine",
+          "engine",
+          "robot",
+          "artificial intelligence",
+          "design"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u8",
+            "title": "Passive Voice (was invented)",
+            "badge": "🤖 ⚙️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "The telephone ____ invented by Bell.",
+                "display": "passive",
+                "options": [
+                  "was",
+                  "were",
+                  "is"
+                ],
+                "answer": 0,
+                "speech": "was invented by Bell",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Smart machines that learn like humans:",
+                "display": "🤖",
+                "options": [
+                  "artificial intelligence",
+                  "fossil fuels",
+                  "artifacts"
+                ],
+                "answer": 0,
+                "speech": "artificial intelligence",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "A person who creates something new:",
+                "display": "💡",
+                "options": [
+                  "inventor",
+                  "audience",
+                  "citizen"
+                ],
+                "answer": 0,
+                "speech": "inventor",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 9: Economy and Trade",
+        "grammar_focus": "Quantifiers (much, many, a lot of, a few, a little).",
+        "vocab": [
+          "trade",
+          "import",
+          "export",
+          "currency",
+          "goods",
+          "services",
+          "market",
+          "budget"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u9",
+            "title": "Quantifiers (much/many/a few)",
+            "badge": "💰 📦",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "How ____ goods did Egypt export?",
+                "display": "countable",
+                "options": [
+                  "many",
+                  "much",
+                  "a little"
+                ],
+                "answer": 0,
+                "speech": "How many goods",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "How ____ money is in the budget?",
+                "display": "uncountable",
+                "options": [
+                  "much",
+                  "many",
+                  "a few"
+                ],
+                "answer": 0,
+                "speech": "How much money",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Selling products to other countries is:",
+                "display": "🚢",
+                "options": [
+                  "export",
+                  "import",
+                  "currency"
+                ],
+                "answer": 0,
+                "speech": "export",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 10: Arts and Theater",
+        "grammar_focus": "Adverbs of manner (-ly: quickly, beautifully).",
+        "vocab": [
+          "theater",
+          "actor",
+          "stage",
+          "script",
+          "costume",
+          "audience",
+          "sculpture",
+          "orchestra"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u10",
+            "title": "Adverbs of Manner (-ly)",
+            "badge": "🎭 🎻",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "The orchestra played ____.",
+                "display": "beautiful",
+                "options": [
+                  "beautifully",
+                  "beauty",
+                  "beauties"
+                ],
+                "answer": 0,
+                "speech": "played beautifully",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "People who watch a play in a theater:",
+                "display": "👏",
+                "options": [
+                  "audience",
+                  "script",
+                  "stage"
+                ],
+                "answer": 0,
+                "speech": "audience",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "The written words for actors to say:",
+                "display": "📜",
+                "options": [
+                  "script",
+                  "costume",
+                  "sculpture"
+                ],
+                "answer": 0,
+                "speech": "script",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 11: Volunteering and Community Service",
+        "grammar_focus": "Modal verbs for obligation and advice (must, have to, should).",
+        "vocab": [
+          "volunteer",
+          "charity",
+          "donate",
+          "help",
+          "community",
+          "elderly",
+          "clean-up"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u11",
+            "title": "Obligation (must / have to)",
+            "badge": "🤝 ❤️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "We ____ respect elderly people.",
+                "display": "obligation",
+                "options": [
+                  "must",
+                  "don't",
+                  "didn't"
+                ],
+                "answer": 0,
+                "speech": "We must respect elderly people",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Helping others without asking for money:",
+                "display": "🤝",
+                "options": [
+                  "volunteer",
+                  "import",
+                  "compete"
+                ],
+                "answer": 0,
+                "speech": "volunteer",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Giving clothes or books to charity:",
+                "display": "🎁",
+                "options": [
+                  "donate",
+                  "excavate",
+                  "waste"
+                ],
+                "answer": 0,
+                "speech": "donate",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "unit": "Unit 12: Global Citizenship",
+        "grammar_focus": "Comprehensive review of all primary tenses and structures.",
+        "vocab": [
+          "global",
+          "citizen",
+          "peace",
+          "respect",
+          "responsibility",
+          "cooperation"
+        ],
+        "lessons": [
+          {
+            "id": "cp_g3_u12",
+            "title": "Global Citizenship Review",
+            "badge": "🌐 🕊️",
+            "type": "quiz",
+            "items": [
+              {
+                "prompt": "Working together nicely is called:",
+                "display": "🤝",
+                "options": [
+                  "cooperation",
+                  "pollution",
+                  "drought"
+                ],
+                "answer": 0,
+                "speech": "cooperation",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Choose the correct prefix for 'not happy':",
+                "display": "prefix",
+                "options": [
+                  "unhappy",
+                  "rehappy",
+                  "happyly"
+                ],
+                "answer": 0,
+                "speech": "unhappy",
+                "lang": "en-US"
+              },
+              {
+                "prompt": "Which word has a silent 'k'?",
+                "display": "silent letter",
+                "options": [
+                  "knee",
+                  "kite",
+                  "king"
+                ],
+                "answer": 0,
+                "speech": "knee",
+                "lang": "en-US"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+};
+
+    
+    // =========================================================================
+    // 3C. V11 COMPLETE CURRICULUM ENRICHMENT (FILLING ALL THIN SPOTS)
+    // =========================================================================
+    (function enrichCurriculumV11() {
+      const addUnit = (gradeKey, subjId, termNum, unitObj) => {
+        const g = CURRICULUM[gradeKey];
+        if (!g) return;
+        const s = g.subjects.find(x => x.id === subjId);
+        if (!s) return;
+        if (!s.terms[termNum]) s.terms[termNum] = [];
+        s.terms[termNum].push(unitObj);
+      };
+
+      // --- PRE-KG (3+) ---
+      addUnit('prekg', 'math', 2, {
+        unit: 'الأشكال والمقارنات',
+        lessons: [
+          { id: 'pre_m_shapes_mem', title: 'طابق الشكل باسمه', badge: '🎴 🔺', type: 'memory', pairs: [
+            ['دائرة', '🔴'], ['مربع', '🟦'], ['مثلث', '🔺'], ['نجمة', '⭐'], ['قلب', '❤️'], ['مربع أصفر', '🟨']
           ]},
-          { id: 'tg_pk_2', title: 'Sight Words & Short Sentences', badge: 'I see a', type: 'quiz', items: [
-            q('Complete: I see a red ____.', '🍎', ['apple', 'blue', 'jump'], 0),
-            q('Complete: It is ____ big dog.', '🐶', ['a', 'an', 'are'], 0),
-            q('What is this?', '🍌', ['It is a banana.', 'I am happy.', 'Good night.'], 0)
+          { id: 'pre_m_big_small', title: 'كبير وصغير', badge: '🐘 🐜', type: 'quiz', items: [
+            q('أي حيوان أكبر؟', 'مقارنة الحجم', ['الفيل 🐘', 'النملة 🐜', 'النحلة 🐝'], 0, 'الفيل أكبر من النملة'),
+            q('أي فاكهة أصغر؟', 'مقارنة الحجم', ['البطيخة 🍉', 'الفراولة 🍓'], 1, 'الفراولة أصغر'),
+            q('أين القط الأعلى عدداً؟', 'عدّ المجموعة', ['🐱 🐱 🐱', '🐱'], 0, 'تلات قطط أكثر من قطة واحدة'),
+            q('أيهما أطول؟', 'طويل وقصير', ['الزرافة 🦒', 'السلحفاة 🐢'], 0, 'الزرافة أطول')
           ]}
-        ]}
-      ],
-      kg1: [
-        { unit: 'Top Goal KG1 • Phonics Blends & Reading', lessons: [
-          { id: 'tg_kg1_1', title: 'Short Vowels (a, e, i, o, u)', badge: 'CVC', type: 'quiz', items: [
-            q('Choose the short /i/ word:', 'i', ['p_g (pig)', 'c_t (cat)', 'd_g (dog)'], 0),
-            q('Choose the short /e/ word:', 'e', ['b_d (bed)', 'b_g (bag)', 's_n (sun)'], 0),
-            q('Choose the short /o/ word:', 'o', ['h_t (hot)', 'h_t (hat)', 'h_t (hit)'], 0),
-            q('Which letter is a VOWEL?', 'A E I O U', ['U', 'B', 'K', 'T'], 0)
+        ]
+      });
+      addUnit('prekg', 'english', 2, {
+        unit: 'Fun Match A–Z',
+        lessons: [
+          { id: 'pre_en_mem', title: 'Match Letter & Picture', badge: '🎴 A–F', type: 'memory', pairs: [
+            ['A', '🍎'], ['B', '🍌'], ['C', '🐱'], ['D', '🐶'], ['E', '🥚'], ['F', '🐟']
+          ]}
+        ]
+      });
+
+      // --- KG1 ---
+      addUnit('kg1', 'math', 2, {
+        unit: 'مخبز الأرقام والأشكال',
+        lessons: [
+          { id: 'kg1_m_mem', title: 'لعبة عدّ الكوكيز', badge: '🎴 🍪', type: 'memory', pairs: [
+            ['1', '🍪'], ['2', '🍪🍪'], ['3', '🍪🍪🍪'], ['4', '⭐⭐⭐⭐'], ['5', '🍎🍎🍎🍎🍎'], ['0', '🕳️']
           ]},
-          { id: 'tg_kg1_2', title: 'Grammar: a / an & am/is/are', badge: 'a / an', type: 'quiz', items: [
-            q('Choose: ____ elephant', '🐘', ['an', 'a'], 0),
-            q('Choose: ____ orange', '🍊', ['an', 'a'], 0),
-            q('Complete: They ____ my friends.', 'They ___', ['are', 'is', 'am'], 0),
-            q('Complete: He ____ a doctor.', 'He ___', ['is', 'are', 'am'], 0)
+          { id: 'kg1_m_patterns', title: 'أكمل النمط', badge: '🔴 🔵 🔴', type: 'quiz', items: [
+            q('أكمل النمط: 🔴 🔵 🔴 🔵 ؟', 'نمط الألوان', ['🔴', '🟢', '🟡'], 0, 'أحمر'),
+            q('أكمل النمط: ⭐ ⭐ 🌙 ⭐ ⭐ ؟', 'نمط الأشكال', ['🌙', '☀️', '⭐'], 0, 'هلال'),
+            q('كم ضلعاً للمثلث؟', '🔺', ['3 أضلاع', '4 أضلاع', '5 أضلاع'], 0, 'ثلاثة أضلاع'),
+            q('العدد التالي بعد 9 هو:', '9 → ؟', ['10', '8', '7'], 0, 'عشرة')
           ]}
-        ]}
-      ],
-      kg2: [
-        { unit: 'Top Goal KG2 • Advanced Reading & Grammar', lessons: [
-          { id: 'tg_kg2_1', title: 'Digraphs (sh, ch, th, ph)', badge: 'sh ch th', type: 'quiz', items: [
-            q('Complete: ___ip (boat)', '🚢', ['sh', 'ch', 'th'], 0),
-            q('Complete: ___air (seat)', '🪑', ['ch', 'sh', 'ph'], 0),
-            q('Complete: ___ree (number 3)', '3️⃣', ['th', 'sh', 'ch'], 0),
-            q('Complete: ___one (call)', '📱', ['ph', 'th', 'ch'], 0)
+        ]
+      });
+      addUnit('kg1', 'health', 1, {
+        unit: 'لعبة النظافة والطعام',
+        lessons: [
+          { id: 'kg1_h_mem', title: 'أدوات النظافة', badge: '🎴 🧼', type: 'memory', pairs: [
+            ['الأسنان', '🪥'], ['اليدان', '🧼'], ['الشعر', '🪮'], ['النوم', '🛏️'], ['الرياضة', '⚽'], ['الماء', '💧']
+          ]}
+        ]
+      });
+      addUnit('kg1', 'discover', 2, {
+        unit: 'كائن حي أم غير حي؟',
+        lessons: [
+          { id: 'kg1_d_living', title: 'كائن حي أم جماد؟', badge: '🌱 🪨', type: 'quiz', items: [
+            q('أيهما كائن حي ينمو ويحتاج ماء؟', 'اختر الإجابة', ['الشجرة 🌳', 'الكرسي 🪑', 'الحجر 🪨'], 0, 'الشجرة كائن حي'),
+            q('أيهما جماد لا يكبر ولا يأكل؟', 'اختر الإجابة', ['القلم ✏️', 'القطة 🐱', 'الطفل 🧒'], 0, 'القلم جماد'),
+            q('بأي حاسة نسمع صوت العصفور؟', '🐦', ['الأذن 👂', 'العين 👀', 'الأنف 👃'], 0, 'الأذن')
+          ]}
+        ]
+      });
+
+      // --- KG2 ---
+      addUnit('kg2', 'arabic', 2, {
+        unit: 'كوّن كلمات وتدرّب',
+        lessons: [
+          { id: 'kg2_ar_build2', title: 'كوّن كلمة (قمر / شمس / نهر)', badge: 'ش م س', type: 'build', items: [
+            { prompt: 'كوّن كلمة: شمس', target: 'شمس', pool: ['س', 'ش', 'م', 'ن'], hint: '☀️' },
+            { prompt: 'كوّن كلمة: قمر', target: 'قمر', pool: ['ر', 'ق', 'م', 'ب'], hint: '🌙' },
+            { prompt: 'كوّن كلمة: نهر', target: 'نهر', pool: ['ر', 'ن', 'ه', 'ل'], hint: '🌊' }
           ]},
-          { id: 'tg_kg2_2', title: 'Plurals & Verbs Challenge', badge: 'Plural', type: 'quiz', items: [
-            q('Plural of "child":', '1 child → 2 ?', ['children', 'childs', 'childes'], 0),
-            q('Plural of "tooth":', '1 tooth → 2 ?', ['teeth', 'tooths', 'toothes'], 0),
-            q('She ____ to school every day.', 'every day', ['goes', 'go', 'going'], 0),
-            q('Yesterday we ____ pizza.', 'yesterday', ['ate', 'eat', 'eating'], 0)
+          { id: 'kg2_ar_opp', title: 'المضادات (العكس)', badge: 'كبير ↔ صغير', type: 'quiz', items: [
+            q('ما عكس كلمة «كبير»؟', 'كبير ↔ ؟', ['صغير', 'طويل', 'سريع'], 0, 'صغير'),
+            q('ما عكس كلمة «سعيد»؟', 'سعيد ↔ ؟', ['حزين', 'جميل', 'كثير'], 0, 'حزين'),
+            q('ما عكس كلمة «النهار»؟', 'النهار ↔ ؟', ['الليل', 'الشمس', 'الصبح'], 0, 'الليل'),
+            q('ما عكس كلمة «ساخن»؟', 'ساخن ↔ ؟', ['بارد', 'دافئ', 'حلو'], 0, 'بارد')
           ]}
-        ]}
-      ],
-      g1: [
-        { unit: 'Top Goal 1 • Reading & Grammar Mastery', lessons: [
-          { id: 'tg_g1_1', title: 'Reading Comprehension', badge: '📖 Q&A', type: 'quiz', items: [
-            q('Read: "Sara wakes up at 7:00. She eats eggs and drinks milk." — What does Sara drink?', 'Story', ['milk', 'juice', 'tea'], 0),
-            q('Read: "Omar has two blue cats and one red ball." — How many cats?', 'Story', ['two', 'one', 'three'], 0),
-            q('Which sentence is CORRECT?', 'Grammar', ['She likes apples.', 'She like apples.', 'She liking apples.'], 0)
+        ]
+      });
+      addUnit('kg2', 'math', 2, {
+        unit: 'تحدي الجمع والطرح والوقت',
+        lessons: [
+          { id: 'kg2_m_addsub', title: 'جمع وطرح حتى 20', badge: '12 + 5', type: 'quiz', items: [
+            q('احسب الناتج:', '12 + 5 = ؟', ['17', '16', '18', '15'], 0, 'سبعة عشر'),
+            q('احسب الناتج:', '18 − 6 = ؟', ['12', '11', '13', '10'], 0, 'اثنا عشر'),
+            q('احسب الناتج:', '9 + 9 = ؟', ['18', '17', '19', '16'], 0, 'ثمانية عشر'),
+            q('أيهما أكبر؟', '15 أم 19', ['19', '15'], 0, 'تسعة عشر أكبر')
           ]},
-          { id: 'tg_g1_2', title: 'Present Simple vs Continuous', badge: 'Tense', type: 'quiz', items: [
-            q('Right now, he ____ sleeping.', 'now', ['is', 'does', 'are'], 0),
-            q('Every Friday, we ____ grandma.', 'every Friday', ['visit', 'visiting', 'visited'], 0),
-            q('____ you like ice cream?', 'Question', ['Do', 'Does', 'Is'], 0)
+          { id: 'kg2_m_clock', title: 'الساعة والأشكال', badge: '🕒 ⬟', type: 'quiz', items: [
+            q('العقرب الصغير يشير إلى 3 والكبير إلى 12:', '🕒', ['الثالثة تماماً', 'السادسة تماماً', 'التاسعة تماماً'], 0, 'الثالثة تماماً'),
+            q('كم ضلعاً للمربع؟', '🟦', ['4 أضلاع متساوية', '3 أضلاع', '5 أضلاع'], 0, 'أربعة أضلاع متساوية'),
+            q('أي شكل ليس له أضلاع؟', '⭕', ['الدائرة', 'المستطيل', 'المثلث'], 0, 'الدائرة')
           ]}
-        ]}
-      ],
-      g2: [
-        { unit: 'Top Goal 2 • Connect Plus Pro', lessons: [
-          { id: 'tg_g2_1', title: 'Irregular Past Tense', badge: 'V1 → V2', type: 'quiz', items: [
-            q('Past tense of BUY:', 'buy → ?', ['bought', 'buyed', 'buys'], 0),
-            q('Past tense of CATCH:', 'catch → ?', ['caught', 'catched', 'catching'], 0),
-            q('Past tense of SEE:', 'see → ?', ['saw', 'seed', 'seen'], 0),
-            q('Past tense of SWIM:', 'swim → ?', ['swam', 'swimmed', 'swims'], 0)
+        ]
+      });
+      addUnit('kg2', 'health', 1, {
+        unit: 'غذائي وسلامتي',
+        lessons: [
+          { id: 'kg2_h_plate', title: 'الطبق الصحي المتوازن', badge: '🥗 🥛', type: 'quiz', items: [
+            q('أي مشروب يقوّي العظام والأسنان؟', '🥛', ['اللبن الحليب', 'المشروب الغازي', 'الماء الملون'], 0, 'الحليب'),
+            q('متى نمارس الرياضة لنبقى أقوياء؟', '🏃', ['بانتظام يومياً', 'مرة في السنة', 'أبداً'], 0, 'بانتظام يومياً'),
+            q('هل نعبر الشارع ونحن نركض دون نظر؟', '🚸', ['لا، ننظر يميناً ويساراً', 'نعم نركض'], 0, 'ننظر يميناً ويساراً')
+          ]}
+        ]
+      });
+      addUnit('kg2', 'discover', 1, {
+        unit: 'المهن والفصول',
+        lessons: [
+          { id: 'kg2_d_jobs_mem', title: 'طابق المهنة بالأداة', badge: '🎴 👨‍⚕️', type: 'memory', pairs: [
+            ['طبيب', '🩺'], ['معلم', '📚'], ['رجل إطفاء', '🚒'], ['خباز', '🥐'], ['طيار', '✈️'], ['فلاح', '🌾']
+          ]}
+        ]
+      });
+
+      // --- PRIMARY 1 (G1) ---
+      addUnit('g1', 'arabic', 1, {
+        unit: 'أساليب وتراكيب + تكوين كلمات',
+        lessons: [
+          { id: 'g1_ar_build_t1', title: 'كوّن كلمة (أسد / بحر / علم)', badge: 'ع ل م', type: 'build', items: [
+            { prompt: 'كوّن كلمة: علم', target: 'علم', pool: ['م', 'ع', 'ل', 'ق'], hint: '🇪🇬' },
+            { prompt: 'كوّن كلمة: بحر', target: 'بحر', pool: ['ر', 'ب', 'ح', 'ن'], hint: '🌊' },
+            { prompt: 'كوّن كلمة: أسد', target: 'أسد', pool: ['د', 'أ', 'س', 'ب'], hint: '🦁' }
+          ]}
+        ]
+      });
+      addUnit('g1', 'math', 1, {
+        unit: 'القيمة المكانية ومسائل كلامية',
+        lessons: [
+          { id: 'g1_m_pv', title: 'الآحاد والعشرات', badge: '35 = 30+5', type: 'quiz', items: [
+            q('في العدد 35، ما قيمة الرقم 3؟', 'عشرات / آحاد', ['30', '3', '35'], 0, 'ثلاثون'),
+            q('في العدد 48، ما رقم الآحاد؟', '48', ['8', '4', '40'], 0, 'ثمانية'),
+            q('مع سارة 7 تفاحات وأعطاها أخوها 5، كم معها؟', 'مسألة كلامية', ['12 تفاحة', '11 تفاحة', '13 تفاحة'], 0, 'اثنتا عشرة تفاحة'),
+            q('مع عمر 14 قلماً وأعطى صديقه 4، كم بقي معه؟', 'مسألة كلامية', ['10 أقلام', '11 قلماً', '9 أقلام'], 0, 'عشرة أقلام')
+          ]}
+        ]
+      });
+      addUnit('g1', 'discover', 1, {
+        unit: 'أسرتي ومجتمعي',
+        lessons: [
+          { id: 'g1_d_needs', title: 'الاحتياجات أم الرغبات؟', badge: '💧 🎮', type: 'quiz', items: [
+            q('أيهما احتياج أساسي لا نعيش بدونه؟', 'اختر', ['الماء والطعام 💧', 'لعبة جديدة 🎮', 'حلوى 🍭'], 0, 'الماء والطعام'),
+            q('أيهما رغبة يمكن تأجيلها؟', 'اختر', ['الحلوى والمثلجات 🍦', 'المسكن الآمن 🏠', 'الملابس 👕'], 0, 'الحلوى والمثلجات'),
+            q('أين نشتري الدواء؟', '🏥', ['الصيدلية', 'المخبز', 'المكتبة'], 0, 'الصيدلية')
+          ]}
+        ]
+      });
+      addUnit('g1', 'religion', 1, {
+        unit: 'أركان الإسلام والأخلاق',
+        lessons: [
+          { id: 'g1_r_pillars', title: 'أركان الإسلام الخمسة', badge: '🕌 5', type: 'quiz', items: [
+            q('كم عدد أركان الإسلام؟', 'أركان الإسلام', ['5 أركان', '3 أركان', '7 أركان'], 0, 'خمسة أركان'),
+            q('الركن الأول من أركان الإسلام هو:', 'الركن الأول', ['الشهادتان', 'الزكاة', 'الحج'], 0, 'الشهادتان'),
+            q('كم صلاة مفروضة في اليوم والليلة؟', 'الصلوات', ['5 صلوات', '4 صلوات', '3 صلوات'], 0, 'خمس صلوات'),
+            q('في أي شهر نصوم؟', 'الصوم', ['شهر رمضان 🌙', 'شهر يناير', 'شهر شوال'], 0, 'شهر رمضان')
+          ]}
+        ]
+      });
+
+      // --- PRIMARY 2 (G2) ---
+      addUnit('g2', 'arabic', 1, {
+        unit: 'الأساليب والتراكيب + الإملاء',
+        lessons: [
+          { id: 'g2_ar_build_t1', title: 'كوّن كلمة (مدرسة / صديق / كتاب)', badge: 'ك ت ا ب', type: 'build', items: [
+            { prompt: 'كوّن كلمة: كتاب', target: 'كتاب', pool: ['ب', 'ك', 'ت', 'ا', 'ل'], hint: '📘' },
+            { prompt: 'كوّن كلمة: صديق', target: 'صديق', pool: ['ق', 'ص', 'د', 'ي', 'ر'], hint: '🤝' },
+            { prompt: 'كوّن كلمة: وطن', target: 'وطن', pool: ['ن', 'و', 'ط', 'م'], hint: '🇪🇬' }
           ]},
-          { id: 'tg_g2_2', title: 'Prepositions of Time (in/on/at)', badge: 'in on at', type: 'quiz', items: [
-            q('My birthday is ____ May.', 'month', ['in', 'on', 'at'], 0),
-            q('We play soccer ____ Friday.', 'day', ['on', 'in', 'at'], 0),
-            q('School starts ____ 8:00 AM.', 'exact time', ['at', 'on', 'in'], 0)
+          { id: 'g2_ar_punct', title: 'علامات الترقيم والتاء', badge: '؟ ! .', type: 'quiz', items: [
+            q('متى تذهب إلى المدرسة ___', 'اختر العلامة', ['؟', '.', '،'], 0, 'علامة الاستفهام'),
+            q('ما أجمل حديقة الحيوان ___', 'أسلوب تعجب', ['!', '؟', '؛'], 0, 'علامة التعجب'),
+            q('الجمع الصحيح لكلمة «قلم» هو:', 'مفرد → جمع', ['أقلام', 'قلمون', 'قلمات'], 0, 'أقلام'),
+            q('اللام في كلمة «الشمس» هي لام:', 'الـ', ['شمسية', 'قمرية'], 0, 'لام شمسية')
           ]}
-        ]}
-      ],
-      g3: [
-        { unit: 'Top Goal 3 • Honors English', lessons: [
-          { id: 'tg_g3_1', title: 'Comparatives & Superlatives', badge: '-er / -est', type: 'quiz', items: [
-            q('The Nile is the ____ river in Africa.', 'long', ['longest', 'longer', 'long'], 0),
-            q('Gold is ____ expensive than silver.', 'expensive', ['more', 'most', 'er'], 0),
-            q('Mount Everest is ____ than other peaks.', 'high', ['higher', 'highest', 'high'], 0),
-            q('He is the ____ runner in class.', 'good', ['best', 'goodest', 'better'], 0)
+        ]
+      });
+      addUnit('g2', 'discover', 1, {
+        unit: 'جسمي السليم ومصر الجميلة',
+        lessons: [
+          { id: 'g2_d_body', title: 'وظائف أعضاء الجسم', badge: '❤️ 🫁', type: 'quiz', items: [
+            q('ما العضو الذي يضخ الدم لجميع أنحاء الجسم؟', '❤️', ['القلب', 'المعدة', 'الرئتان'], 0, 'القلب'),
+            q('ما العضو الذي يساعدنا على التنفس؟', '🫁', ['الرئتان', 'العظام', 'القلب'], 0, 'الرئتان'),
+            q('ما الذي يحمي جسمنا ويجعله قوياً؟', '🦴', ['الهيكل العظمي والغذاء الصحي', 'السهر الطويل'], 0, 'الهيكل العظمي والغذاء الصحي')
+          ]}
+        ]
+      });
+      addUnit('g2', 'religion', 2, {
+        unit: 'الوضوء والصلاة والقيم',
+        lessons: [
+          { id: 'g2_r_wudu', title: 'خطوات الوضوء وآدابه', badge: '💧 🕌', type: 'quiz', items: [
+            q('ماذا نقول عند بداية الوضوء؟', 'آداب الوضوء', ['بسم الله', 'الحمد لله بعد الأكل', 'السلام عليكم'], 0, 'بسم الله'),
+            q('كم مرة نغسل الوجه واليدين غالباً في الوضوء؟', 'الوضوء', ['ثلاث مرات', 'مرة واحدة فقط', 'عشر مرات'], 0, 'ثلاث مرات'),
+            q('صلاة الصبح كم ركعة؟', 'الصلوات', ['ركعتان', '3 ركعات', '4 ركعات'], 0, 'ركعتان'),
+            q('صلاة المغرب كم ركعة؟', 'الصلوات', ['3 ركعات', 'ركعتان', '4 ركعات'], 0, 'ثلاث ركعات')
+          ]}
+        ]
+      });
+
+      // --- PRIMARY 3 (G3) ---
+      addUnit('g3', 'math', 2, {
+        unit: 'تحدي الكسور والمحيط والمساحة',
+        lessons: [
+          { id: 'g3_m_frac_adv', title: 'الكسور والمحيط والمساحة', badge: '½ ¾ ▢', type: 'quiz', items: [
+            q('أي كسر أكبر: ½ أم ¼ ؟', 'مقارنة كسور', ['½', '¼'], 0, 'النصف أكبر من الربع'),
+            q('¼ + ¼ = ؟', 'جمع كسور', ['½ (ربعان)', '¾', '1'], 0, 'نصف'),
+            q('محيط مربع طول ضلعه 5 سم هو:', '4 × 5', ['20 سم', '25 سم', '10 سم'], 0, 'عشرون سنتيمتراً'),
+            q('مساحة مستطيل طوله 6 سم وعرضه 3 سم:', '6 × 3', ['18 سم²', '9 سم²', '12 سم²'], 0, 'ثمانية عشر سنتيمتراً مربعاً')
+          ]}
+        ]
+      });
+      addUnit('g3', 'discover', 1, {
+        unit: 'السلسلة الغذائية ودورة الماء',
+        lessons: [
+          { id: 'g3_d_foodchain', title: 'البيئة ودورة الماء', badge: '☀️ 💧', type: 'quiz', items: [
+            q('كيف تبدأ السلسلة الغذائية؟', '🌱', ['النبات (المنتج)', 'الأسد', 'الصقر'], 0, 'النبات المنتج'),
+            q('عندما تسخن الشمس مياه البحر يحدث:', 'دورة الماء', ['التبخر ☁️', 'التجمد 🧊', 'الانصهار'], 0, 'التبخر'),
+            q('تحوّل البخار إلى قطرات مطر في السحب يسمى:', 'دورة الماء', ['التكاثف', 'التبخر', 'التنفس'], 0, 'التكاثف')
+          ]}
+        ]
+      });
+      addUnit('g3', 'religion', 1, {
+        unit: 'أركان الإسلام والإيمان',
+        lessons: [
+          { id: 'g3_r_mem', title: 'مطابقة أركان الإسلام', badge: '🎴 🕌', type: 'memory', pairs: [
+            ['الركن 1', 'الشهادتان'], ['الركن 2', 'الصلاة'], ['الركن 3', 'الزكاة'], ['الركن 4', 'الصوم'], ['الركن 5', 'الحج'], ['أمانة', 'حفظ الودائع']
           ]},
-          { id: 'tg_g3_2', title: 'Reading & Synonyms', badge: '📘 Pro', type: 'quiz', items: [
-            q('Synonym (same meaning) of "ENORMOUS":', 'enormous =', ['huge', 'tiny', 'weak'], 0),
-            q('Synonym of "BRAVE":', 'brave =', ['courageous', 'scared', 'lazy'], 0),
-            q('Antonym of "ANCIENT":', 'ancient ↔', ['modern', 'old', 'historic'], 0),
-            q('Read: "Whales are mammals, not fish. They breathe air." — Whales breathe:', 'Fact', ['air', 'sand', 'rocks'], 0)
+          { id: 'g3_r_iman', title: 'أركان الإيمان والأخلاق', badge: '✨ ❤️', type: 'quiz', items: [
+            q('كم عدد أركان الإيمان؟', 'أركان الإيمان', ['6 أركان', '5 أركان', '4 أركان'], 0, 'ستة أركان'),
+            q('ما لقب النبي ﷺ قبل البعثة؟', 'السيرة النبوية', ['الصادق الأمين', 'الكريم فقط', 'الشجاع فقط'], 0, 'الصادق الأمين'),
+            q('من صفات المؤمن تجاه جاره:', 'الأخلاق', ['الإحسان والاحترام', 'إيذاؤه', 'تجاهله'], 0, 'الإحسان والاحترام')
           ]}
-        ]}
-      ]
-    };
+        ]
+      });
+    })();
+
 
     const ENGLISH_PLUS_BONUS = {
       prekg: [q('Which word starts with "B"?', 'B', ['🍌 Banana', '🍎 Apple', '🐱 Cat'], 0, 'Banana', 'en-US')],
@@ -1986,10 +6269,14 @@
           if (found) return found;
         }
       }
-      const tg = TOP_GOAL_EN_UNITS[state.profile.grade] || [];
-      for (const u of tg) {
-        const found = u.lessons.find(l => l.id === lessonId);
-        if (found) return found;
+      const cpByTerm = CONNECT_PLUS_BY_TERM[state.profile.grade];
+      if (cpByTerm) {
+        for (const t of [1, 2]) {
+          for (const u of (cpByTerm[t] || [])) {
+            const found = u.lessons.find(l => l.id === lessonId);
+            if (found) return found;
+          }
+        }
       }
       return null;
     }
@@ -2002,7 +6289,10 @@
       let totalLessons = 0;
       let earnedStars = 0;
       [1, 2].forEach(t => {
-        (subj.terms[t] || []).forEach(u => {
+        const activeUnits = (state.profile.track === 'en' && subj.id === 'english' && CONNECT_PLUS_BY_TERM[state.profile.grade]?.[t])
+          ? CONNECT_PLUS_BY_TERM[state.profile.grade][t]
+          : (subj.terms[t] || []);
+        activeUnits.forEach(u => {
           u.lessons.forEach(l => {
             totalLessons++;
             earnedStars += (state.stars[l.id] || 0);
@@ -2017,8 +6307,8 @@
       for (const subj of cur.subjects) {
         let units = [...(subj.terms[state.term] || [])];
       if (state.profile.track === 'en' && subj.id === 'english') {
-        const tg = TOP_GOAL_EN_UNITS[state.profile.grade] || [];
-        units = [...tg, ...units];
+        const cp = CONNECT_PLUS_BY_TERM[state.profile.grade]?.[state.term];
+        if (cp && cp.length) units = cp;
       }
         for (const u of units) {
           for (const l of u.lessons) {
@@ -2311,7 +6601,8 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
               ${cur.subjects.map(subj => {
                 const stats = countSubjectStats(subj);
-                const termCount = (subj.terms[state.term] || []).reduce((acc, u) => acc + u.lessons.length, 0);
+                const activeTermUnits = (state.profile.track==='en' && subj.id==='english' && CONNECT_PLUS_BY_TERM[state.profile.grade]?.[state.term]) ? CONNECT_PLUS_BY_TERM[state.profile.grade][state.term] : (subj.terms[state.term] || []);
+                const termCount = activeTermUnits.reduce((acc, u) => acc + u.lessons.length, 0);
                 return `
                   <button onclick="openSubject('${subj.id}')" class="subject-card flex flex-col items-center text-center">
                     <div class="inner-tile w-full mb-2.5 text-xl sm:text-2xl tracking-wide" style="color:${subj.color};" dir="auto">
@@ -2382,27 +6673,51 @@
       const subj = getSubjectObj(state.activeSubjectId);
       if (!subj) return renderHome();
       const gradeObj = getGradeObj();
-      const units = subj.terms[state.term] || [];
+      const isEnglishPlus = (state.profile.track === 'en' && subj.id === 'english' && !!CONNECT_PLUS_BY_TERM[state.profile.grade]?.[state.term]);
+      const units = isEnglishPlus ? CONNECT_PLUS_BY_TERM[state.profile.grade][state.term] : (subj.terms[state.term] || []);
+      const skillsCard = isEnglishPlus ? CONNECT_PLUS_SKILLS[state.profile.grade] : null;
 
       return `
         ${renderTopBar({
           title: getSubjDisplayName(subj),
-          subtitle: `${gradeObj.label}، الترم ${state.term === 1 ? 'الأول' : 'الثاني'}`,
+          subtitle: isEnglishPlus ? `${gradeObj.label} • Connect Plus • Term ${state.term}` : `${gradeObj.label}، الترم ${state.term === 1 ? 'الأول' : 'الثاني'}`,
           backAction: "goScreen('home')"
         })}
 
         <main class="flex-1 bg-[#0b4a52] mt-2 rounded-t-[28px] px-4 pt-4 pb-8 flex flex-col gap-5">
           <!-- Term Switch -->
           <div class="bg-[#08383f] p-1.5 rounded-full flex items-center gap-1 max-w-xs mx-auto w-full border border-white/15">
-            <button onclick="setTerm(1)" class="flex-1 py-1.5 rounded-full font-black text-sm transition ${state.term===1 ? 'bg-[#ffd059] text-[#3a2600] shadow' : 'text-white/80'}">الترم الأول</button>
-            <button onclick="setTerm(2)" class="flex-1 py-1.5 rounded-full font-black text-sm transition ${state.term===2 ? 'bg-[#ffd059] text-[#3a2600] shadow' : 'text-white/80'}">الترم الثاني</button>
+            <button onclick="setTerm(1)" class="flex-1 py-1.5 rounded-full font-black text-sm transition ${state.term===1 ? 'bg-[#ffd059] text-[#3a2600] shadow' : 'text-white/80'}">${isEnglishPlus ? 'Term 1' : 'الترم الأول'}</button>
+            <button onclick="setTerm(2)" class="flex-1 py-1.5 rounded-full font-black text-sm transition ${state.term===2 ? 'bg-[#ffd059] text-[#3a2600] shadow' : 'text-white/80'}">${isEnglishPlus ? 'Term 2' : 'الترم الثاني'}</button>
           </div>
+
+          ${skillsCard ? `
+            <div class="max-w-2xl mx-auto w-full bg-gradient-to-br from-[#0e626d] to-[#083e45] border-2 border-[#ffd059]/60 rounded-2xl p-3.5 text-white shadow-lg" dir="ltr">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="font-black text-[#ffd059] text-sm sm:text-base">✨ ${skillsCard.title}</div>
+                <span class="bg-[#ffd059]/20 text-[#ffd059] text-[10px] font-black px-2 py-0.5 rounded-full">${units.length} Units</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] leading-snug">
+                <div class="bg-white/10 rounded-xl p-2"><div class="font-black text-[#9de6e0] mb-0.5">🔤 Phonics</div><div>${skillsCard.phonics[0] || ''}</div></div>
+                <div class="bg-white/10 rounded-xl p-2"><div class="font-black text-[#9de6e0] mb-0.5">🧩 Grammar</div><div>${skillsCard.grammar[0] || ''}</div></div>
+                <div class="bg-white/10 rounded-xl p-2"><div class="font-black text-[#9de6e0] mb-0.5">✍️ Writing</div><div>${skillsCard.writing[0] || ''}</div></div>
+              </div>
+            </div>
+          ` : ''}
 
           ${units.length === 0 ? `
             <div class="text-center text-white/80 py-12 font-bold">مفيش دروس في الترم ده حالياً.</div>
           ` : units.map(u => `
             <section class="max-w-2xl mx-auto w-full">
-              <h2 class="text-xl font-black text-[#ffd059] mb-3 px-1" dir="auto">${getUnitDisplayName(u.unit)}</h2>
+              <div class="flex flex-col gap-1.5 mb-2.5 px-1">
+                <h2 class="text-lg sm:text-xl font-black text-[#ffd059]" dir="auto">${getUnitDisplayName(u.unit)}</h2>
+                ${u.grammar_focus ? `<div class="inline-flex items-center gap-1.5 bg-[#08383f] border border-[#9de6e0]/30 text-[#9de6e0] text-[11px] font-bold px-2.5 py-1 rounded-full w-fit" dir="ltr">🧩 ${u.grammar_focus}</div>` : ''}
+                ${u.vocab && u.vocab.length ? `
+                  <div class="flex flex-wrap gap-1.5 mt-0.5" dir="ltr">
+                    ${u.vocab.map(w => `<button onclick="playTone('tap'); speakText('${String(w).replace(/'/g, "\\'")}', 'en-US')" class="bg-white/15 hover:bg-[#ffd059] hover:text-[#3a2600] active:scale-95 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full transition flex items-center gap-1"><span>🔊</span><span>${w}</span></button>`).join('')}
+                  </div>
+                ` : ''}
+              </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 ${u.lessons.map(lesson => {
                   const st = state.stars[lesson.id] || 0;
@@ -2438,7 +6753,7 @@
 
       if (lesson.type === 'quiz' || lesson.type === 'listen') {
         let itemsToPlay = [...lesson.items];
-        if (state.profile.track === 'en' && subjId === 'english') {
+        if (state.profile.track === 'en' && subjId === 'english' && !String(lessonId).startsWith('cp_') && !String(lessonId).startsWith('tg_')) {
           const bonus = ENGLISH_PLUS_BONUS[state.profile.grade] || [];
           itemsToPlay = itemsToPlay.concat(bonus);
         }
@@ -3260,7 +7575,7 @@
           <div class="grid grid-cols-3 gap-2.5 w-full">
             <button onclick="speakText('${ch}','${/[A-Za-z0-9]/.test(ch) ? 'en-US' : 'ar-EG'}')" class="btn-3d btn-gold py-3 rounded-2xl font-black text-sm">🔊 انطق</button>
             <button onclick="clearTracerCanvas()" class="btn-3d btn-white py-3 rounded-2xl font-black text-sm">🧹 مسح</button>
-            <button onclick="celebrateTrace()" class="btn-3d btn-berry py-3 rounded-2xl font-black text-sm">⭐ رائع!</button>
+            <button onclick="checkTraceAccuracy()" class="btn-3d btn-berry py-3 rounded-2xl font-black text-sm">${state.profile.track==='en' ? '✓ Finished' : '✓ انتهيت'}</button>
           </div>
         </main>
       `;
@@ -3315,10 +7630,91 @@
       if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
     }
 
-    function celebrateTrace() {
-      playTone('win');
-      fireConfetti();
-      speakFeedback('correct');
+    function checkTraceAccuracy() {
+      const canvas = document.getElementById('tracer-canvas');
+      if (!canvas) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      const isEn = state.profile.track === 'en';
+      const ch = tracerItems[tracerIdx];
+
+      // 1. Render exact guide glyph onto hidden offscreen mask canvas
+      const mask = document.createElement('canvas');
+      mask.width = w;
+      mask.height = h;
+      const mctx = mask.getContext('2d');
+      mctx.fillStyle = '#000';
+      mctx.font = "900 185px 'Cairo', 'Tajawal', system-ui, sans-serif";
+      mctx.textAlign = 'center';
+      mctx.textBaseline = 'middle';
+      mctx.fillText(ch, w / 2, h / 2);
+
+      // 2. Build a slightly dilated tolerance mask so finger tracing has fair forgiveness
+      const tol = document.createElement('canvas');
+      tol.width = w;
+      tol.height = h;
+      const tctx = tol.getContext('2d');
+      tctx.fillStyle = '#000';
+      tctx.font = "900 185px 'Cairo', 'Tajawal', system-ui, sans-serif";
+      tctx.textAlign = 'center';
+      tctx.textBaseline = 'middle';
+      const offsets = [-14, -7, 0, 7, 14];
+      for (const ox of offsets) {
+        for (const oy of offsets) {
+          tctx.fillText(ch, w / 2 + ox, h / 2 + oy);
+        }
+      }
+
+      const uData = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+      const mData = mctx.getImageData(0, 0, w, h).data;
+      const tData = tctx.getImageData(0, 0, w, h).data;
+
+      // Sample every 2nd pixel for blazing fast performance on mobile
+      let guidePixels = 0;
+      let coveredPixels = 0;
+      let inkPixels = 0;
+      let insideTolPixels = 0;
+
+      for (let y = 0; y < h; y += 2) {
+        for (let x = 0; x < w; x += 2) {
+          const i = (y * w + x) * 4 + 3; // alpha channel
+          const isGuide = mData[i] > 80;
+          const isTol = tData[i] > 80;
+          const isInk = uData[i] > 80;
+
+          if (isGuide) {
+            guidePixels++;
+            if (isInk) coveredPixels++;
+          }
+          if (isInk) {
+            inkPixels++;
+            if (isTol) insideTolPixels++;
+          }
+        }
+      }
+
+      // Blank canvas check
+      if (inkPixels < 40) {
+        playTone('wrong');
+        showToast(isEn ? 'Trace the letter first!' : 'ارسم الحرف أولاً!');
+        speakText(isEn ? 'Trace the letter first' : 'ارسم الحرف أولاً', isEn ? 'en-US' : 'ar-EG');
+        return;
+      }
+
+      const coverage = guidePixels > 0 ? coveredPixels / guidePixels : 0;
+      const precision = inkPixels > 0 ? insideTolPixels / inkPixels : 0;
+      const scorePct = Math.round(((coverage * 0.5) + (precision * 0.5)) * 100);
+
+      if (coverage >= 0.42 && precision >= 0.56) {
+        playTone('win');
+        fireConfetti();
+        showToast(isEn ? `Excellent! Accuracy ${scorePct}% ⭐` : `ممتاز! دقة الرسم ${scorePct}% ⭐`);
+        speakFeedback('correct');
+      } else {
+        playTone('wrong');
+        showToast(isEn ? `Not quite (${scorePct}%) — Try again, don't give up!` : `الرسم غير صحيح (${scorePct}%) — حاول مرة أخرى ولا تيأس!`);
+        speakFeedback('wrong');
+      }
     }
 
 
@@ -3587,14 +7983,14 @@
       pickBuildLetter, resetBuildWord, slideRuler, stepRuler, checkRuler,
       flipMemoryCard, openTables, selectBakeryTray, startTableQuiz,
       openTableMemory, showTableCheatSheet, openParentGate, verifyParentGate,
-      confirmResetProgress, doResetProgress, openGithubModal, closeModal, speakText, openTracer, setTracerChar, setTracerColor, clearTracerCanvas, celebrateTrace, handleInstallClick, openMentalMath, startMentalMode, answerMental
+      confirmResetProgress, doResetProgress, openGithubModal, closeModal, speakText, openTracer, setTracerChar, setTracerColor, clearTracerCanvas, checkTraceAccuracy, handleInstallClick, openMentalMath, startMentalMode, answerMental
     });
 
     loadState();
     render();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=7').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=11').then((reg) => {
           reg.update();
         }).catch(() => {});
       });
