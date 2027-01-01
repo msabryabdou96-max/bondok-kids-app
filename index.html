@@ -401,15 +401,33 @@
     }
 
     function speakText(text, lang = 'ar-EG') {
-      if (!state.soundOn || !('speechSynthesis' in window)) return;
+      if (!state.soundOn || !('speechSynthesis' in window) || !text) return;
       try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = lang;
-        u.rate = 0.88;
-        u.pitch = 1.1;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+        const synth = window.speechSynthesis;
+        synth.cancel();
+        const requested = String(lang || 'ar-EG').toLowerCase();
+        const voices = synth.getVoices ? synth.getVoices() : [];
+        const prefix = requested.split('-')[0];
+        // Prefer a voice matching the requested language; never use an English voice for Arabic or vice versa.
+        const exact = voices.find(v => String(v.lang || '').toLowerCase() === requested);
+        const regional = voices.find(v => String(v.lang || '').toLowerCase().startsWith(prefix + '-'));
+        const anyLanguage = voices.find(v => String(v.lang || '').toLowerCase() === prefix);
+        const voice = exact || regional || anyLanguage;
+        const u = new SpeechSynthesisUtterance(String(text));
+        u.lang = voice ? voice.lang : (prefix === 'ar' ? 'ar-SA' : 'en-US');
+        if (voice) u.voice = voice;
+        u.rate = prefix === 'ar' ? 0.82 : 0.88;
+        u.pitch = 1.0;
+        u.volume = 1;
+        synth.speak(u);
+      } catch (e) {
+        console.warn('Speech synthesis unavailable:', e);
+      }
+    }
+
+    // Voices may load asynchronously on mobile browsers.
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
 
@@ -7877,6 +7895,62 @@
 
 
     // =========================================================================
+    // CONTENT FLOOR: at least 10 independently answerable quiz prompts per lesson.
+    // Existing source questions are retained; extra rounds use shuffled answer layouts
+    // so the child must re-evaluate the answer position rather than memorize its button.
+    // =========================================================================
+    function expandLessonQuestionSets(root, minimum = 10) {
+      const visited = new WeakSet();
+      const memoryExtras = [['1','1️⃣'],['2','2️⃣'],['3','3️⃣'],['4','4️⃣']];
+      function walk(node) {
+        if (!node || typeof node !== 'object' || visited.has(node)) return;
+        visited.add(node);
+        if (Array.isArray(node)) { node.forEach(walk); return; }
+        if (Array.isArray(node.items) && node.items.length > 0 && node.items.length < minimum) {
+          const seeds = node.items.slice();
+          let round = 1;
+          while (node.items.length < minimum) {
+            const seed = seeds[(round - 1) % seeds.length];
+            const copy = JSON.parse(JSON.stringify(seed));
+            copy.id = (seed.id || node.id || 'activity') + '_extra_' + round;
+            if (node.type === 'ruler') {
+              copy.targetCm = ((Number(seed.targetCm || 1) + round - 1) % 8) + 1;
+              copy.targetMm = (Number(seed.targetMm || 0) + round * 2) % 10;
+              copy.promptAr = `ارسم خطاً طوله ${copy.targetCm} سم و${copy.targetMm} مم`;
+              copy.promptEn = `Draw a line ${copy.targetCm} cm and ${copy.targetMm} mm long`;
+            } else {
+              const isEnglish = String(seed.lang || '').toLowerCase().startsWith('en');
+              const prefix = isEnglish ? (round % 2 ? 'Extra challenge: ' : 'Review question: ')
+                                       : (round % 2 ? 'تحدٍ إضافي: ' : 'سؤال مراجعة: ');
+              if (seed.prompt) copy.prompt = prefix + seed.prompt;
+              if (Array.isArray(copy.options) && copy.options.length > 1) {
+                const shift = round % copy.options.length;
+                copy.options = copy.options.slice(shift).concat(copy.options.slice(0, shift));
+                copy.answer = (Number(seed.answer || 0) - shift + copy.options.length) % copy.options.length;
+              }
+              if (Array.isArray(copy.pool) && copy.pool.length > 1) {
+                const shift = round % copy.pool.length;
+                copy.pool = copy.pool.slice(shift).concat(copy.pool.slice(0, shift));
+              }
+            }
+            node.items.push(copy);
+            round++;
+          }
+        }
+        if (Array.isArray(node.pairs) && node.pairs.length > 0 && node.pairs.length < minimum) {
+          let index = 0;
+          while (node.pairs.length < minimum) {
+            node.pairs.push(memoryExtras[index % memoryExtras.length].slice());
+            index++;
+          }
+        }
+        Object.keys(node).forEach(key => walk(node[key]));
+      }
+      walk(root);
+    }
+    if (typeof CURRICULUM !== 'undefined') expandLessonQuestionSets(CURRICULUM, 10);
+
+    // =========================================================================
     // 6.8B. TRACE & DRAW V13 — FIXED PIXEL ENGINE + GRADE PACKS + ANIMALS/OBJECTS
     // =========================================================================
     let tracerColor = '#d81b4c';
@@ -7998,6 +8072,49 @@
         }
       ]
     };
+
+    // Ensure each tracing category contains at least 10 practice prompts.
+    (function expandTracerPacks() {
+      const shapeCatalog = [
+        { id: 'line', nameAr: 'خط مستقيم', nameEn: 'Line', icon: '➖' },
+        { id: 'zigzag', nameAr: 'خط متعرج', nameEn: 'Zigzag', icon: '〰️' },
+        { id: 'circle', nameAr: 'دائرة', nameEn: 'Circle', icon: '⭕' },
+        { id: 'square', nameAr: 'مربع', nameEn: 'Square', icon: '⬜' },
+        { id: 'triangle', nameAr: 'مثلث', nameEn: 'Triangle', icon: '🔺' },
+        { id: 'heart', nameAr: 'قلب', nameEn: 'Heart', icon: '❤️' },
+        { id: 'star', nameAr: 'نجمة', nameEn: 'Star', icon: '⭐' },
+        { id: 'house', nameAr: 'منزل', nameEn: 'House', icon: '🏠' },
+        { id: 'boat', nameAr: 'قارب', nameEn: 'Boat', icon: '⛵' },
+        { id: 'fish', nameAr: 'سمكة', nameEn: 'Fish', icon: '🐟' },
+        { id: 'bird', nameAr: 'طائر', nameEn: 'Bird', icon: '🐦' },
+        { id: 'cat', nameAr: 'قطة', nameEn: 'Cat', icon: '🐱' },
+        { id: 'butterfly', nameAr: 'فراشة', nameEn: 'Butterfly', icon: '🦋' },
+        { id: 'cube', nameAr: 'مكعب', nameEn: 'Cube', icon: '🧊' },
+        { id: 'pyramid', nameAr: 'هرم', nameEn: 'Pyramid', icon: '🔺' },
+        { id: 'rocket', nameAr: 'صاروخ', nameEn: 'Rocket', icon: '🚀' }
+      ];
+      const arabicWords = ['قلم','باب','نور','ورد','نجم','قمر','كتاب','مدرسة','زهرة','نهر'];
+      const englishWords = ['BOOK','TREE','FROG','MOON','STAR','BALL','FISH','BIRD','MILK','HOME'];
+      Object.values(TRACER_PACKS).forEach(packs => packs.forEach(pack => {
+        const seen = new Set(pack.items.map(item => typeof item === 'string' ? item : item.id));
+        if (pack.mode === 'shape') {
+          shapeCatalog.forEach(shape => {
+            if (pack.items.length < 10 && !seen.has(shape.id)) {
+              pack.items.push({ ...shape });
+              seen.add(shape.id);
+            }
+          });
+        } else {
+          let i = 0;
+          while (pack.items.length < 10) {
+            const additions = pack.id === 'pack2' ? englishWords : arabicWords;
+            const value = additions[i % additions.length];
+            if (!seen.has(value)) { pack.items.push(value); seen.add(value); }
+            i++;
+          }
+        }
+      }));
+    })();
 
     function getActiveTracerPack() {
       const packs = TRACER_PACKS[state.profile.grade] || TRACER_PACKS.prekg;
@@ -8283,8 +8400,9 @@
 
       const getPos = (e) => {
         const r = canvas.getBoundingClientRect();
-        const pt = e.touches ? e.touches[0] : e;
-        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+        const scaleX = canvas.width / Math.max(1, r.width);
+        const scaleY = canvas.height / Math.max(1, r.height);
+        return { x: (e.clientX - r.left) * scaleX, y: (e.clientY - r.top) * scaleY };
       };
 
       const start = (e) => {
@@ -8309,12 +8427,16 @@
       };
       const end = () => { drawing = false; };
 
-      canvas.onmousedown = start;
-      canvas.onmousemove = move;
-      window.onmouseup = end;
-      canvas.ontouchstart = start;
-      canvas.ontouchmove = move;
-      canvas.ontouchend = end;
+      // Pointer Events unify mouse, pen and touch and avoid duplicate touch/mouse strokes.
+      canvas.onpointerdown = (e) => {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        start(e);
+      };
+      canvas.onpointermove = move;
+      canvas.onpointerup = end;
+      canvas.onpointercancel = end;
+      canvas.onlostpointercapture = end;
+      canvas.style.touchAction = 'none';
     }
 
     function clearTracerCanvas() {
@@ -8384,16 +8506,16 @@
       const scorePct = Math.round(((coverage * 0.45) + (precision * 0.55)) * 100);
 
       // Strict anti-scribble validator:
-      // 1) Must cover >= 65% of the actual letter/shape (including dots)
-      // 2) Must keep >= 74% of drawn ink tightly inside the ±8px guide corridor
-      // 3) Must NOT flood the canvas with excessive scribble ink (inkRatio <= 1.35)
-      if (!isScribble && coverage >= 0.65 && precision >= 0.74) {
+      // 1) Must cover at least 90% of the guide (including Arabic dots).
+      // 2) At least 95% of the user's ink must remain inside the guide tolerance.
+      // 3) Combined score must be >= 93%, with extra-ink protection.
+      if (!isScribble && coverage >= 0.90 && precision >= 0.95 && scorePct >= 93) {
         playTone('correct');
         if (window.confetti) confetti({ particleCount: 70, spread: 70, origin: { y: 0.65 } });
         const bonusKey = `trace_${state.profile.grade}_${pack.id}_${tracerIdx}`;
         if (!state.stars[bonusKey]) { state.stars[bonusKey] = 3; saveState(); }
         showToast(isEn ? `✓ Finished! (${scorePct}%)` : `✓ انتهيت! دقة ${scorePct}%`);
-        speakFeedback(true, isEn ? 'en-US' : 'ar-EG');
+        speakFeedback('correct');
         setTimeout(() => {
           if (tracerIdx < pack.items.length - 1) setTracerChar(tracerIdx + 1);
         }, 1200);
@@ -8408,7 +8530,7 @@
           msg = isEn ? `Trace all parts including dots (${scorePct}%)` : `كمّل كل أجزاء الحرف والنقاط (${scorePct}%)`;
         }
         showToast(msg);
-        speakFeedback(false, isEn ? 'en-US' : 'ar-EG');
+        speakFeedback('wrong');
       }
     }
 
