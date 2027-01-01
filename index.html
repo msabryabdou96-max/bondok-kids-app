@@ -7876,64 +7876,383 @@
     }
 
 
-    // --- 6.8 TRACE & DRAW CANVAS (مستوحى من هيا نتعلم) ---
-    let tracerItems = ['أ','ب','ت','ث','ج','ح','خ','د','ر','س','ش','ص','ع','ف','ق','ك','ل','م','ن','هـ','و','ي','A','B','C','D','1','2','3','4','5'];
-    let tracerIdx = 0;
+    // =========================================================================
+    // 6.8B. TRACE & DRAW V13 — FIXED PIXEL ENGINE + GRADE PACKS + ANIMALS/OBJECTS
+    // =========================================================================
     let tracerColor = '#d81b4c';
+    let tracerCat = 'pack1';
+    let tracerIdx = 0;
+
+    const TRACER_PACKS = {
+      prekg: [
+        { id: 'pack1', labelAr: 'حروف عربية', labelEn: 'Arabic Letters', mode: 'text',
+          items: ['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'] },
+        { id: 'pack2', labelAr: 'English A–Z', labelEn: 'English A–Z', mode: 'text',
+          items: ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'] },
+        { id: 'pack3', labelAr: 'أرقام 1–10', labelEn: 'Numbers 1–10', mode: 'text',
+          items: ['1','2','3','4','5','6','7','8','9','10'] },
+        { id: 'pack4', labelAr: 'أشكال وخطوط', labelEn: 'Shapes & Lines', mode: 'shape',
+          items: [
+            { id: 'line', nameAr: 'خط مستقيم', nameEn: 'Line', icon: '➖' },
+            { id: 'zigzag', nameAr: 'خط متعرج', nameEn: 'Zigzag', icon: '〰️' },
+            { id: 'circle', nameAr: 'دائرة', nameEn: 'Circle', icon: '⭕' },
+            { id: 'square', nameAr: 'مربع', nameEn: 'Square', icon: '⬜' },
+            { id: 'triangle', nameAr: 'مثلث', nameEn: 'Triangle', icon: '🔺' },
+            { id: 'heart', nameAr: 'قلب', nameEn: 'Heart', icon: '❤️' }
+          ]
+        }
+      ],
+      kg1: [
+        { id: 'pack1', labelAr: 'كلمات عربية', labelEn: 'Arabic Words', mode: 'text',
+          items: ['أب','أم','أخ','يد','فم','أسد','بطة','شمس','قمر','سمك','بيت'] },
+        { id: 'pack2', labelAr: 'English Words', labelEn: 'English Words', mode: 'text',
+          items: ['CAT','DOG','SUN','BUS','PEN','CUP','ANT','HAT','BED'] },
+        { id: 'pack3', labelAr: 'أرقام 11–20', labelEn: 'Numbers 11–20', mode: 'text',
+          items: ['11','12','13','14','15','16','17','18','19','20'] },
+        { id: 'pack4', labelAr: 'طيور وحيوانات', labelEn: 'Birds & Animals', mode: 'shape',
+          items: [
+            { id: 'fish', nameAr: 'سمكة', nameEn: 'Fish', icon: '🐟' },
+            { id: 'bird', nameAr: 'طائر', nameEn: 'Bird', icon: '🐦' },
+            { id: 'cat', nameAr: 'قطة', nameEn: 'Cat', icon: '🐱' },
+            { id: 'butterfly', nameAr: 'فراشة', nameEn: 'Butterfly', icon: '🦋' },
+            { id: 'star', nameAr: 'نجمة', nameEn: 'Star', icon: '⭐' }
+          ]
+        }
+      ],
+      kg2: [
+        { id: 'pack1', labelAr: 'كلمات متصلة', labelEn: 'Arabic Words', mode: 'text',
+          items: ['نهر','بحر','زهرة','شجرة','مدرسة','كتاب','فراشة','سفينة'] },
+        { id: 'pack2', labelAr: 'English Plus', labelEn: 'English Plus', mode: 'text',
+          items: ['SHIP','TREE','CAKE','BIRD','FISH','STAR','DUCK','LION'] },
+        { id: 'pack3', labelAr: 'أرقام 20–50', labelEn: 'Numbers 20–50', mode: 'text',
+          items: ['20','25','30','35','40','45','50'] },
+        { id: 'pack4', labelAr: 'حيوانات ومجسمات', labelEn: 'Animals & 3D', mode: 'shape',
+          items: [
+            { id: 'house', nameAr: 'منزل', nameEn: 'House', icon: '🏠' },
+            { id: 'boat', nameAr: 'قارب', nameEn: 'Boat', icon: '⛵' },
+            { id: 'cat', nameAr: 'قطة', nameEn: 'Cat', icon: '🐱' },
+            { id: 'bird', nameAr: 'طائر', nameEn: 'Bird', icon: '🐦' },
+            { id: 'fish', nameAr: 'سمكة', nameEn: 'Fish', icon: '🐟' }
+          ]
+        }
+      ],
+      g1: [
+        { id: 'pack1', labelAr: 'نسخ وجمل', labelEn: 'Arabic Copy', mode: 'text',
+          items: ['علم مصر','أنا أحب أمي','القمر منير','هذا كتابي','نحن أصدقاء'] },
+        { id: 'pack2', labelAr: 'English Copy', labelEn: 'English Copy', mode: 'text',
+          items: ['MY BAG','RED CAR','GOOD DAY','I CAN READ','MY CAT'] },
+        { id: 'pack3', labelAr: 'أعداد كبيرة', labelEn: 'Big Numbers', mode: 'text',
+          items: ['60','75','80','90','100','50+20'] },
+        { id: 'pack4', labelAr: 'مجسمات ورسومات', labelEn: 'Draw Objects', mode: 'shape',
+          items: [
+            { id: 'cube', nameAr: 'مكعب', nameEn: 'Cube', icon: '🧊' },
+            { id: 'house', nameAr: 'منزل', nameEn: 'House', icon: '🏠' },
+            { id: 'boat', nameAr: 'قارب', nameEn: 'Boat', icon: '⛵' },
+            { id: 'butterfly', nameAr: 'فراشة', nameEn: 'Butterfly', icon: '🦋' },
+            { id: 'star', nameAr: 'نجمة', nameEn: 'Star', icon: '⭐' }
+          ]
+        }
+      ],
+      g2: [
+        { id: 'pack1', labelAr: 'خط النسخ', labelEn: 'Neat Writing', mode: 'text',
+          items: ['النظافة صحة','النيل شريان مصر','الصدق منجاة','تعاونوا معاً'] },
+        { id: 'pack2', labelAr: 'English Writing', labelEn: 'English Writing', mode: 'text',
+          items: ['BE KIND','SAVE WATER','MY PLANET','GOOD LUCK'] },
+        { id: 'pack3', labelAr: 'أشكال ومجسمات', labelEn: '3D Shapes', mode: 'shape',
+          items: [
+            { id: 'cube', nameAr: 'مكعب', nameEn: 'Cube', icon: '🧊' },
+            { id: 'pyramid', nameAr: 'هرم', nameEn: 'Pyramid', icon: '🔺' },
+            { id: 'rocket', nameAr: 'صاروخ', nameEn: 'Rocket', icon: '🚀' },
+            { id: 'house', nameAr: 'منزل', nameEn: 'House', icon: '🏠' }
+          ]
+        },
+        { id: 'pack4', labelAr: 'طيور وحيوانات', labelEn: 'Animals & Birds', mode: 'shape',
+          items: [
+            { id: 'bird', nameAr: 'طائر', nameEn: 'Bird', icon: '🐦' },
+            { id: 'cat', nameAr: 'قطة', nameEn: 'Cat', icon: '🐱' },
+            { id: 'fish', nameAr: 'سمكة', nameEn: 'Fish', icon: '🐟' },
+            { id: 'butterfly', nameAr: 'فراشة', nameEn: 'Butterfly', icon: '🦋' }
+          ]
+        }
+      ],
+      g3: [
+        { id: 'pack1', labelAr: 'تحسين الخط', labelEn: 'Calligraphy', mode: 'text',
+          items: ['العلم نور','مصر أم الدنيا','الوقت كالسيف','احفظ البيئة'] },
+        { id: 'pack2', labelAr: 'English Sentences', labelEn: 'English Sentences', mode: 'text',
+          items: ['LOVE EGYPT','WORK HARD','RECYCLE NOW','THINK BIG'] },
+        { id: 'pack3', labelAr: 'مجسمات هندسية', labelEn: '3D Geometry', mode: 'shape',
+          items: [
+            { id: 'cube', nameAr: 'مكعب', nameEn: 'Cube', icon: '🧊' },
+            { id: 'pyramid', nameAr: 'هرم', nameEn: 'Pyramid', icon: '🔺' },
+            { id: 'rocket', nameAr: 'صاروخ', nameEn: 'Rocket', icon: '🚀' },
+            { id: 'boat', nameAr: 'قارب', nameEn: 'Boat', icon: '⛵' }
+          ]
+        },
+        { id: 'pack4', labelAr: 'طيور وحيوانات', labelEn: 'Animals & Birds', mode: 'shape',
+          items: [
+            { id: 'bird', nameAr: 'صقر/طائر', nameEn: 'Bird', icon: '🦅' },
+            { id: 'fish', nameAr: 'سمكة', nameEn: 'Fish', icon: '🐟' },
+            { id: 'cat', nameAr: 'قطة', nameEn: 'Cat', icon: '🐱' },
+            { id: 'butterfly', nameAr: 'فراشة', nameEn: 'Butterfly', icon: '🦋' }
+          ]
+        }
+      ]
+    };
+
+    function getActiveTracerPack() {
+      const packs = TRACER_PACKS[state.profile.grade] || TRACER_PACKS.prekg;
+      return packs.find(p => p.id === tracerCat) || packs[0];
+    }
 
     function openTracer() {
       clearTimer();
       playTone('tap');
+      const packs = TRACER_PACKS[state.profile.grade] || TRACER_PACKS.prekg;
+      tracerCat = packs[0].id;
+      tracerIdx = 0;
       state.screen = 'tracer';
       render();
       setTimeout(initTracerCanvas, 80);
+    }
+
+    function setTracerCategory(catId) {
+      playTone('tap');
+      tracerCat = catId;
+      tracerIdx = 0;
+      render();
+      setTimeout(initTracerCanvas, 60);
     }
 
     function setTracerChar(idx) {
       playTone('tap');
       tracerIdx = idx;
       render();
-      setTimeout(initTracerCanvas, 40);
+      setTimeout(initTracerCanvas, 50);
     }
 
     function setTracerColor(c) {
       playTone('tap');
       tracerColor = c;
       render();
-      setTimeout(initTracerCanvas, 40);
+      setTimeout(initTracerCanvas, 50);
+    }
+
+    function getTracerFontSize(txt, w) {
+      const len = String(txt).length;
+      if (len <= 1) return Math.min(185, Math.round(w * 0.56));
+      if (len <= 2) return Math.min(145, Math.round(w * 0.44));
+      if (len <= 4) return Math.min(108, Math.round(w * 0.30));
+      if (len <= 7) return Math.min(76, Math.round(w * 0.20));
+      return Math.min(54, Math.round(w * 0.145));
+    }
+
+    function drawTracerGuideShape(ctx, shapeId, w, h, color, lw) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const cx = w / 2, cy = h / 2;
+      const r = Math.min(w, h) * 0.33;
+      ctx.beginPath();
+      if (shapeId === 'line') {
+        ctx.moveTo(cx - r * 1.25, cy);
+        ctx.lineTo(cx + r * 1.25, cy);
+      } else if (shapeId === 'zigzag') {
+        ctx.moveTo(cx - r * 1.25, cy + r * 0.4);
+        ctx.lineTo(cx - r * 0.6, cy - r * 0.45);
+        ctx.lineTo(cx, cy + r * 0.4);
+        ctx.lineTo(cx + r * 0.6, cy - r * 0.45);
+        ctx.lineTo(cx + r * 1.25, cy + r * 0.4);
+      } else if (shapeId === 'circle') {
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      } else if (shapeId === 'square') {
+        ctx.rect(cx - r * 0.9, cy - r * 0.9, r * 1.8, r * 1.8);
+      } else if (shapeId === 'triangle') {
+        ctx.moveTo(cx, cy - r);
+        ctx.lineTo(cx + r * 1.05, cy + r * 0.8);
+        ctx.lineTo(cx - r * 1.05, cy + r * 0.8);
+        ctx.closePath();
+      } else if (shapeId === 'heart') {
+        ctx.moveTo(cx, cy + r * 0.85);
+        ctx.bezierCurveTo(cx - r * 1.35, cy + r * 0.1, cx - r * 1.1, cy - r * 0.95, cx, cy - r * 0.3);
+        ctx.bezierCurveTo(cx + r * 1.1, cy - r * 0.95, cx + r * 1.35, cy + r * 0.1, cx, cy + r * 0.85);
+      } else if (shapeId === 'star') {
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r * 1.05 : r * 0.45;
+          const ang = (Math.PI / 5) * i - Math.PI / 2;
+          const x = cx + Math.cos(ang) * rad;
+          const y = cy + Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      } else if (shapeId === 'house') {
+        // Roof + Walls + Door
+        ctx.moveTo(cx - r * 0.95, cy - r * 0.1);
+        ctx.lineTo(cx, cy - r * 1.0);
+        ctx.lineTo(cx + r * 0.95, cy - r * 0.1);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.rect(cx - r * 0.72, cy - r * 0.1, r * 1.44, r * 1.05);
+        ctx.rect(cx - r * 0.2, cy + r * 0.4, r * 0.4, r * 0.55);
+      } else if (shapeId === 'boat') {
+        // Hull + Sail
+        ctx.moveTo(cx - r * 1.1, cy + r * 0.2);
+        ctx.lineTo(cx + r * 1.1, cy + r * 0.2);
+        ctx.lineTo(cx + r * 0.75, cy + r * 0.8);
+        ctx.lineTo(cx - r * 0.75, cy + r * 0.8);
+        ctx.closePath();
+        ctx.moveTo(cx, cy + r * 0.2);
+        ctx.lineTo(cx, cy - r * 0.95);
+        ctx.lineTo(cx + r * 0.85, cy + r * 0.05);
+        ctx.lineTo(cx, cy + r * 0.05);
+      } else if (shapeId === 'fish') {
+        // Body ellipse + tail fin + eye
+        ctx.ellipse(cx - r * 0.12, cy, r * 0.85, r * 0.52, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx + r * 0.65, cy);
+        ctx.lineTo(cx + r * 1.15, cy - r * 0.48);
+        ctx.lineTo(cx + r * 1.15, cy + r * 0.48);
+        ctx.closePath();
+      } else if (shapeId === 'bird') {
+        // Cute bird profile + wing + beak
+        ctx.ellipse(cx, cy + r * 0.12, r * 0.72, r * 0.5, -0.1, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx - r * 0.52, cy - r * 0.35, r * 0.36, 0, Math.PI * 2);
+        ctx.moveTo(cx - r * 0.85, cy - r * 0.4);
+        ctx.lineTo(cx - r * 1.18, cy - r * 0.28);
+        ctx.lineTo(cx - r * 0.85, cy - r * 0.16);
+        ctx.moveTo(cx + r * 0.68, cy + r * 0.08);
+        ctx.lineTo(cx + r * 1.15, cy - r * 0.25);
+        ctx.lineTo(cx + r * 0.95, cy + r * 0.28);
+      } else if (shapeId === 'cat') {
+        // Cat head + ears + whiskers
+        ctx.arc(cx, cy + r * 0.12, r * 0.75, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - r * 0.62, cy - r * 0.3);
+        ctx.lineTo(cx - r * 0.72, cy - r * 0.95);
+        ctx.lineTo(cx - r * 0.2, cy - r * 0.55);
+        ctx.moveTo(cx + r * 0.62, cy - r * 0.3);
+        ctx.lineTo(cx + r * 0.72, cy - r * 0.95);
+        ctx.lineTo(cx + r * 0.2, cy - r * 0.55);
+      } else if (shapeId === 'butterfly') {
+        // Center body + 4 wings
+        ctx.ellipse(cx, cy, r * 0.12, r * 0.72, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx - r * 0.58, cy - r * 0.28, r * 0.5, r * 0.38, -0.35, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx + r * 0.58, cy - r * 0.28, r * 0.5, r * 0.38, 0.35, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx - r * 0.48, cy + r * 0.38, r * 0.38, r * 0.3, 0.35, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx + r * 0.48, cy + r * 0.38, r * 0.38, r * 0.3, -0.35, 0, Math.PI * 2);
+      } else if (shapeId === 'cube') {
+        const s = r * 0.95;
+        const off = r * 0.42;
+        ctx.rect(cx - s * 0.7, cy - s * 0.3, s, s);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.rect(cx - s * 0.7 + off, cy - s * 0.3 - off, s, s);
+        ctx.moveTo(cx - s * 0.7, cy - s * 0.3); ctx.lineTo(cx - s * 0.7 + off, cy - s * 0.3 - off);
+        ctx.moveTo(cx + s * 0.3, cy - s * 0.3); ctx.lineTo(cx + s * 0.3 + off, cy - s * 0.3 - off);
+        ctx.moveTo(cx - s * 0.7, cy + s * 0.7); ctx.lineTo(cx - s * 0.7 + off, cy + s * 0.7 - off);
+        ctx.moveTo(cx + s * 0.3, cy + s * 0.7); ctx.lineTo(cx + s * 0.3 + off, cy + s * 0.7 - off);
+      } else if (shapeId === 'pyramid') {
+        ctx.moveTo(cx, cy - r * 0.95);
+        ctx.lineTo(cx - r * 0.95, cy + r * 0.65);
+        ctx.lineTo(cx + r * 0.35, cy + r * 0.9);
+        ctx.closePath();
+        ctx.moveTo(cx, cy - r * 0.95);
+        ctx.lineTo(cx + r * 1.0, cy + r * 0.45);
+        ctx.lineTo(cx + r * 0.35, cy + r * 0.9);
+      } else if (shapeId === 'rocket') {
+        ctx.moveTo(cx, cy - r * 1.05);
+        ctx.quadraticCurveTo(cx + r * 0.55, cy - r * 0.2, cx + r * 0.45, cy + r * 0.65);
+        ctx.lineTo(cx - r * 0.45, cy + r * 0.65);
+        ctx.quadraticCurveTo(cx - r * 0.55, cy - r * 0.2, cx, cy - r * 1.05);
+        ctx.moveTo(cx - r * 0.45, cy + r * 0.2); ctx.lineTo(cx - r * 0.85, cy + r * 0.75); ctx.lineTo(cx - r * 0.45, cy + r * 0.65);
+        ctx.moveTo(cx + r * 0.45, cy + r * 0.2); ctx.lineTo(cx + r * 0.85, cy + r * 0.75); ctx.lineTo(cx + r * 0.45, cy + r * 0.65);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawGuideToCanvas(ctx, pack, item, w, h, color, isTol) {
+      if (pack.mode === 'shape') {
+        drawTracerGuideShape(ctx, item.id, w, h, color, isTol ? 34 : 10);
+      } else {
+        const fs = getTracerFontSize(item, w);
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.font = `900 ${fs}px 'Cairo', 'Tajawal', system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (isTol) {
+          const offs = [-16, -8, 0, 8, 16];
+          for (const ox of offs) {
+            for (const oy of offs) ctx.fillText(item, w / 2 + ox, h / 2 + oy);
+          }
+        } else {
+          ctx.fillText(item, w / 2, h / 2);
+        }
+        ctx.restore();
+      }
     }
 
     function renderTracer() {
-      const ch = tracerItems[tracerIdx];
+      const packs = TRACER_PACKS[state.profile.grade] || TRACER_PACKS.prekg;
+      const pack = getActiveTracerPack();
+      const item = pack.items[tracerIdx] || pack.items[0];
+      const isEn = state.profile.track === 'en';
+      const label = pack.mode === 'shape' ? (isEn ? item.nameEn : item.nameAr) : item;
+      const speechLang = pack.mode === 'shape' ? (isEn ? 'en-US' : 'ar-EG') : (/[A-Za-z0-9]/.test(String(item)) ? 'en-US' : 'ar-EG');
       const colors = ['#d81b4c', '#0e5760', '#2563eb', '#16a34a', '#d97706', '#7c3aed'];
       return `
         ${renderTopBar({
-          title: state.profile.track==='en' ? 'Trace & Draw' : 'اكتب وارسم',
-          subtitle: state.profile.track==='en' ? 'Follow the letter with your finger' : 'تتبّع الحرف بإصبعك',
+          title: isEn ? 'Trace & Draw Studio' : 'استوديو اكتب وارسم',
+          subtitle: `${getGradeObj().label} • ${isEn ? 'Trace smoothly with your finger' : 'تتبّع الشكل أو الكلمة بإصبعك'}`,
           backAction: "goScreen('home')"
         })}
-        <main class="flex-1 px-4 pb-8 pt-2 max-w-lg mx-auto w-full flex flex-col gap-3 items-center">
-          <div class="w-full flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-            ${tracerItems.map((it, i) => `
-              <button onclick="setTracerChar(${i})" class="shrink-0 w-10 h-10 rounded-xl font-black text-lg border-2 ${i===tracerIdx ? 'bg-[#ffd059] border-[#c98a10] text-[#3a2600]' : 'bg-white border-white text-[#0b3e45]'}">${it}</button>
+        <main class="flex-1 px-4 pb-8 pt-2 max-w-lg mx-auto w-full flex flex-col gap-2.5 items-center">
+          <!-- Category Tabs -->
+          <div class="w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${packs.map(p => `
+              <button onclick="setTracerCategory('${p.id}')" class="shrink-0 px-3 py-1.5 rounded-full font-black text-xs transition ${p.id===pack.id ? 'bg-[#0e5760] text-[#ffd059] shadow' : 'bg-white/80 text-[#0b3e45]'}">${isEn ? p.labelEn : p.labelAr}</button>
             `).join('')}
           </div>
 
-          <div class="relative w-full bg-white rounded-3xl shadow-xl border-4 border-[#0e5760]/15 overflow-hidden flex items-center justify-center" style="height: 290px;">
-            <div class="pointer-events-none select-none font-black text-[#0e5760]/15 absolute inset-0 flex items-center justify-center" style="font-size: 185px;">${ch}</div>
+          <!-- Item Selector -->
+          <div class="w-full flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${pack.items.map((it, i) => {
+              const txt = pack.mode === 'shape' ? `${it.icon} ${isEn ? it.nameEn : it.nameAr}` : it;
+              return `<button onclick="setTracerChar(${i})" class="shrink-0 px-3 h-10 rounded-xl font-black text-sm border-2 ${i===tracerIdx ? 'bg-[#ffd059] border-[#c98a10] text-[#3a2600]' : 'bg-white border-white text-[#0b3e45]'}">${txt}</button>`;
+            }).join('')}
+          </div>
+
+          <!-- Stacked Guide + Drawing Canvas (exact pixel alignment!) -->
+          <div class="relative w-full bg-white rounded-3xl shadow-xl border-4 border-[#0e5760]/15 overflow-hidden" style="height: 290px;">
+            <canvas id="tracer-guide-canvas" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
             <canvas id="tracer-canvas" class="relative z-10 w-full h-full touch-none cursor-crosshair"></canvas>
           </div>
 
           <div class="flex items-center justify-center gap-2">
             ${colors.map(c => `
-              <button onclick="setTracerColor('${c}')" class="w-9 h-9 rounded-full border-3 transition ${tracerColor===c ? 'scale-115 border-white shadow-lg ring-2 ring-[#0b3e45]' : 'border-white/70'}" style="background:${c};"></button>
+              <button onclick="setTracerColor('${c}')" class="w-8 h-8 rounded-full border-2 transition ${tracerColor===c ? 'scale-115 border-white shadow-lg ring-2 ring-[#0b3e45]' : 'border-white/70'}" style="background:${c};"></button>
             `).join('')}
           </div>
 
           <div class="grid grid-cols-3 gap-2.5 w-full">
-            <button onclick="speakText('${ch}','${/[A-Za-z0-9]/.test(ch) ? 'en-US' : 'ar-EG'}')" class="btn-3d btn-gold py-3 rounded-2xl font-black text-sm">🔊 انطق</button>
-            <button onclick="clearTracerCanvas()" class="btn-3d btn-white py-3 rounded-2xl font-black text-sm">🧹 مسح</button>
-            <button onclick="checkTraceAccuracy()" class="btn-3d btn-berry py-3 rounded-2xl font-black text-sm">${state.profile.track==='en' ? '✓ Finished' : '✓ انتهيت'}</button>
+            <button onclick="speakText('${String(label).replace(/'/g,"\\\\'")}','${speechLang}')" class="btn-3d btn-gold py-3 rounded-2xl font-black text-sm">🔊 ${isEn ? 'Speak' : 'انطق'}</button>
+            <button onclick="clearTracerCanvas()" class="btn-3d btn-white py-3 rounded-2xl font-black text-sm">🧹 ${isEn ? 'Clear' : 'مسح'}</button>
+            <button onclick="checkTraceAccuracy()" class="btn-3d btn-berry py-3 rounded-2xl font-black text-sm">${isEn ? '✓ Finished' : '✓ انتهيت'}</button>
           </div>
         </main>
       `;
@@ -7941,14 +8260,25 @@
 
     function initTracerCanvas() {
       const canvas = document.getElementById('tracer-canvas');
-      if (!canvas) return;
+      const gCanvas = document.getElementById('tracer-guide-canvas');
+      if (!canvas || !gCanvas) return;
       const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
+      const w = Math.max(200, Math.round(rect.width));
+      const h = Math.max(200, Math.round(rect.height));
+      canvas.width = w; canvas.height = h;
+      gCanvas.width = w; gCanvas.height = h;
+
+      // Render guide onto its exact aligned canvas layer!
+      const pack = getActiveTracerPack();
+      const item = pack.items[tracerIdx] || pack.items[0];
+      const gCtx = gCanvas.getContext('2d');
+      gCtx.clearRect(0, 0, w, h);
+      drawGuideToCanvas(gCtx, pack, item, w, h, 'rgba(14,87,96,0.18)', false);
+
       const ctx = canvas.getContext('2d');
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.lineWidth = 14;
+      ctx.lineWidth = pack.mode === 'shape' ? 14 : (String(item).length > 3 ? 11 : 18);
       let drawing = false;
 
       const getPos = (e) => {
@@ -7961,7 +8291,12 @@
         e.preventDefault();
         drawing = true;
         const p = getPos(e);
+        ctx.fillStyle = tracerColor;
         ctx.strokeStyle = tracerColor;
+        // Draw instant dot on tap so Arabic dots (ب ت ث ج خ) register cleanly!
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, ctx.lineWidth / 2, 0, Math.PI * 2);
+        ctx.fill();
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
       };
@@ -7991,71 +8326,54 @@
     function checkTraceAccuracy() {
       const canvas = document.getElementById('tracer-canvas');
       if (!canvas) return;
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = canvas.width, h = canvas.height;
       const isEn = state.profile.track === 'en';
-      const ch = tracerItems[tracerIdx];
+      const pack = getActiveTracerPack();
+      const item = pack.items[tracerIdx] || pack.items[0];
 
-      // 1. Render exact guide glyph onto hidden offscreen mask canvas
+      // 1. Exact guide mask (same coordinates as visible guide!)
       const mask = document.createElement('canvas');
-      mask.width = w;
-      mask.height = h;
+      mask.width = w; mask.height = h;
       const mctx = mask.getContext('2d');
-      mctx.fillStyle = '#000';
-      mctx.font = "900 185px 'Cairo', 'Tajawal', system-ui, sans-serif";
-      mctx.textAlign = 'center';
-      mctx.textBaseline = 'middle';
-      mctx.fillText(ch, w / 2, h / 2);
+      drawGuideToCanvas(mctx, pack, item, w, h, '#000', false);
 
-      // 2. Build a slightly dilated tolerance mask so finger tracing has fair forgiveness
+      // 2. Fair tolerance zone around guide (for precision check)
       const tol = document.createElement('canvas');
-      tol.width = w;
-      tol.height = h;
+      tol.width = w; tol.height = h;
       const tctx = tol.getContext('2d');
-      tctx.fillStyle = '#000';
-      tctx.font = "900 185px 'Cairo', 'Tajawal', system-ui, sans-serif";
-      tctx.textAlign = 'center';
-      tctx.textBaseline = 'middle';
-      const offsets = [-14, -7, 0, 7, 14];
-      for (const ox of offsets) {
-        for (const oy of offsets) {
-          tctx.fillText(ch, w / 2 + ox, h / 2 + oy);
-        }
+      drawGuideToCanvas(tctx, pack, item, w, h, '#000', true);
+
+      // 3. Dilated user ink canvas (so a clean centered finger line covers fat Arabic glyphs like ث / ب / ج!)
+      const uTol = document.createElement('canvas');
+      uTol.width = w; uTol.height = h;
+      const utCtx = uTol.getContext('2d');
+      const offs = [-14, -7, 0, 7, 14];
+      for (const ox of offs) {
+        for (const oy of offs) utCtx.drawImage(canvas, ox, oy);
       }
 
       const uData = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+      const utData = utCtx.getImageData(0, 0, w, h).data;
       const mData = mctx.getImageData(0, 0, w, h).data;
       const tData = tctx.getImageData(0, 0, w, h).data;
 
-      // Sample every 2nd pixel for blazing fast performance on mobile
-      let guidePixels = 0;
-      let coveredPixels = 0;
-      let inkPixels = 0;
-      let insideTolPixels = 0;
-
+      let guidePixels = 0, coveredPixels = 0, inkPixels = 0, insideTolPixels = 0;
       for (let y = 0; y < h; y += 2) {
         for (let x = 0; x < w; x += 2) {
-          const i = (y * w + x) * 4 + 3; // alpha channel
-          const isGuide = mData[i] > 80;
-          const isTol = tData[i] > 80;
-          const isInk = uData[i] > 80;
-
-          if (isGuide) {
-            guidePixels++;
-            if (isInk) coveredPixels++;
-          }
-          if (isInk) {
-            inkPixels++;
-            if (isTol) insideTolPixels++;
-          }
+          const i = (y * w + x) * 4 + 3;
+          const isGuide = mData[i] > 60;
+          const isTol = tData[i] > 60;
+          const isInk = uData[i] > 60;
+          const isInkNear = utData[i] > 60;
+          if (isGuide) { guidePixels++; if (isInkNear) coveredPixels++; }
+          if (isInk) { inkPixels++; if (isTol) insideTolPixels++; }
         }
       }
 
-      // Blank canvas check
-      if (inkPixels < 40) {
+      if (inkPixels < 45) {
         playTone('wrong');
-        showToast(isEn ? 'Trace the letter first!' : 'ارسم الحرف أولاً!');
-        speakText(isEn ? 'Trace the letter first' : 'ارسم الحرف أولاً', isEn ? 'en-US' : 'ar-EG');
+        showToast(isEn ? 'Trace the guide first!' : 'ارسم على الشكل أولاً!');
+        speakText(isEn ? 'Trace the guide first' : 'ارسم على الشكل أولاً', isEn ? 'en-US' : 'ar-EG');
         return;
       }
 
@@ -8063,18 +8381,26 @@
       const precision = inkPixels > 0 ? insideTolPixels / inkPixels : 0;
       const scorePct = Math.round(((coverage * 0.5) + (precision * 0.5)) * 100);
 
-      if (coverage >= 0.42 && precision >= 0.56) {
-        playTone('win');
-        fireConfetti();
-        showToast(isEn ? `Excellent! Accuracy ${scorePct}% ⭐` : `ممتاز! دقة الرسم ${scorePct}% ⭐`);
-        speakFeedback('correct');
+      // Fair, accurate pass rules: must trace most of the shape/letter AND stay on the guide!
+      if (coverage >= 0.58 && precision >= 0.56) {
+        playTone('correct');
+        if (window.confetti) confetti({ particleCount: 70, spread: 70, origin: { y: 0.65 } });
+        const bonusKey = `trace_${state.profile.grade}_${pack.id}_${tracerIdx}`;
+        if (!state.stars[bonusKey]) { state.stars[bonusKey] = 3; saveState(); }
+        showToast(isEn ? `✓ Finished! (${scorePct}%)` : `✓ انتهيت! دقة ${scorePct}%`);
+        speakFeedback(true, isEn ? 'en-US' : 'ar-EG');
+        setTimeout(() => {
+          if (tracerIdx < pack.items.length - 1) setTracerChar(tracerIdx + 1);
+        }, 1200);
       } else {
         playTone('wrong');
-        showToast(isEn ? `Not quite (${scorePct}%) — Try again, don't give up!` : `الرسم غير صحيح (${scorePct}%) — حاول مرة أخرى ولا تيأس!`);
-        speakFeedback('wrong');
+        const msg = coverage < 0.58
+          ? (isEn ? `Trace all parts (${scorePct}%)` : `كمّل رسم كل أجزاء الشكل أو الحرف (${scorePct}%)`)
+          : (isEn ? `Stay on the lines (${scorePct}%)` : `حاول أن تبقى فوق الخط (${scorePct}%)`);
+        showToast(msg);
+        speakFeedback(false, isEn ? 'en-US' : 'ar-EG');
       }
     }
-
 
     // --- 6.9 MENTAL ARITHMETIC (الحساب الذهني) — ALL 6 STAGES ---
     let mmState = null;
@@ -8341,14 +8667,14 @@
       pickBuildLetter, resetBuildWord, slideRuler, stepRuler, checkRuler,
       flipMemoryCard, openTables, selectBakeryTray, startTableQuiz,
       openTableMemory, showTableCheatSheet, openParentGate, verifyParentGate,
-      confirmResetProgress, doResetProgress, openGithubModal, closeModal, speakText, openTracer, setTracerChar, setTracerColor, clearTracerCanvas, checkTraceAccuracy, handleInstallClick, openMentalMath, startMentalMode, answerMental
+      confirmResetProgress, doResetProgress, openGithubModal, closeModal, speakText, openTracer, setTracerCategory, setTracerChar, setTracerColor, clearTracerCanvas, checkTraceAccuracy, handleInstallClick, openMentalMath, startMentalMode, answerMental
     });
 
     loadState();
     render();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=13').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=14').then((reg) => {
           reg.update();
         }).catch(() => {});
       });
